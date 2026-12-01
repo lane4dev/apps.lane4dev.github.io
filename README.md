@@ -113,7 +113,7 @@ production behavior.
 The overlay:
 
 - does not load Google Fonts from a third-party CDN;
-- does not include analytics by default;
+- loads Google tag `GTM-5S6VQR8B` on all pages through the shared layout;
 - keeps legal contact details in one data file;
 - keeps app-specific product and data-processing facts in one data file;
 - uses a separate authenticated backend endpoint for actual account deletion.
