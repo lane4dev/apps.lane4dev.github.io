@@ -26,12 +26,18 @@
             </div>
           </div>
 
-          {% if app_config.screenshots.size > 0 %}
+          {% if app.hero_video %}
           <div class="bw-hero-card__device">
-            <div class="bw-phone-frame bw-phone-frame--hero">
-              <img src="{{ app_config.screenshots.first | relative_url }}"
-                alt="{{ app.name }} {{ t.app.screenshot_alt }}"
-                loading="eager">
+            <div class="bw-hero-phone">
+              <div class="bw-hero-phone__screen">
+                <video class="bw-hero-phone__video" autoplay muted loop playsinline controls preload="metadata"
+                  aria-label="{{ app.hero_video_label | escape }}">
+                  <source src="{{ app.hero_video | relative_url }}" type="video/mp4">
+                  <a href="{{ app.hero_video | relative_url }}">{{ app.hero_video_label }}</a>
+                </video>
+              </div>
+              <img class="bw-hero-phone__frame" src="{{ '/assets/images/sony_xperia_v_21x9.svg' | relative_url }}"
+                alt="" width="900" height="2100" aria-hidden="true">
             </div>
           </div>
           {% endif %}

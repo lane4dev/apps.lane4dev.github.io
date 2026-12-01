@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="900" height="2100" viewBox="0 0 900 2100">
+  <title>Sony Xperia style 21:9 phone frame</title>
+  <desc>Thin black Xperia-style phone frame with a fully transparent screen area.</desc>
+
+  <!--
+    The frame is a single compound path using evenodd fill.
+    The inner rounded rectangle is a real cutout, so the screen area is transparent.
+  -->
+  <path
+    d="
+      M 88 12
+      H 812
+      A 76 76 0 0 1 888 88
+      V 2012
+      A 76 76 0 0 1 812 2088
+      H 88
+      A 76 76 0 0 1 12 2012
+      V 88
+      A 76 76 0 0 1 88 12
+      Z
+
+      M 92 38
+      H 808
+      A 54 54 0 0 1 862 92
+      V 2008
+      A 54 54 0 0 1 808 2062
+      H 92
+      A 54 54 0 0 1 38 2008
+      V 92
+      A 54 54 0 0 1 92 38
+      Z
+    "
+    fill="#090909"
+    fill-rule="evenodd"
+    clip-rule="evenodd"/>
+
+  <!-- Thin metallic outer contour -->
+  <rect x="12" y="12" width="876" height="2076" rx="76"
+        fill="none" stroke="#555b65" stroke-width="5"/>
+
+  <!-- Very subtle inner bezel contour -->
+  <rect x="38" y="38" width="824" height="2024" rx="54"
+        fill="none" stroke="#1d1d1d" stroke-width="3"/>
+
+  <!-- Right-side volume rocker -->
+  <rect x="886" y="430" width="10" height="150" rx="5"
+        fill="#111111" stroke="#555b65" stroke-width="2"/>
+
+  <!-- Right-side power / fingerprint button -->
+  <rect x="886" y="650" width="10" height="135" rx="5"
+        fill="#111111" stroke="#555b65" stroke-width="2"/>
+
+  <!-- Right-side camera shutter button -->
+  <rect x="886" y="1630" width="10" height="90" rx="5"
+        fill="#111111" stroke="#555b65" stroke-width="2"/>
+
+  <!-- Left-side SIM tray hint -->
+  <rect x="4" y="300" width="8" height="120" rx="4"
+        fill="#111111" stroke="#555b65" stroke-width="2"/>
+
+  <!-- Minimal earpiece hint -->
+  <rect x="395" y="23" width="110" height="4" rx="2"
+        fill="#4d5158"/>
+</svg>

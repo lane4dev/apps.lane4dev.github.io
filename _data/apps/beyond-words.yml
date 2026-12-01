@@ -1,6 +1,8 @@
 name: "Saylence"
 slug: "beyond-words"
 app_icon: "/assets/images/beyond-words/app_logo.png"
+hero_video: "/assets/videos/beyond-words/saylence-promo-en-web.mp4"
+hero_video_label: "Watch the Saylence app demo"
 screenshots:
   - "/assets/images/beyond-words/screen_shoot_zh/01.png"
   - "/assets/images/beyond-words/screen_shoot_zh/02.png"

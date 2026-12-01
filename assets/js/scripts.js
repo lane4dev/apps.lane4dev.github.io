@@ -16,6 +16,13 @@ var techHero = document.querySelector('.tech-hero');
 var motionAllowed = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var finePointer = window.matchMedia('(pointer: fine)').matches;
 
+var bwHeroVideo = document.querySelector('.bw-hero-phone__video');
+
+if (bwHeroVideo && !motionAllowed) {
+  bwHeroVideo.autoplay = false;
+  bwHeroVideo.pause();
+}
+
 if (techHero && motionAllowed && finePointer) {
   techHero.addEventListener('pointermove', function(event) {
     var bounds = techHero.getBoundingClientRect();
