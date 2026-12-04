@@ -1,6 +1,7 @@
 name: "记然"
 slug: "accounted-for"
 test_invite_label: "加入 Google Play 封闭测试"
+test_invite_prefix: "加入封闭测试"
 apk_label: "下载 APK"
 tagline: "把每一笔收支，记得清楚一点。"
 short_description: "记录日常收支、管理多账户余额与周期账单，并按分类生成月度报表；无需注册登录，账本始终留在你的设备本地。"

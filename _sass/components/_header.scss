@@ -64,7 +64,7 @@
     align-items: center;
     gap: 24px;
     max-width: none;
-    min-height: var(--header-h);
+    min-height: var(--header-bar-h);
     padding: 0 60px;
   }
 
@@ -72,6 +72,30 @@
     display: flex;
     align-items: center;
     gap: 24px;
+  }
+}
+
+.site-announcement {
+  position: relative;
+  z-index: 1;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--small);
+  line-height: 1.6;
+  text-align: center;
+
+  p {
+    max-width: var(--container);
+    margin: 0 auto;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
   }
 }
 

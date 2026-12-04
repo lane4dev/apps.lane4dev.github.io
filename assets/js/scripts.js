@@ -1,5 +1,20 @@
 document.documentElement.classList.add('js-enabled');
 
+var siteAnnouncement = document.querySelector('.site-announcement');
+
+if (siteAnnouncement) {
+  function updateAnnouncementHeight() {
+    document.documentElement.style.setProperty('--announcement-h', siteAnnouncement.getBoundingClientRect().height + 'px');
+  }
+
+  updateAnnouncementHeight();
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(updateAnnouncementHeight).observe(siteAnnouncement);
+  } else {
+    window.addEventListener('resize', updateAnnouncementHeight);
+  }
+}
+
 var body = document.querySelector('body');
 var menuTrigger = document.querySelector('#toggle-main-menu-mobile');
 var menuContainer = document.querySelector('#main-menu-mobile');

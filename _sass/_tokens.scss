@@ -109,7 +109,8 @@
   // --- Layout ---------------------------------------------------------------
   --container: 1200px;
   --measure: 68ch;       // long-form reading measure (65–72ch)
-  --header-h: 82px;      // global header height
+  --header-bar-h: 82px;  // navigation row height
+  --header-h: calc(var(--header-bar-h) + var(--announcement-h, 0px));
   --product-nav-h: 48px; // product sub-navigation height
   --tap: 44px;           // minimum touch target
 

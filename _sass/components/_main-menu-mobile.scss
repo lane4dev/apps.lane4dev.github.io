@@ -6,7 +6,7 @@
   height: 100%;
   z-index: 35;
   background-color: var(--ink);
-  padding: 106px 20px 40px;
+  padding: calc(var(--header-h) + 24px) 20px 40px;
   overflow-y: auto;
   opacity: 0;
   visibility: hidden;
