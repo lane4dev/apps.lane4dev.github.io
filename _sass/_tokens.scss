@@ -57,10 +57,12 @@
   --app-accent-soft: #e4fcf7;
 
   // --- Type ---------------------------------------------------------------
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", "PingFang SC",
-    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI",
+    "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono",
-    "Fira Code", Consolas, "Liberation Mono", monospace;
+    "Fira Code", Consolas, "Liberation Mono", "Noto Sans CJK SC",
+    "Noto Sans SC", monospace;
 
   // Scale (narrow / medium / wide), 16px root → rem so users can zoom
   --display: clamp(2.25rem, 1.4rem + 2.2vw, 3.75rem); // 36 / 48 / 60px
