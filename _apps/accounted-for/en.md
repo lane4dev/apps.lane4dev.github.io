@@ -4,7 +4,7 @@ layout: app
 app_key: "accounted-for"
 weight: 20
 permalink: /accounted-for/
-description: "A personal finance app for recording transactions, managing accounts, and planning bills."
+description: "A local-first budgeting app with a built-in AI Coach. Plan realistic budgets, weigh big purchases before you buy, and review each month with clarity."
 lang: en
 translation_key: accounted-for
 alternate_lang: zh-CN

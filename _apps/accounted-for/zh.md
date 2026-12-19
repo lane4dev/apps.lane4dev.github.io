@@ -4,7 +4,7 @@ layout: app
 app_key: "accounted-for"
 weight: 20
 permalink: /zh/accounted-for/
-description: "记录收支、管理账户、查看报表和安排未来账单。"
+description: "本地优先的个人预算与 AI 财务顾问应用。串联日常记账、预算追踪、消费冷静评估与月度复盘，让每一笔花销都心里有数。"
 lang: zh-CN
 translation_key: accounted-for
 alternate_lang: en
