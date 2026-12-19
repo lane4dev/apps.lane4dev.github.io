@@ -809,7 +809,6 @@ var afThemeToggle = document.querySelector('[data-af-theme-toggle]');
 if (afThemeToggle) {
   var afThemeGallery = afThemeToggle.closest('[data-af-gallery]');
   var afThemeImages = afThemeGallery ? afThemeGallery.querySelectorAll('[data-af-shot-light]') : [];
-  var afThemeLabel = afThemeToggle.querySelector('[data-af-theme-label]');
   var afThemeMode = 'light';
 
   afThemeToggle.addEventListener('click', function() {
@@ -821,9 +820,6 @@ if (afThemeToggle) {
       }
     });
     afThemeToggle.setAttribute('aria-pressed', afThemeMode === 'dark' ? 'true' : 'false');
-    if (afThemeLabel) {
-      afThemeLabel.textContent = afThemeToggle.getAttribute('data-label-' + afThemeMode) || afThemeMode;
-    }
   });
 }
 

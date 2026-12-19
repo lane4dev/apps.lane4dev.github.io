@@ -61,8 +61,6 @@ gallery_heading: "From a single entry to a clear monthly review"
 gallery_screens:
   light: "/assets/images/accounted-for/screen_shoot_en_light"
   dark: "/assets/images/accounted-for/screen_shoot_en_dark"
-gallery_theme_light: "Light"
-gallery_theme_dark: "Dark"
 gallery_theme_toggle_label: "Switch screenshot appearance"
 gallery_items:
   - title: "Ledger"

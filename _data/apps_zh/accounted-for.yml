@@ -56,8 +56,6 @@ gallery_heading: "从一笔日常花销，到一整月的清晰复盘"
 gallery_screens:
   light: "/assets/images/accounted-for/screen_shoot_zh_light"
   dark: "/assets/images/accounted-for/screen_shoot_zh_dark"
-gallery_theme_light: "浅色"
-gallery_theme_dark: "深色"
 gallery_theme_toggle_label: "切换截图明暗外观"
 gallery_items:
   - title: "账本明细"
