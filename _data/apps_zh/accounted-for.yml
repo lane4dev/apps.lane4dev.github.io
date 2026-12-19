@@ -1,5 +1,7 @@
 name: "记然"
 slug: "accounted-for"
+hero_video: "/assets/videos/accounted-for/purchase_cooldown_zh.mp4"
+hero_video_label: "观看记然应用演示"
 test_invite_label: "加入 Google Play 封闭测试"
 test_invite_prefix: "加入封闭测试"
 apk_label: "下载 APK"

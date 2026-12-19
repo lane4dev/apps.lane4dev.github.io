@@ -29,13 +29,25 @@
         </div>
 
         {% assign hero_preview = app.home_preview | default: app_config.home_preview %}
-        {% if hero_preview %}
+        {% if app.hero_video or hero_preview %}
         <div class="af-hero__visual">
           <div class="af-phone-stage">
-            <img src="{{ hero_preview.src | relative_url }}"
-              alt="{{ app.home_preview_alt | default: app.name | escape }}"
-              width="{{ hero_preview.width }}" height="{{ hero_preview.height }}"
-              loading="eager">
+            <div class="af-phone-stage__screen">
+              {% if app.hero_video %}
+              <video class="af-phone-stage__video" autoplay muted loop playsinline controls preload="metadata"
+                aria-label="{{ app.hero_video_label | escape }}">
+                <source src="{{ app.hero_video | relative_url }}" type="video/mp4">
+                <a href="{{ app.hero_video | relative_url }}">{{ app.hero_video_label }}</a>
+              </video>
+              {% else %}
+              <img src="{{ hero_preview.src | relative_url }}"
+                alt="{{ app.home_preview_alt | default: app.name | escape }}"
+                width="{{ hero_preview.width }}" height="{{ hero_preview.height }}"
+                loading="eager">
+              {% endif %}
+            </div>
+            <img class="af-phone-stage__frame" src="{{ '/assets/images/sony_xperia_v_21x9.svg' | relative_url }}"
+              alt="" width="900" height="2100" aria-hidden="true">
           </div>
         </div>
         {% endif %}

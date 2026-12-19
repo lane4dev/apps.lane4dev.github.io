@@ -1,6 +1,8 @@
 name: "Accounted For"
 slug: "accounted-for"
 app_icon: "/assets/images/accounted-for/app_logo.png"
+hero_video: "/assets/videos/accounted-for/purchase_cooldown_en.mp4"
+hero_video_label: "Watch the Accounted For app demo"
 test_invite_label: "Join Google Play closed testing"
 test_invite_prefix: "JOIN CLOSED TESTING"
 test_invite_url: "https://play.google.com/apps/testing/me.tangyu.accountedfor"

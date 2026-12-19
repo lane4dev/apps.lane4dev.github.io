@@ -38,6 +38,13 @@ if (bwHeroVideo && !motionAllowed) {
   bwHeroVideo.pause();
 }
 
+var afHeroVideo = document.querySelector('.af-phone-stage__video');
+
+if (afHeroVideo && !motionAllowed) {
+  afHeroVideo.autoplay = false;
+  afHeroVideo.pause();
+}
+
 if (techHero && motionAllowed && finePointer) {
   techHero.addEventListener('pointermove', function(event) {
     var bounds = techHero.getBoundingClientRect();
