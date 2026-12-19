@@ -37,3 +37,13 @@ Style the closed-testing invitation like the existing Google Play download
 badge: black background, multicolor Play icon, Google Play wordmark, and a
 localized closed-testing caption. Both actions reuse a shared badge include.
 Keep the invitation URL and accessible labels.
+
+Validated with the site validator, a clean Jekyll build, and focused browser
+checks at desktop/mobile widths in both languages. Confirmed testing badge
+styling, captions, accessible labels and URL, existing Play download badges,
+APK visibility, navigation/legal links, mobile menus, and no JavaScript errors
+or horizontal overflow. Inspected the four Accounted For screenshots.
+The initial browser script encountered an outdated assertion for announcement
+copy that had since changed in the workspace; retained that copy and removed
+the unrelated assertion before completing the remaining badge checks.
+No full regression suite or deployment was performed.
