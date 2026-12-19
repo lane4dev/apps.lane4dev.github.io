@@ -257,9 +257,10 @@
 
   &__head {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 24px;
+    gap: 16px 24px;
     margin-bottom: clamp(28px, 4vw, 44px);
 
     h2 {
@@ -268,6 +269,14 @@
       font-size: clamp(1.75rem, 3vw, 2.75rem);
       line-height: 1.3;
     }
+  }
+
+  &__tools {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+    margin-left: auto;
   }
 
   &__counter {
@@ -283,6 +292,42 @@
     }
   }
 
+  &__theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    background: transparent;
+    border: 1px solid var(--af-ink);
+    border-radius: 999px;
+    color: var(--af-ink);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color 220ms ease,
+      color 220ms ease;
+
+    &:hover,
+    &[aria-pressed="true"] {
+      background-color: var(--af-ink);
+      color: var(--af-white);
+    }
+
+    &[aria-pressed="true"]:hover {
+      background-color: transparent;
+      color: var(--af-ink);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--af-ink);
+      outline-offset: 3px;
+    }
+  }
+
   &__viewport {
     overflow-x: auto;
     scroll-snap-type: x proximity;
@@ -295,12 +340,12 @@
 
   &__track {
     display: flex;
-    gap: clamp(28px, 3.5vw, 48px);
-    padding: 0 max(20px, calc((100vw - 1200px) / 2 + 12px));
+    gap: clamp(10px, 1.2vw, 16px);
+    padding: 0;
   }
 
   &__card {
-    flex: 0 0 clamp(300px, 32vw, 440px);
+    flex: 0 0 clamp(240px, 18vw, 260px);
     display: flex;
     flex-direction: column;
     background: transparent;
@@ -337,26 +382,11 @@
     text-align: center;
 
     h3 {
-      margin: 6px 0 6px;
-      font-size: 1.2rem;
+      margin: 0;
+      color: var(--af-muted);
+      font-size: 1.05rem;
       line-height: 1.35;
     }
-
-    p {
-      margin: 0 auto;
-      max-width: 32ch;
-      color: var(--af-muted);
-      font-size: 0.9rem;
-      line-height: 1.7;
-    }
-  }
-
-  &__num {
-    display: inline-block;
-    color: var(--af-green);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
   }
 }
 
@@ -722,6 +752,7 @@ html[lang^="zh"] .af-page {
   }
 
   .af-gallery__media img,
+  .af-gallery__theme-toggle,
   .af-circle-btn,
   .af-flow__item,
   .af-flow__panel {

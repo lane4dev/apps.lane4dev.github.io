@@ -28,11 +28,13 @@
           </div>
         </div>
 
-        {% if app_config.screenshots.size > 0 %}
+        {% assign hero_preview = app.home_preview | default: app_config.home_preview %}
+        {% if hero_preview %}
         <div class="af-hero__visual">
           <div class="af-phone-stage">
-            <img src="{{ app_config.home_preview.src | default: app_config.screenshots.first | relative_url }}"
+            <img src="{{ hero_preview.src | relative_url }}"
               alt="{{ app.home_preview_alt | default: app.name | escape }}"
+              width="{{ hero_preview.width }}" height="{{ hero_preview.height }}"
               loading="eager">
           </div>
         </div>
@@ -47,7 +49,7 @@
   </section>
 
   <!-- 1. Scroll-Driven Horizontal Parallax Ledger Gallery -->
-  {% if app.gallery_items and app_config.screenshots.size > 0 %}
+  {% if app.gallery_items and app.gallery_screens %}
   <section class="af-gallery" data-af-gallery>
     <div class="af-gallery__sticky">
       <div class="container">
@@ -56,27 +58,37 @@
             <p class="af-eyebrow">{{ app.gallery_eyebrow }}</p>
             <h2>{{ app.gallery_heading }}</h2>
           </div>
-          <p class="af-gallery__counter" aria-hidden="true">
-            <span data-af-current>01</span> / 0{{ app.gallery_items.size }}
-          </p>
+          <div class="af-gallery__tools">
+            <p class="af-gallery__counter" aria-hidden="true">
+              <span data-af-current>01</span> / {% if app.gallery_items.size < 10 %}0{% endif %}{{ app.gallery_items.size }}
+            </p>
+            <button type="button" class="af-gallery__theme-toggle"
+              data-af-theme-toggle
+              data-label-light="{{ app.gallery_theme_light | default: 'Light' }}"
+              data-label-dark="{{ app.gallery_theme_dark | default: 'Dark' }}"
+              aria-label="{{ app.gallery_theme_toggle_label | default: 'Switch screenshot appearance' }}"
+              aria-pressed="false">
+              <span data-af-theme-label>{{ app.gallery_theme_light | default: 'Light' }}</span>
+            </button>
+          </div>
         </header>
       </div>
 
       <div class="af-gallery__viewport" data-af-viewport>
         <div class="af-gallery__track" data-af-track>
           {% for item in app.gallery_items %}
-          {% assign shot_idx = item.screenshot_index | default: forloop.index0 %}
-          {% assign shot_src = app_config.screenshots[shot_idx] | default: app_config.screenshots.first %}
+          {% assign shot_light = app.gallery_screens.light | append: "/" | append: item.image %}
+          {% assign shot_dark = app.gallery_screens.dark | append: "/" | append: item.image %}
           <article class="af-gallery__card" data-af-card>
             <div class="af-gallery__media">
-              <img src="{{ shot_src | relative_url }}"
-                alt="{{ item.title | escape }} — {{ item.caption | escape }}"
+              <img src="{{ shot_light | relative_url }}"
+                data-af-shot-light="{{ shot_light | relative_url }}"
+                data-af-shot-dark="{{ shot_dark | relative_url }}"
+                alt="{{ app.name }} — {{ item.title | escape }}"
                 loading="lazy">
             </div>
             <div class="af-gallery__meta">
-              <span class="af-gallery__num">{{ item.num }}</span>
               <h3>{{ item.title }}</h3>
-              <p>{{ item.caption }}</p>
             </div>
           </article>
           {% endfor %}

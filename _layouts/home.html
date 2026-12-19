@@ -65,7 +65,7 @@ bodyClass: "page-apps-home"
               {% else %}
               {% assign app = site.data.apps[app_page.app_key] %}
               {% endif %}
-              {% assign preview = app_config.home_preview %}
+              {% assign preview = app.home_preview | default: app_config.home_preview %}
               {% assign preview_alt = app.home_preview_alt | default: app_config.home_preview_alt | default: app.name %}
               <div class="works-stage__media{% if forloop.first %} is-active{% endif %}"
                 data-works-media="{{ forloop.index0 }}">
@@ -109,7 +109,7 @@ bodyClass: "page-apps-home"
               {% else %}
               {% assign app = site.data.apps[app_page.app_key] %}
               {% endif %}
-              {% assign preview = app_config.home_preview %}
+              {% assign preview = app.home_preview | default: app_config.home_preview %}
               {% assign preview_alt = app.home_preview_alt | default: app_config.home_preview_alt | default: app.name %}
               {% assign story = app.home_story | default: app.short_description %}
               <article class="works-stage__copy{% if forloop.first %} is-active{% endif %}"

@@ -797,6 +797,29 @@ if (afGallery && motionAllowed) {
   measureAfGeometry();
 }
 
+var afThemeToggle = document.querySelector('[data-af-theme-toggle]');
+
+if (afThemeToggle) {
+  var afThemeGallery = afThemeToggle.closest('[data-af-gallery]');
+  var afThemeImages = afThemeGallery ? afThemeGallery.querySelectorAll('[data-af-shot-light]') : [];
+  var afThemeLabel = afThemeToggle.querySelector('[data-af-theme-label]');
+  var afThemeMode = 'light';
+
+  afThemeToggle.addEventListener('click', function() {
+    afThemeMode = afThemeMode === 'light' ? 'dark' : 'light';
+    afThemeImages.forEach(function(img) {
+      var nextSrc = img.getAttribute('data-af-shot-' + afThemeMode);
+      if (nextSrc) {
+        img.setAttribute('src', nextSrc);
+      }
+    });
+    afThemeToggle.setAttribute('aria-pressed', afThemeMode === 'dark' ? 'true' : 'false');
+    if (afThemeLabel) {
+      afThemeLabel.textContent = afThemeToggle.getAttribute('data-label-' + afThemeMode) || afThemeMode;
+    }
+  });
+}
+
 var afFlow = document.querySelector('[data-af-flow]');
 
 if (afFlow) {
