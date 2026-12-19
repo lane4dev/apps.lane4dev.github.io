@@ -409,7 +409,6 @@
       height: 100%;
       max-width: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 18px 34px rgba(53, 53, 53, 0.12));
       transform: translate3d(var(--af-img-shift, 0px), 0, 0);
       will-change: transform;
     }
