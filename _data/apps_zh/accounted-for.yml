@@ -105,7 +105,7 @@ philosophy_paragraphs:
   - "安静、克制、数据留在你手里——它不替你做决定，只在关键时刻把账算明白。"
 
 pillars_eyebrow: "FEATURES"
-pillars_heading: "预算、分析与复盘，顺手连成一条线"
+pillars_heading: "预算、分析与复盘，\n顺手连成一条线"
 pillars:
   - num: "(01)"
     title: "基于真实账本的 AI 财务顾问"
