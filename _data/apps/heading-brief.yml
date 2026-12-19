@@ -1,8 +1,8 @@
 name: "AI Heading Brief"
 slug: "heading-brief"
-app_icon: "/assets/images/heading-brief/app_logo.png"
+app_icon: "/assets/images/heading-brief/app_logo.webp"
 screenshots:
-  - "/assets/images/heading-brief/screen_shoot/01.png"
+  - "/assets/images/heading-brief/screen_shoot/01.webp"
 tagline: "Get to the point, one section at a time."
 short_description: "Summarize any article section right beside the original text without leaving the page, using the AI provider and model you choose."
 home_story: "AI shouldn't read on your behalf—there is no real substitute for engaging directly with original, primary text. AI Heading Brief is simply meant to take the friction out of diving into long writing. By placing a short preview right beside each heading, it gives your mind a few anchors before you read on—not to skip the text, but to enter it with sharper focus."
@@ -11,7 +11,7 @@ status: "Available on the Chrome Web Store"
 platform: "Chrome"
 home_channel: "Chrome Web Store"
 home_preview:
-  src: "/assets/images/heading-brief/screen_shoot/01.png"
+  src: "/assets/images/heading-brief/screen_shoot/01.webp"
   variant: "window"
   width: 2061
   height: 1221
@@ -19,7 +19,7 @@ home_preview_alt: "AI Heading Brief showing an inline section summary beside a W
 
 store_enabled: true
 store_type: "chrome-web-store"
-store_badge: "/assets/images/heading-brief/btn_chrome_store.png"
+store_badge: "/assets/images/heading-brief/btn_chrome_store.webp"
 store_url: "https://chromewebstore.google.com/detail/moibeilckahapebcgmgnhpdjnmlhbafk"
 store_label: "Chrome Web Store"
 
