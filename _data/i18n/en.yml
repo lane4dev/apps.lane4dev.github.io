@@ -50,6 +50,7 @@ app:
   transparency_intro: "Review the policy, service terms, and support options before using cloud-backed features."
 nav:
   overview: "Overview"
+  guide: "Guide"
   custom_packs: "Custom Packs"
   privacy_policy: "Privacy Policy"
   terms_of_service: "Terms of Service"

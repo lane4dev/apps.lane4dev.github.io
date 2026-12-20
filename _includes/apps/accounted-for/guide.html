@@ -1,0 +1,154 @@
+{% assign app = include.app %}
+{% assign guide = include.guide %}
+
+<div class="af-page af-guide" data-af-guide data-guide-mode="coach">
+  <div class="container af-guide-shell">
+    <aside class="af-guide-toc">
+      <nav class="af-guide-toc__inner" aria-label="{{ guide.hero.jump_label | escape }}">
+        <p class="af-guide-toc__root">{{ guide.hero.jump_label }}</p>
+        <ol class="af-guide-toc__tree">
+          {% for scenario in guide.scenarios %}
+          <li class="af-guide-toc__item">
+            <a class="af-guide-toc__link" href="#{{ scenario.id }}" data-af-guide-jump>
+              <span class="af-guide-toc__num">{{ scenario.number }}</span>
+              <span class="af-guide-toc__title">{{ scenario.title }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ol>
+      </nav>
+    </aside>
+
+    <div class="af-guide-main">
+      <header class="af-guide-hero">
+        <p class="af-eyebrow">{{ guide.hero.eyebrow }}</p>
+        <h1>{{ guide.hero.title }}</h1>
+        <p class="af-guide-hero__lead">{{ guide.hero.lead }}</p>
+      </header>
+
+      <div class="af-guide-scenarios">
+        {% for scenario in guide.scenarios %}
+        <section class="af-guide-scenario" id="{{ scenario.id }}" aria-labelledby="af-guide-title-{{ scenario.id }}">
+          <header class="af-guide-scenario__head">
+            <p class="af-guide-scenario__num">{{ scenario.number }}</p>
+            <div>
+              <h2 id="af-guide-title-{{ scenario.id }}">{{ scenario.title }}</h2>
+              <p class="af-guide-scenario__when">{{ scenario.when }}</p>
+            </div>
+          </header>
+
+          <div class="af-guide-panels">
+            <section class="af-guide-panel af-guide-panel--classic" aria-label="{{ guide.mode.classic | escape }}">
+              <p class="af-guide-panel__mode">{{ guide.mode.classic }}</p>
+
+              <div class="af-guide-stepper" data-af-stepper>
+                {% for step in scenario.classic.steps %}
+                {% assign shot_path = guide.screens.light | append: "/" | append: step.image %}
+                <article class="af-guide-step{% if forloop.first %} is-active{% endif %}" data-af-step="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
+                  <div class="af-guide-step__media">
+                    <img src="{{ shot_path | relative_url }}"
+                      alt="{{ app.name }} — {{ step.title | escape }}"
+                      width="1096" height="2560" loading="lazy">
+                  </div>
+                  <p class="af-guide-step__num">0{{ forloop.index }}</p>
+                  <h3>{{ step.title }}</h3>
+                  <p class="af-guide-step__desc">{{ step.desc }}</p>
+                </article>
+                {% endfor %}
+
+                <div class="af-guide-stepper__controls">
+                  <button class="af-guide-stepper__nav" type="button" data-af-step-prev disabled>
+                    <span aria-hidden="true">←</span>
+                    {{ guide.stepper.prev }}
+                  </button>
+                  <div class="af-guide-stepper__dots" role="group" aria-label="{{ guide.stepper.step_label | escape }}">
+                    {% for step in scenario.classic.steps %}
+                    <button class="af-guide-stepper__dot{% if forloop.first %} is-active{% endif %}" type="button"
+                      data-af-step-dot="{{ forloop.index0 }}"
+                      aria-label="{{ guide.stepper.step_label }} {{ forloop.index }}"
+                      {% if forloop.first %}aria-current="step"{% endif %}>0{{ forloop.index }}</button>
+                    {% endfor %}
+                  </div>
+                  <button class="af-guide-stepper__nav" type="button" data-af-step-next>
+                    {{ guide.stepper.next }}
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="af-guide-panel af-guide-panel--coach" aria-label="{{ guide.mode.coach | escape }}">
+              <p class="af-guide-panel__mode">{{ guide.mode.coach }}</p>
+
+              <div class="af-guide-coach">
+                <div class="af-guide-coach__media">
+                  {% assign poster_path = guide.screens.light | append: "/" | append: scenario.coach.poster %}
+                  <div class="af-phone-stage af-phone-stage--guide">
+                    <div class="af-phone-stage__screen">
+                      {% if scenario.coach.video and scenario.coach.video != "" %}
+                      <video class="af-phone-stage__video"
+                        playsinline muted loop controls preload="metadata"
+                        poster="{{ poster_path | relative_url }}"
+                        aria-label="{{ app.name }} — {{ scenario.title | escape }}">
+                        <source src="{{ scenario.coach.video | relative_url }}" type="video/mp4">
+                      </video>
+                      {% else %}
+                      <img class="af-guide__poster"
+                        src="{{ poster_path | relative_url }}"
+                        alt="{{ app.name }} — {{ scenario.title | escape }}"
+                        width="1096" height="2560" loading="lazy">
+                      {% endif %}
+                    </div>
+                    <img class="af-phone-stage__frame" src="{{ '/assets/images/sony_xperia_v_21x9.svg' | relative_url }}"
+                      alt="" width="900" height="2100" aria-hidden="true">
+                  </div>
+                </div>
+
+                <div class="af-guide-coach__notes">
+                  <p class="af-guide-coach__label">{{ guide.coach_labels.highlights }}</p>
+                  <ul class="af-guide-highlights">
+                    {% for highlight in scenario.coach.highlights %}
+                    <li>{{ highlight }}</li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+        {% endfor %}
+      </div>
+
+      <section class="af-guide-sample" aria-labelledby="af-guide-sample-title">
+        <div class="af-guide-sample__card">
+          <p class="af-eyebrow">{{ guide.sample.eyebrow }}</p>
+          <h2 id="af-guide-sample-title">{{ guide.sample.heading }}</h2>
+          <p class="af-guide-sample__lead">{{ guide.sample.lead }}</p>
+          <ol class="af-guide-sample__steps">
+            {% for step in guide.sample.steps %}
+            <li>
+              <span class="af-guide-sample__num">0{{ forloop.index }}</span>
+              <div>
+                <h3>{{ step.title }}</h3>
+                <p class="af-guide-sample__desc">{{ step.desc }}</p>
+              </div>
+            </li>
+            {% endfor %}
+          </ol>
+          <div class="af-guide-sample__action">
+            {% if guide.sample_backup_url and guide.sample_backup_url != "" %}
+            <a class="af-guide-sample__btn" href="{{ guide.sample_backup_url | relative_url }}" download>{{ guide.sample.button_label }}</a>
+            {% else %}
+            <p class="af-guide-sample__placeholder">{{ guide.sample.placeholder }}</p>
+            {% endif %}
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="af-guide-modes" role="group" aria-label="{{ guide.mode.label | escape }}">
+    <button class="af-guide-switch__btn" type="button" data-af-guide-mode-btn="classic" aria-pressed="false">{{ guide.mode.classic }}</button>
+    <button class="af-guide-switch__btn is-active" type="button" data-af-guide-mode-btn="coach" aria-pressed="true">{{ guide.mode.coach }}</button>
+  </div>
+</div>

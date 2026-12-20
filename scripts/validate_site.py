@@ -38,6 +38,8 @@ required_paths = [
     ROOT / "zh" / "beyond-words" / "terms.md",
     ROOT / "zh" / "beyond-words" / "support.md",
     ROOT / "zh" / "beyond-words" / "custom-context-packs.md",
+    ROOT / "apps" / "accounted-for" / "guide.md",
+    ROOT / "zh" / "accounted-for" / "guide.md",
 ]
 
 for required in required_paths:

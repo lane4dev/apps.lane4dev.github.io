@@ -19,6 +19,7 @@ home_preview:
 home_preview_alt: "记然报表界面预览：展示支出分类环形图与各分类汇总金额"
 
 base_path: "/zh/accounted-for/"
+guide_path: "/zh/accounted-for/guide/"
 privacy_path: "/zh/accounted-for/privacy/"
 terms_path: "/zh/accounted-for/terms/"
 support_path: "/zh/accounted-for/support/"

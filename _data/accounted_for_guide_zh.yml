@@ -1,0 +1,176 @@
+screens:
+  light: "/assets/images/accounted-for/screen_shoot_zh_light"
+
+hero:
+  eyebrow: "使用指南"
+  title: "记然使用指南"
+  lead: "同一本本地账本，两种掌控方式。可以用传统界面逐笔手动记录，也可以直接与财务顾问对话梳理。两种方式读写的是同一份设备本地数据。"
+  jump_label: "场景目录"
+
+mode:
+  label: "选择指南视图"
+  classic: "传统界面"
+  coach: "财务顾问"
+
+stepper:
+  prev: "上一步"
+  next: "下一步"
+  step_label: "步骤"
+
+coach_labels:
+  highlights: "运作方式"
+
+sample_backup_url: ""
+
+sample:
+  eyebrow: "示例账本"
+  heading: "用示例账本快速体验"
+  lead: "导入一份精简的示例账本，在不触碰你自己数据的前提下走完上面的六个场景。"
+  steps:
+    - title: "获取示例备份"
+      desc: "示例链接开放后，下载这份 .flbackup 示例文件。你也可以先在「设置 → 通用 → 数据管理 → 立即备份」导出自己的账本。"
+    - title: "在记然中恢复"
+      desc: "打开「设置 → 通用 → 数据管理 → 恢复备份」，选择 .flbackup 文件，如有加密密码则输入后确认。恢复操作会替换当前账本。"
+    - title: "体验后重新开始"
+      desc: "用示例数据走完上面的场景。准备记录自己的账本时，在设置中清除本机数据，或恢复你自己的备份。"
+  button_label: "下载示例账本"
+  placeholder: "示例账本下载链接暂未开放，请稍后再来；你也可以先用自己的账本跟着体验。"
+
+scenarios:
+  - id: "purchase-cooldown"
+    number: "01"
+    title: "买前冷静期"
+    when: "在准备下单一件大额商品前，先看清这笔支出会对本月预算造成什么影响。"
+    classic:
+      steps:
+        - title: "查看本月可用余量"
+          desc: "打开预算页，查看扣除固定账单与待入账项目后的预计余额。"
+          image: "06_budget_home.webp"
+        - title: "把想买的东西记下来"
+          desc: "在记一笔中选择「一次性计划」或直接入账，并指定分类与账户。"
+          image: "02_ledger_add.webp"
+        - title: "看看对分类预算的影响"
+          desc: "进入对应分类预算，确认剩余额度与近期支出变化。"
+          image: "08_budget_category.webp"
+    coach:
+      highlights:
+        - "读取本机账本里的预算余量、分类支出和过往「后悔」评价。"
+        - "生成一张购买评估卡，给出预计剩余预算与冷静期建议。"
+        - "确认「冷静期」或自行记账前，不会写入任何记录。"
+      video: "/assets/videos/accounted-for/purchase_cooldown_zh.mp4"
+      poster: "10_coach_cooldown.webp"
+
+  - id: "daily-logging"
+    number: "02"
+    title: "日常记一笔与查旧账"
+    when: "随手记下一笔刚发生的开销，或者翻出几周前的某笔旧账。"
+    classic:
+      steps:
+        - title: "记一笔"
+          desc: "点开记一笔，选择收入、支出或转账，填写金额、分类、账户，也可补充备注或附件。"
+          image: "02_ledger_add.webp"
+        - title: "浏览账本明细"
+          desc: "在账本列表中按日期与账户查看每一笔收支记录。"
+          image: "01_ledger.webp"
+        - title: "查找旧账"
+          desc: "用搜索与筛选按关键词、分类、账户或日期缩小范围。"
+          image: "03_ledger_search.webp"
+    coach:
+      highlights:
+        - "检索本机账本里的交易、分类、标签与备注。"
+        - "直接用汇总数字或匹配明细回答，不必翻阅表格。"
+        - "也能在对话里草拟新交易，只有确认卡片后才会入账。"
+      video: ""
+      poster: "12_coach_spending.webp"
+
+  - id: "monthly-budget"
+    number: "03"
+    title: "月初预算与固定周期账单"
+    when: "新的一月开始，想把房租、订阅等固定开销算进去，再定一套切合实际的分类预算。"
+    classic:
+      steps:
+        - title: "查看并设定月度预算"
+          desc: "打开预算页，查看预计余额并调整各分类限额。"
+          image: "06_budget_home.webp"
+        - title: "细调分类预算"
+          desc: "进入单个分类，调整预算额度并对照近几个月花销。"
+          image: "08_budget_category.webp"
+        - title: "安排固定与周期账单"
+          desc: "添加重复支出或计划账单，让待入账金额提前计入本月预算。"
+          image: "17_recurring.webp"
+    coach:
+      highlights:
+        - "读取周期账单、计划支出、收入与历史分类花销。"
+        - "把建议的分类限额整理成一张可编辑的确认卡片。"
+        - "确认前预算不会变动，确认后的修改也支持撤销。"
+      video: ""
+      poster: "09_butler_briefing.webp"
+
+  - id: "budget-rebalance"
+    number: "04"
+    title: "月中超支时的跨分类调拨"
+    when: "某个分类花超了，另一个分类还有余量，需要在不抬高总预算的前提下挪一挪。"
+    classic:
+      steps:
+        - title: "找出吃紧的分类"
+          desc: "打开预算页，定位已经超支或接近上限的分类。"
+          image: "06_budget_home.webp"
+        - title: "调整分类限额"
+          desc: "进入该分类，点击「调整预算」，修改本月的限额。"
+          image: "08_budget_category.webp"
+        - title: "核对整月计划"
+          desc: "到月度复盘里对照变化，确认总预算仍与收入匹配。"
+          image: "07_budget_review.webp"
+    coach:
+      highlights:
+        - "读取本月支出、各分类余量与待入账账单。"
+        - "生成调拨卡片，明确列出从哪个分类挪出多少、补进哪个分类。"
+        - "你确认后才会应用，且调拨仅作用于本月。"
+      video: ""
+      poster: "11_coach_rebalance.webp"
+
+  - id: "monthly-review"
+    number: "05"
+    title: "月底复盘与攒钱目标规划"
+    when: "月底回头看这个月花得值不值，并顺手为下一阶段定一个攒钱目标。"
+    classic:
+      steps:
+        - title: "复盘整月收支"
+          desc: "打开复盘页，查看现金流、分类归属、常用标签与「超值 / 一般 / 后悔」评价。"
+          image: "07_budget_review.webp"
+        - title: "查看整体报表"
+          desc: "进入报表页，查看分类汇总与跨月趋势图。"
+          image: "05_reports.webp"
+        - title: "设定攒钱目标"
+          desc: "添加目标金额、目标月份与每月分配额度。"
+          image: "06b_budget_goals.webp"
+    coach:
+      highlights:
+        - "读取月度汇总、标签、消费评价与现有攒钱目标。"
+        - "总结消费规律，并以确认卡片的形式提出攒钱目标建议。"
+        - "确认后才创建目标，之后也支持一键撤销。"
+      video: ""
+      poster: "13_coach_savings.webp"
+
+  - id: "memories-alerts"
+    number: "06"
+    title: "长期记忆与离线主动提醒规则"
+    when: "希望财务顾问记住你的个人偏好，或者让记然在设备本地主动提醒预算与账单异常。"
+    classic:
+      steps:
+        - title: "管理财务顾问记忆"
+          desc: "查看、编辑或删除已保存的消费目标与偏好，后续对话会继续参考。"
+          image: "14_advisor_memories.webp"
+        - title: "选择提醒规则"
+          desc: "开启预算预警、大额账单提醒、信用卡还款提醒，并设置分类例外。"
+          image: "15_sentinel_rules.webp"
+        - title: "备份与管理数据"
+          desc: "在设置中查看偏好、备份与数据管理选项。"
+          image: "18_settings.webp"
+    coach:
+      highlights:
+        - "读取设备上的长期记忆与提醒规则。"
+        - "把偏好整理成记忆卡片或规则卡片，交给你确认。"
+        - "提醒规则在本地评估，不需要联网调用服务端。"
+      video: ""
+      poster: "15_sentinel_rules.webp"

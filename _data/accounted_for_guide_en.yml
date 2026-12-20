@@ -1,0 +1,176 @@
+screens:
+  light: "/assets/images/accounted-for/screen_shoot_en_light"
+
+hero:
+  eyebrow: "GUIDE"
+  title: "Accounted For Guide"
+  lead: "One local ledger, two ways to stay in control. Handle every entry yourself in Classic UI, or think it through with the Coach in conversation. Both read and write the same on-device data."
+  jump_label: "Jump to a scenario"
+
+mode:
+  label: "Choose guide view"
+  classic: "Classic UI"
+  coach: "Coach"
+
+stepper:
+  prev: "Prev"
+  next: "Next"
+  step_label: "Step"
+
+coach_labels:
+  highlights: "How it works"
+
+sample_backup_url: ""
+
+sample:
+  eyebrow: "SAMPLE LEDGER"
+  heading: "Try the scenarios with a sample ledger"
+  lead: "Import a small sample ledger to walk through every scenario above without touching your own numbers."
+  steps:
+    - title: "Get the sample backup"
+      desc: "Download the .flbackup sample file once the link is available. You can also export your own ledger from Settings → General → Data management → Back up now."
+    - title: "Restore it in Accounted For"
+      desc: "Open Settings → General → Data management → Restore backup, choose the .flbackup file, enter the password if it is encrypted, and confirm. Restoring replaces the current ledger."
+    - title: "Explore, then start fresh"
+      desc: "Try each scenario above with realistic data. When you are ready for your own ledger, clear local data in Settings or restore your own backup."
+  button_label: "Download sample backup"
+  placeholder: "The sample backup link is not available yet. Check back soon, or follow along with your own ledger."
+
+scenarios:
+  - id: "purchase-cooldown"
+    number: "01"
+    title: "Purchase cooldown"
+    when: "You are about to buy something expensive and want to know how it affects this month's budget before paying."
+    classic:
+      steps:
+        - title: "Check what is left this month"
+          desc: "Open Budget to see projected remainder after fixed bills and pending items."
+          image: "06_budget_home.webp"
+        - title: "Plan or record the purchase"
+          desc: "Add the expense as a one-time plan or post it now with a category and account."
+          image: "02_ledger_add.webp"
+        - title: "Review the category impact"
+          desc: "Open the category budget to see remaining room and recent spending."
+          image: "08_budget_category.webp"
+    coach:
+      highlights:
+        - "Reads your local budget, remaining room, and recent regret ratings."
+        - "Returns a purchase check card with projected remainder and a suggested cooldown."
+        - "Nothing is recorded until you confirm Cool off or add it yourself."
+      video: "/assets/videos/accounted-for/purchase_cooldown_en.mp4"
+      poster: "10_coach_cooldown.webp"
+
+  - id: "daily-logging"
+    number: "02"
+    title: "Daily logging and looking up old entries"
+    when: "You want to log a receipt in seconds, or find that one purchase from weeks ago."
+    classic:
+      steps:
+        - title: "Log a transaction"
+          desc: "Tap add, pick Income, Expense, or Transfer, enter the amount, category, account, and an optional note or attachment."
+          image: "02_ledger_add.webp"
+        - title: "Browse the ledger"
+          desc: "Review every entry in one list, grouped by date and account."
+          image: "01_ledger.webp"
+        - title: "Find an old entry"
+          desc: "Use search and filters to narrow by keyword, category, account, or date."
+          image: "03_ledger_search.webp"
+    coach:
+      highlights:
+        - "Searches your local ledger, categories, tags, and notes."
+        - "Answers with totals or the matching entries, no spreadsheet needed."
+        - "Can draft a new entry in chat; it only saves after you confirm the card."
+      video: ""
+      poster: "12_coach_spending.webp"
+
+  - id: "monthly-budget"
+    number: "03"
+    title: "Monthly budget and fixed bills"
+    when: "A new month starts and you want realistic category limits that account for rent, subscriptions, and other fixed costs."
+    classic:
+      steps:
+        - title: "Set the month's budget"
+          desc: "Open Budget to review projected remainder and adjust category limits."
+          image: "06_budget_home.webp"
+        - title: "Tune each category"
+          desc: "Open a category to adjust its budget and compare against recent months."
+          image: "08_budget_category.webp"
+        - title: "Add fixed and recurring bills"
+          desc: "Create repeating or planned expenses so upcoming bills count toward the month before they post."
+          image: "17_recurring.webp"
+    coach:
+      highlights:
+        - "Reads recurring bills, planned expenses, income, and past category spending."
+        - "Proposes category limits as an editable confirmation card."
+        - "Budgets stay unchanged until you confirm the card, and confirmed changes can be undone."
+      video: ""
+      poster: "09_butler_briefing.webp"
+
+  - id: "budget-rebalance"
+    number: "04"
+    title: "Rebalancing budgets mid-month"
+    when: "One category is running over while another still has room, and you need to shift the plan without raising the total."
+    classic:
+      steps:
+        - title: "Spot the category at risk"
+          desc: "Open Budget and find the category that is over or close to its limit."
+          image: "06_budget_home.webp"
+        - title: "Adjust the limit"
+          desc: "Open the category, tap Adjust budget, and move its limit for this month."
+          image: "08_budget_category.webp"
+        - title: "Check the monthly picture"
+          desc: "Compare the change in Review so the total plan still matches your income."
+          image: "07_budget_review.webp"
+    coach:
+      highlights:
+        - "Reads this month's spending, each category's remaining room, and pending bills."
+        - "Builds a rebalance card showing the exact From and To amounts."
+        - "Apply only after you confirm; the shift is scoped to this month."
+      video: ""
+      poster: "11_coach_rebalance.webp"
+
+  - id: "monthly-review"
+    number: "05"
+    title: "Monthly review and savings goals"
+    when: "The month is wrapping up and you want to see what was worth it, what was not, and plan the next savings target."
+    classic:
+      steps:
+        - title: "Review the month"
+          desc: "Open Review for cash flow, category attribution, top tags, and Worth it / Meh / Regret ratings."
+          image: "07_budget_review.webp"
+        - title: "Check the big picture"
+          desc: "Visit Reports for category totals and trend charts across months."
+          image: "05_reports.webp"
+        - title: "Set a savings goal"
+          desc: "Add a goal with a target amount, target month, and monthly allocation."
+          image: "06b_budget_goals.webp"
+    coach:
+      highlights:
+        - "Reads monthly totals, tags, satisfaction ratings, and existing savings goals."
+        - "Summarizes patterns and proposes a goal as a confirmation card."
+        - "Creates the goal only when you confirm, with a one-tap undo afterwards."
+      video: ""
+      poster: "13_coach_savings.webp"
+
+  - id: "memories-alerts"
+    number: "06"
+    title: "Long-term memories and offline alerts"
+    when: "You want the Coach to remember your rules, or have Accounted For flag budget and bill issues on-device without contacting a server."
+    classic:
+      steps:
+        - title: "Manage Coach memories"
+          desc: "View, edit, or remove saved goals and preferences the Coach uses in future chats."
+          image: "14_advisor_memories.webp"
+        - title: "Choose reminder rules"
+          desc: "Enable budget warnings, large bill alerts, credit card reminders, and category exceptions."
+          image: "15_sentinel_rules.webp"
+        - title: "Back up and manage data"
+          desc: "Review app preferences, backups, and data controls in Settings."
+          image: "18_settings.webp"
+    coach:
+      highlights:
+        - "Reads saved memories and reminder rules from your device."
+        - "Turns a preference into a memory card or rule card for confirmation."
+        - "Alerts are evaluated locally; no server call is needed."
+      video: ""
+      poster: "15_sentinel_rules.webp"

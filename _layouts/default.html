@@ -45,6 +45,9 @@
   </div>
   {% include layout/footer.html %}
   <script src="{{ '/assets/js/scripts.js' | relative_url }}"></script>
+  {% if page.translation_key == "accounted-for-guide" %}
+  <script src="{{ '/assets/js/accounted-for-guide.js' | relative_url }}"></script>
+  {% endif %}
   {% if page.translation_key == "beyond-words-custom-context-packs" %}
   <script src="{{ '/assets/js/copy-pack-url.js' | relative_url }}"></script>
   {% endif %}

@@ -78,6 +78,7 @@ $sub-footer-text-color: $white;
 // Apps (independent per-app styles)
 @import "apps/beyond-words";
 @import "apps/accounted-for";
+@import "apps/accounted-for-guide";
 @import "apps/heading-brief";
 
 // Base typography and document defaults — imported last so element-level

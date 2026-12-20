@@ -1,0 +1,17 @@
+---
+layout: default
+bodyClass: "page-app-detail page-app-guide"
+---
+
+{% assign current_lang = page.lang | default: site.lang | default: "en" %}
+{% assign t = site.data.i18n[current_lang] | default: site.data.i18n.en %}
+{% if current_lang == "zh-CN" %}
+  {% assign app = site.data.apps_zh[page.app_key] %}
+  {% assign guide = site.data.accounted_for_guide_zh %}
+{% else %}
+  {% assign app = site.data.apps[page.app_key] %}
+  {% assign guide = site.data.accounted_for_guide_en %}
+{% endif %}
+
+{% include shared/nav.html app=app %}
+{% include apps/accounted-for/guide.html app=app guide=guide %}

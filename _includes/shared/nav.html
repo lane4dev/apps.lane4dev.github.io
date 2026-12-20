@@ -7,6 +7,9 @@
     </a>
     <div class="app-nav__links">
       <a href="{{ include.app.base_path | relative_url }}" {% if page.url == include.app.base_path %}aria-current="page"{% endif %}>{{ t.nav.overview }}</a>
+      {% if include.app.guide_path %}
+      <a href="{{ include.app.guide_path | relative_url }}" {% if page.url == include.app.guide_path %}aria-current="page"{% endif %}>{{ t.nav.guide }}</a>
+      {% endif %}
       {% if include.app.custom_packs_path %}
       <a href="{{ include.app.custom_packs_path | relative_url }}" {% if page.url == include.app.custom_packs_path %}aria-current="page"{% endif %}>{{ t.nav.custom_packs }}</a>
       {% endif %}

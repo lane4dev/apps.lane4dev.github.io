@@ -24,6 +24,7 @@ home_preview_alt: "Accounted For reports screen displaying an expense donut char
 store_enabled: false
 
 base_path: "/accounted-for/"
+guide_path: "/accounted-for/guide/"
 privacy_path: "/accounted-for/privacy/"
 terms_path: "/accounted-for/terms/"
 support_path: "/accounted-for/support/"
