@@ -164,6 +164,40 @@
   });
 
   // ---------------------------------------------------------------------------
+  // Coach notes — zero-height-shift toggle between prompt and highlights
+  // ---------------------------------------------------------------------------
+  var coachNotes = Array.prototype.slice.call(guide.querySelectorAll('[data-af-coach-notes]'));
+
+  coachNotes.forEach(function (box) {
+    var toggle = box.querySelector('[data-af-coach-toggle]');
+    var textEl = box.querySelector('.af-guide-coach__switch-text');
+    var promptPane = box.querySelector('[data-af-coach-pane="prompt"]');
+    var highlightsPane = box.querySelector('[data-af-coach-pane="highlights"]');
+
+    if (!toggle || !promptPane || !highlightsPane) {
+      return;
+    }
+
+    toggle.addEventListener('click', function () {
+      var showingHighlights = box.getAttribute('data-coach-view') === 'highlights';
+      var nextView = showingHighlights ? 'prompt' : 'highlights';
+
+      box.setAttribute('data-coach-view', nextView);
+      promptPane.classList.toggle('is-active', nextView === 'prompt');
+      highlightsPane.classList.toggle('is-active', nextView === 'highlights');
+      promptPane.setAttribute('aria-hidden', nextView === 'prompt' ? 'false' : 'true');
+      highlightsPane.setAttribute('aria-hidden', nextView === 'highlights' ? 'false' : 'true');
+      toggle.setAttribute('aria-expanded', nextView === 'highlights' ? 'true' : 'false');
+
+      if (textEl) {
+        textEl.textContent = nextView === 'highlights'
+          ? toggle.getAttribute('data-label-back')
+          : toggle.getAttribute('data-label-more');
+      }
+    });
+  });
+
+  // ---------------------------------------------------------------------------
   // Smooth scenario jump + active TOC state
   // ---------------------------------------------------------------------------
   var jumpLinks = Array.prototype.slice.call(guide.querySelectorAll('[data-af-guide-jump]'));

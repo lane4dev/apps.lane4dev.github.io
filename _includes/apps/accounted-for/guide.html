@@ -50,9 +50,11 @@
                       alt="{{ app.name }} — {{ step.title | escape }}"
                       width="1096" height="2560" loading="lazy">
                   </div>
-                  <p class="af-guide-step__num">0{{ forloop.index }}</p>
-                  <h3>{{ step.title }}</h3>
-                  <p class="af-guide-step__desc">{{ step.desc }}</p>
+                  <div class="af-guide-step__body">
+                    <p class="af-guide-step__num">0{{ forloop.index }}</p>
+                    <h3>{{ step.title }}</h3>
+                    <p class="af-guide-step__desc">{{ step.desc }}</p>
+                  </div>
                 </article>
                 {% endfor %}
 
@@ -104,13 +106,32 @@
                   </div>
                 </div>
 
-                <div class="af-guide-coach__notes">
-                  <p class="af-guide-coach__label">{{ guide.coach_labels.highlights }}</p>
-                  <ul class="af-guide-highlights">
-                    {% for highlight in scenario.coach.highlights %}
-                    <li>{{ highlight }}</li>
-                    {% endfor %}
-                  </ul>
+                <div class="af-guide-coach__notes" data-af-coach-notes data-coach-view="prompt">
+                  <div class="af-guide-coach__stage">
+                    {% if scenario.coach.prompt %}
+                    <div class="af-guide-coach__pane af-guide-coach__pane--prompt is-active" data-af-coach-pane="prompt">
+                      <p class="af-guide-prompt__label">{{ guide.coach_labels.prompt }}</p>
+                      <p class="af-guide-prompt__text">{{ scenario.coach.prompt }}</p>
+                    </div>
+                    {% endif %}
+                    <div class="af-guide-coach__pane af-guide-coach__pane--highlights" data-af-coach-pane="highlights" aria-hidden="true">
+                      <p class="af-guide-prompt__label">{{ guide.coach_labels.highlights }}</p>
+                      <ul class="af-guide-highlights">
+                        {% for highlight in scenario.coach.highlights %}
+                        <li>{{ highlight }}</li>
+                        {% endfor %}
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="af-guide-coach__actions">
+                    <button class="af-guide-coach__switch" type="button" data-af-coach-toggle
+                      aria-expanded="false"
+                      data-label-more="{{ guide.coach_labels.highlights | escape }}"
+                      data-label-back="{{ guide.coach_labels.back_to_prompt | escape }}">
+                      <span class="af-guide-coach__switch-text">{{ guide.coach_labels.highlights }}</span>
+                      <span class="af-guide-coach__switch-arrow" aria-hidden="true">→</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </section>
@@ -121,6 +142,7 @@
 
       <section class="af-guide-sample" aria-labelledby="af-guide-sample-title">
         <div class="af-guide-sample__card">
+          {% if guide.sample_backup_url and guide.sample_backup_url != "" %}
           <p class="af-eyebrow">{{ guide.sample.eyebrow }}</p>
           <h2 id="af-guide-sample-title">{{ guide.sample.heading }}</h2>
           <p class="af-guide-sample__lead">{{ guide.sample.lead }}</p>
@@ -136,12 +158,13 @@
             {% endfor %}
           </ol>
           <div class="af-guide-sample__action">
-            {% if guide.sample_backup_url and guide.sample_backup_url != "" %}
             <a class="af-guide-sample__btn" href="{{ guide.sample_backup_url | relative_url }}" download>{{ guide.sample.button_label }}</a>
-            {% else %}
-            <p class="af-guide-sample__placeholder">{{ guide.sample.placeholder }}</p>
-            {% endif %}
           </div>
+          {% else %}
+          <p class="af-eyebrow">{{ guide.sample.fallback_eyebrow }}</p>
+          <h2 id="af-guide-sample-title">{{ guide.sample.fallback_heading }}</h2>
+          <p class="af-guide-sample__lead af-guide-sample__lead--flush">{{ guide.sample.fallback_body }}</p>
+          {% endif %}
         </div>
       </section>
     </div>

@@ -2,10 +2,10 @@ screens:
   light: "/assets/images/accounted-for/screen_shoot_en_light"
 
 hero:
-  eyebrow: "GUIDE"
+  eyebrow: "Guide"
   title: "Accounted For Guide"
-  lead: "One local ledger, two ways to stay in control. Handle every entry yourself in Classic UI, or think it through with the Coach in conversation. Both read and write the same on-device data."
-  jump_label: "Jump to a scenario"
+  lead: "One local ledger, two ways to stay in control. Handle every entry yourself in Classic UI, or talk things through with the Coach. Everything stays on your device—and any change the Coach suggests arrives as a confirmation card you approve first, with one-tap undo."
+  jump_label: "Scenarios"
 
 mode:
   label: "Choose guide view"
@@ -18,29 +18,33 @@ stepper:
   step_label: "Step"
 
 coach_labels:
-  highlights: "How it works"
+  prompt: "Try asking"
+  highlights: "What the Coach does"
+  back_to_prompt: "Back to prompt"
 
 sample_backup_url: ""
 
 sample:
-  eyebrow: "SAMPLE LEDGER"
+  eyebrow: "Sample ledger"
   heading: "Try the scenarios with a sample ledger"
   lead: "Import a small sample ledger to walk through every scenario above without touching your own numbers."
   steps:
     - title: "Get the sample backup"
-      desc: "Download the .flbackup sample file once the link is available. You can also export your own ledger from Settings → General → Data management → Back up now."
+      desc: "Download the .flbackup sample file. You can also export your own ledger from Settings → General → Data management → Back up now."
     - title: "Restore it in Accounted For"
       desc: "Open Settings → General → Data management → Restore backup, choose the .flbackup file, enter the password if it is encrypted, and confirm. Restoring replaces the current ledger."
     - title: "Explore, then start fresh"
       desc: "Try each scenario above with realistic data. When you are ready for your own ledger, clear local data in Settings or restore your own backup."
   button_label: "Download sample backup"
-  placeholder: "The sample backup link is not available yet. Check back soon, or follow along with your own ledger."
+  fallback_eyebrow: "Try safely"
+  fallback_heading: "Back up anytime, explore freely"
+  fallback_body: "Want to test these workflows without worrying about your numbers? Export a quick .flbackup snapshot under Settings → General → Data management → Back up now, then restore or reset whenever you like."
 
 scenarios:
   - id: "purchase-cooldown"
     number: "01"
     title: "Purchase cooldown"
-    when: "You are about to buy something expensive and want to know how it affects this month's budget before paying."
+    when: "You are about to buy something expensive and want to see how it affects this month's budget before paying."
     classic:
       steps:
         - title: "Check what is left this month"
@@ -53,17 +57,17 @@ scenarios:
           desc: "Open the category budget to see remaining room and recent spending."
           image: "08_budget_category.webp"
     coach:
+      prompt: "\"I'm eyeing a $450 monitor—can this month's budget handle it?\""
       highlights:
-        - "Reads your local budget, remaining room, and recent regret ratings."
-        - "Returns a purchase check card with projected remainder and a suggested cooldown."
-        - "Nothing is recorded until you confirm Cool off or add it yourself."
+        - "Weighs your remaining budget, upcoming bills, and past Regret ratings to show true room left."
+        - "Returns a purchase check card with a suggested cooldown so you can sleep on it first."
       video: "/assets/videos/accounted-for/purchase_cooldown_en.mp4"
       poster: "10_coach_cooldown.webp"
 
   - id: "daily-logging"
     number: "02"
     title: "Daily logging and looking up old entries"
-    when: "You want to log a receipt in seconds, or find that one purchase from weeks ago."
+    when: "You want to log a receipt in seconds, or pull up a purchase from weeks ago."
     classic:
       steps:
         - title: "Log a transaction"
@@ -76,17 +80,17 @@ scenarios:
           desc: "Use search and filters to narrow by keyword, category, account, or date."
           image: "03_ledger_search.webp"
     coach:
+      prompt: "\"How much did I spend on coffee and dining out last month?\""
       highlights:
-        - "Searches your local ledger, categories, tags, and notes."
-        - "Answers with totals or the matching entries, no spreadsheet needed."
-        - "Can draft a new entry in chat; it only saves after you confirm the card."
+        - "Searches local transactions, categories, tags, and notes—answering with totals or matching entries."
+        - "Can also draft a new entry right from a quick sentence in chat."
       video: ""
       poster: "12_coach_spending.webp"
 
   - id: "monthly-budget"
     number: "03"
     title: "Monthly budget and fixed bills"
-    when: "A new month starts and you want realistic category limits that account for rent, subscriptions, and other fixed costs."
+    when: "A new month starts and you want realistic category limits that account for rent, subscriptions, and fixed costs."
     classic:
       steps:
         - title: "Set the month's budget"
@@ -99,17 +103,17 @@ scenarios:
           desc: "Create repeating or planned expenses so upcoming bills count toward the month before they post."
           image: "17_recurring.webp"
     coach:
+      prompt: "\"Set up a realistic budget for this month based on my fixed bills and the last three months.\""
       highlights:
-        - "Reads recurring bills, planned expenses, income, and past category spending."
-        - "Proposes category limits as an editable confirmation card."
-        - "Budgets stay unchanged until you confirm the card, and confirmed changes can be undone."
+        - "Accounts for recurring commitments first, then grounds flexible limits in your recent spending."
+        - "Presents every suggested limit in one editable card you can fine-tune before applying."
       video: ""
       poster: "09_butler_briefing.webp"
 
   - id: "budget-rebalance"
     number: "04"
     title: "Rebalancing budgets mid-month"
-    when: "One category is running over while another still has room, and you need to shift the plan without raising the total."
+    when: "One category is running over while another still has room, and you want to shift funds without raising the total."
     classic:
       steps:
         - title: "Spot the category at risk"
@@ -122,10 +126,10 @@ scenarios:
           desc: "Compare the change in Review so the total plan still matches your income."
           image: "07_budget_review.webp"
     coach:
+      prompt: "\"Dining is $60 over—where can I safely borrow from for the rest of the month?\""
       highlights:
-        - "Reads this month's spending, each category's remaining room, and pending bills."
-        - "Builds a rebalance card showing the exact From and To amounts."
-        - "Apply only after you confirm; the shift is scoped to this month."
+        - "Scans remaining room across every category alongside pending bills to find the easiest cushion."
+        - "Builds a clear From → To rebalance card scoped strictly to the current month."
       video: ""
       poster: "11_coach_rebalance.webp"
 
@@ -145,17 +149,17 @@ scenarios:
           desc: "Add a goal with a target amount, target month, and monthly allocation."
           image: "06b_budget_goals.webp"
     coach:
+      prompt: "\"Walk me through this month's spending, and help me plan a travel fund by December.\""
       highlights:
-        - "Reads monthly totals, tags, satisfaction ratings, and existing savings goals."
-        - "Summarizes patterns and proposes a goal as a confirmation card."
-        - "Creates the goal only when you confirm, with a one-tap undo afterwards."
+        - "Distills trends across categories, tags, and satisfaction ratings so patterns stand out clearly."
+        - "Calculates a realistic monthly contribution and drafts a savings goal card to match."
       video: ""
       poster: "13_coach_savings.webp"
 
   - id: "memories-alerts"
     number: "06"
     title: "Long-term memories and offline alerts"
-    when: "You want the Coach to remember your rules, or have Accounted For flag budget and bill issues on-device without contacting a server."
+    when: "You want the Coach to remember your rules, or have Accounted For flag budget and bill issues locally without a server."
     classic:
       steps:
         - title: "Manage Coach memories"
@@ -164,13 +168,13 @@ scenarios:
         - title: "Choose reminder rules"
           desc: "Enable budget warnings, large bill alerts, credit card reminders, and category exceptions."
           image: "15_sentinel_rules.webp"
-        - title: "Back up and manage data"
-          desc: "Review app preferences, backups, and data controls in Settings."
+        - title: "Control local data and backups"
+          desc: "Memories, rules, and your ledger all stay on-device—export a manual backup anytime in Settings."
           image: "18_settings.webp"
     coach:
+      prompt: "\"Remember that rent is always fixed so don't warn on it, and flag any expense over $150.\""
       highlights:
-        - "Reads saved memories and reminder rules from your device."
-        - "Turns a preference into a memory card or rule card for confirmation."
-        - "Alerts are evaluated locally; no server call is needed."
+        - "Turns personal preferences into saved memory or alert cards so you never repeat yourself."
+        - "All alert rules run silently on your device—completely offline, with zero API cost."
       video: ""
       poster: "15_sentinel_rules.webp"
