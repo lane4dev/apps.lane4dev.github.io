@@ -253,23 +253,21 @@ var worksStage = document.querySelector('[data-works-stage]');
 if (worksStage && motionAllowed) {
   var worksMedia = Array.prototype.slice.call(worksStage.querySelectorAll('[data-works-media]'));
   var worksCopies = Array.prototype.slice.call(worksStage.querySelectorAll('[data-works-copy]'));
-  var worksGlows = Array.prototype.slice.call(worksStage.querySelectorAll('[data-works-glow]'));
   var worksSteps = Array.prototype.slice.call(worksStage.querySelectorAll('[data-works-step]'));
-  var worksAmbient = worksStage.querySelector('.works-stage__ambient');
   var desktopQuery = window.matchMedia('(min-width: 1024px)');
   var count = worksCopies.length;
   var activeStep = 0;
   var rafPending = false;
   var listening = false;
 
-  function applyStepState(index, localProgress, globalProgress) {
+  function applyStepState(index, localProgress) {
     activeStep = index;
 
     worksMedia.forEach(function(item, i) {
       item.classList.toggle('is-active', i === index);
       item.classList.toggle('is-past', i < index);
       if (i === index) {
-        var shift = (0.5 - localProgress) * 28;
+        var shift = (0.5 - localProgress) * 24;
         item.style.setProperty('--media-shift', shift.toFixed(1) + 'px');
       } else {
         item.style.removeProperty('--media-shift');
@@ -277,10 +275,6 @@ if (worksStage && motionAllowed) {
     });
 
     worksCopies.forEach(function(item, i) {
-      item.classList.toggle('is-active', i === index);
-    });
-
-    worksGlows.forEach(function(item, i) {
       item.classList.toggle('is-active', i === index);
     });
 
@@ -295,11 +289,6 @@ if (worksStage && motionAllowed) {
         step.style.removeProperty('--step-progress');
       }
     });
-
-    if (worksAmbient) {
-      var ambientShift = (0.5 - globalProgress) * 44;
-      worksAmbient.style.setProperty('--ambient-shift', ambientShift.toFixed(1) + 'px');
-    }
   }
 
   function measureWorksScroll() {
@@ -319,7 +308,7 @@ if (worksStage && motionAllowed) {
       ? Math.min(1, scaled - index)
       : Math.max(0, Math.min(1, scaled - index));
 
-    applyStepState(index, localProgress, globalProgress);
+    applyStepState(index, localProgress);
   }
 
   function scheduleMeasure() {
@@ -407,225 +396,6 @@ if (worksStage && motionAllowed) {
     desktopQuery.addEventListener('change', syncDesktopMode);
   }
   syncDesktopMode();
-}
-
-// Homepage Hero: Full-area Tactile Swiss Grid (movable-type geometric blocks)
-var heroSwiss = document.querySelector('[data-hero-swiss]');
-var homeHeroEl = heroSwiss ? heroSwiss.closest('.home-hero') : null;
-
-if (heroSwiss && homeHeroEl) {
-  var glyphTemplates = [
-    // Quarter arc
-    '<svg class="swiss-glyph" viewBox="0 0 40 40" fill="none"><path d="M 6 34 A 28 28 0 0 1 34 6" stroke="currentColor" stroke-width="1.4"/></svg>',
-    // Architectural L-bracket
-    '<svg class="swiss-glyph" viewBox="0 0 40 40" fill="none"><path d="M 10 10 L 10 30 L 30 30" stroke="currentColor" stroke-width="1.4"/></svg>',
-    // Diagonal hairline
-    '<svg class="swiss-glyph" viewBox="0 0 40 40" fill="none"><line x1="9" y1="31" x2="31" y2="9" stroke="currentColor" stroke-width="1.3"/></svg>',
-    // Crosshair plus
-    '<svg class="swiss-glyph" viewBox="0 0 40 40" fill="none"><path d="M 20 10 V 30 M 10 20 H 30" stroke="currentColor" stroke-width="1.3"/></svg>',
-    // Half ring + anchor dot
-    '<svg class="swiss-glyph" viewBox="0 0 40 40" fill="none"><path d="M 10 20 A 10 10 0 0 1 30 20" stroke="currentColor" stroke-width="1.4"/><circle cx="20" cy="27" r="2.2" fill="currentColor"/></svg>',
-    // Offset ink dot
-    '<svg class="swiss-glyph" viewBox="0 0 40 40" fill="none"><circle cx="14" cy="14" r="3.2" fill="currentColor"/><circle cx="26" cy="26" r="1.4" stroke="currentColor" stroke-width="1.2"/></svg>',
-    // Double parallel bars
-    '<svg class="swiss-glyph" viewBox="0 0 40 40" fill="none"><line x1="12" y1="14" x2="28" y2="14" stroke="currentColor" stroke-width="1.4"/><line x1="12" y1="26" x2="22" y2="26" stroke="currentColor" stroke-width="1.4"/></svg>'
-  ];
-  var accentClasses = ['is-accent-blue', 'is-accent-cyan', 'is-accent-coral'];
-  var swissCells = [];
-  var populatedCells = [];
-  var cols = 0;
-  var rows = 0;
-  var lastHoverIndex = -1;
-  var swissTimer = null;
-  var heroVisible = true;
-  var resizeTimer = null;
-
-  function seededHash(n) {
-    var x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
-    return x - Math.floor(x);
-  }
-
-  function triggerTile(cell, durationMs) {
-    if (!cell || !cell.glyph) {
-      return;
-    }
-    var now = Date.now();
-    if (now - cell.lastTriggered < 360) {
-      return;
-    }
-    cell.lastTriggered = now;
-    cell.rot += cell.dir * 90;
-    cell.glyph.style.setProperty('--glyph-rot', cell.rot + 'deg');
-
-    var accent = accentClasses[Math.floor(Math.random() * accentClasses.length)];
-    cell.el.classList.remove('is-accent-blue', 'is-accent-cyan', 'is-accent-coral');
-    cell.el.classList.add(accent);
-
-    if (cell.clearTimer) {
-      clearTimeout(cell.clearTimer);
-    }
-    cell.clearTimer = setTimeout(function() {
-      cell.el.classList.remove('is-accent-blue', 'is-accent-cyan', 'is-accent-coral');
-    }, durationMs || 1400);
-  }
-
-  function buildSwissGrid() {
-    var rect = homeHeroEl.getBoundingClientRect();
-    var targetSize = window.innerWidth >= 1024 ? 88 : 68;
-    var nextCols = Math.max(5, Math.round(rect.width / targetSize));
-    var nextRows = Math.max(6, Math.round(rect.height / targetSize));
-
-    if (nextCols === cols && nextRows === rows && swissCells.length > 0) {
-      return;
-    }
-
-    cols = nextCols;
-    rows = nextRows;
-    heroSwiss.style.setProperty('--swiss-cols', String(cols));
-    heroSwiss.style.setProperty('--swiss-rows', String(rows));
-
-    var frag = document.createDocumentFragment();
-    swissCells = [];
-    populatedCells = [];
-
-    for (var r = 0; r < rows; r++) {
-      var rowRatio = r / Math.max(1, rows - 1);
-      var isBottomBand = rowRatio > 0.62;
-      var density = isBottomBand ? 0.24 : 0.44;
-
-      for (var c = 0; c < cols; c++) {
-        var idx = r * cols + c;
-        var h1 = seededHash(idx + cols * 13);
-        var h2 = seededHash(idx * 3.7 + rows * 7);
-        var el = document.createElement('div');
-        el.className = 'swiss-cell' + (isBottomBand ? ' is-quiet' : '');
-
-        var cellData = {
-          el: el,
-          glyph: null,
-          rot: Math.floor(h2 * 4) * 90,
-          dir: h2 > 0.5 ? 1 : -1,
-          lastTriggered: 0,
-          clearTimer: null
-        };
-
-        if (h1 < density) {
-          var tplIndex = Math.floor(h2 * glyphTemplates.length) % glyphTemplates.length;
-          el.innerHTML = glyphTemplates[tplIndex];
-          var glyph = el.firstChild;
-          glyph.style.setProperty('--glyph-rot', cellData.rot + 'deg');
-          cellData.glyph = glyph;
-          populatedCells.push(cellData);
-        } else {
-          var dot = document.createElement('span');
-          dot.className = 'swiss-empty-dot';
-          el.appendChild(dot);
-        }
-
-        swissCells.push(cellData);
-        frag.appendChild(el);
-      }
-    }
-
-    heroSwiss.innerHTML = '';
-    heroSwiss.appendChild(frag);
-    lastHoverIndex = -1;
-  }
-
-  function runSwissBeat() {
-    if (!heroVisible || !motionAllowed || populatedCells.length === 0) {
-      return;
-    }
-    var picks = Math.min(3, populatedCells.length);
-    for (var i = 0; i < picks; i++) {
-      var candidate = populatedCells[Math.floor(Math.random() * populatedCells.length)];
-      triggerTile(candidate, 1700);
-    }
-  }
-
-  function startSwissLoop() {
-    if (!swissTimer && motionAllowed) {
-      swissTimer = setInterval(runSwissBeat, 2400);
-    }
-  }
-
-  function stopSwissLoop() {
-    if (swissTimer) {
-      clearInterval(swissTimer);
-      swissTimer = null;
-    }
-  }
-
-  if (motionAllowed && finePointer) {
-    homeHeroEl.addEventListener('pointermove', function(event) {
-      if (cols < 1 || rows < 1) {
-        return;
-      }
-      var rect = homeHeroEl.getBoundingClientRect();
-      var relX = event.clientX - rect.left;
-      var relY = event.clientY - rect.top;
-      if (relX < 0 || relY < 0 || relX > rect.width || relY > rect.height) {
-        return;
-      }
-      var c = Math.min(cols - 1, Math.floor((relX / rect.width) * cols));
-      var r = Math.min(rows - 1, Math.floor((relY / rect.height) * rows));
-      var index = r * cols + c;
-
-      if (index === lastHoverIndex) {
-        return;
-      }
-
-      if (lastHoverIndex >= 0 && swissCells[lastHoverIndex]) {
-        swissCells[lastHoverIndex].el.classList.remove('is-hovered');
-      }
-      lastHoverIndex = index;
-
-      var target = swissCells[index];
-      if (!target) {
-        return;
-      }
-      target.el.classList.add('is-hovered');
-      if (target.glyph) {
-        triggerTile(target, 1200);
-      }
-    }, { passive: true });
-
-    homeHeroEl.addEventListener('pointerleave', function() {
-      if (lastHoverIndex >= 0 && swissCells[lastHoverIndex]) {
-        swissCells[lastHoverIndex].el.classList.remove('is-hovered');
-      }
-      lastHoverIndex = -1;
-    });
-  }
-
-  if ('IntersectionObserver' in window) {
-    var heroObserver = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        heroVisible = entry.isIntersecting;
-        if (heroVisible) {
-          startSwissLoop();
-        } else {
-          stopSwissLoop();
-        }
-      });
-    }, { threshold: 0.05 });
-    heroObserver.observe(homeHeroEl);
-  } else {
-    startSwissLoop();
-  }
-
-  window.addEventListener('resize', function() {
-    if (resizeTimer) {
-      clearTimeout(resizeTimer);
-    }
-    resizeTimer = setTimeout(buildSwissGrid, 180);
-  }, { passive: true });
-
-  buildSwissGrid();
-  if (motionAllowed) {
-    setTimeout(runSwissBeat, 700);
-    startSwissLoop();
-  }
 }
 
 // Saylence page: Sticky center phone screen switcher (desktop vertical / mobile horizontal)

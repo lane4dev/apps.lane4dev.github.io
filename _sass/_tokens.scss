@@ -16,47 +16,51 @@
 
 :root {
   // --- Neutral color chassis ---------------------------------------------
-  // Architectural paper-and-slate palette inspired by editorial minimalism
-  --bg: #fafaf7;              // warm off-white paper base
-  --surface: #f2f5f6;         // subtle architectural surface
-  --surface-raised: #eff5f7;  // soft mist surface for frames & hover
-  --surface-hover: #eff5f7;   // hover-state surface
+  // Warm paper-and-charcoal palette for calm, human editorial warmth
+  --bg: #faf8f4;              // warm off-white paper base
+  --surface: #f3efe8;         // soft warm linen surface
+  --surface-raised: #ebe6dc;  // warm sand surface for frames & hover
+  --surface-hover: #efeae1;   // hover-state surface
   --header-bg: transparent;   // fixed progressive-blur header
 
-  // Dark slate-blue mid-page band surface & foreground
-  --band-dark: #5d6f7d;
-  --band-ink: #fafaf7;
-  --band-muted: rgba(250, 250, 247, 0.78);
-  --band-line: rgba(250, 250, 247, 0.35);
+  // Deep warm charcoal-brown mid-page band surface & foreground
+  --band-dark: #26221e;
+  --band-ink: #f6f2ea;
+  --band-muted: rgba(246, 242, 234, 0.72);
+  --band-faint: rgba(246, 242, 234, 0.45);
+  --band-line: rgba(246, 242, 234, 0.14);
 
   // Text hierarchy (display → body → secondary → faint eyebrow)
-  --ink: #263846;             // deep cool slate-navy headings & primary copy
-  --body: #263846;            // primary body copy
-  --muted: #5d6f7d;           // secondary copy, metadata, captions
-  --faint: #758694;           // subtle kickers and decorative labels
+  --ink: #24211d;             // warm deep charcoal headings & primary copy
+  --body: #332f2a;            // primary body copy
+  --muted: #6e675e;           // secondary copy, metadata, captions
+  --faint: #8f887e;           // subtle kickers and labels
 
-  // 1px precise borders
-  --line: #d7e0e5;                 // resting architectural hairline
-  --line-hover: rgba(38, 56, 70, 0.38); // hairline sharpens on hover
-  --control-line: rgba(38, 56, 70, 0.32);
+  // Subtle warm hairlines
+  --line: rgba(36, 33, 29, 0.11);
+  --line-hover: rgba(36, 33, 29, 0.28);
+  --control-line: rgba(36, 33, 29, 0.22);
 
   // Action (the single primary CTA)
-  --action: #263846;
-  --on-action: #fafaf7;
-  --action-hover: #fafaf7;
-  --action-active: #1c2a35;
+  --action: #24211d;
+  --on-action: #faf8f4;
+  --action-hover: #3a352e;
+  --action-active: #181613;
 
   // Focus ring
-  --focus: #263846;           // 2px outer ring, kept 3px off the control
+  --focus: #24211d;           // 2px outer ring, kept 3px off the control
 
   // --- Brand accents ------------------------------------------------------
-  // Product colors used sparingly (screenshot accents, diffused hover glow).
+  // Restrained warm terracotta accent for subtle active states, plus app tokens.
+  --accent-warm: #b55a38;
   --app-primary: #ff5100;
-  --app-primary-dark: #263846;
+  --app-primary-dark: #24211d;
   --app-accent: #15f5c9;
   --app-accent-soft: #e4fcf7;
 
   // --- Type ---------------------------------------------------------------
+  --font-serif: "Newsreader", "Noto Serif SC", "Songti SC", "STSong",
+    Georgia, serif;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI",
     "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -96,9 +100,9 @@
 
   // --- Shape ---------------------------------------------------------------
   --stroke: 1px;
-  --radius-control: 0px;
-  --radius-card: 0px;
-  --radius-media: 0px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-media: 12px;
 
   // --- Motion --------------------------------------------------------------
   // Restrained: color, border and lift only. No heavy easing or long slides.
