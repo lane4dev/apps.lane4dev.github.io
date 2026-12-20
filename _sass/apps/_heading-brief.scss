@@ -21,7 +21,8 @@
   h1,
   h2,
   h3 {
-    font-weight: var(--regular);
+    font-family: var(--font-serif);
+    font-weight: var(--medium);
     color: var(--hb-ink);
   }
 
@@ -51,9 +52,9 @@
 
   &__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.85fr);
     align-items: center;
-    gap: clamp(32px, 4.5vw, 56px);
+    gap: clamp(32px, 4.5vw, 60px);
 
     @media (max-width: 991.98px) {
       grid-template-columns: 1fr;
@@ -74,10 +75,10 @@
 
   &__meta {
     color: var(--hb-blue);
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: var(--medium);
+    letter-spacing: 0.02em;
   }
 
   &__copy {

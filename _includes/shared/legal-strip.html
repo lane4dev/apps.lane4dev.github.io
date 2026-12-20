@@ -6,7 +6,7 @@
   <div class="container">
     <div class="app-legal-strip__inner">
       <div class="app-legal-strip__copy">
-        <p class="app-legal-strip__index">({{ index_label }} — {{ t.app.transparency | upcase }})</p>
+        <p class="app-legal-strip__index">{{ t.app.transparency }}</p>
         <h2 class="app-legal-strip__title">{{ app.transparency_heading | default: t.app.transparency_heading }}</h2>
         <p class="app-legal-strip__desc">{{ app.transparency_intro | default: t.app.transparency_intro }}</p>
       </div>

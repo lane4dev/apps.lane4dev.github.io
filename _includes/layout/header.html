@@ -1,7 +1,7 @@
 {% assign home_url = "/" %}
 {% if current_lang == "zh-CN" %}{% assign home_url = "/zh/" %}{% endif %}
 {% assign sorted_apps = site.apps | where: "lang", current_lang | sort: "weight" %}
-<header class="header">
+<header class="header{% if layout.bodyClass == 'page-apps-home' %} is-over-dark{% endif %}">
   {% if current_lang == "zh-CN" %}
   <aside class="site-announcement" aria-label="开发者消息">
     <p>我已开通爱发电主页：<a href="https://afdian.com/a/iamQfwfq" rel="noopener">https://afdian.com/a/iamQfwfq</a>，后续也会在这里分享开发进展和更新说明，欢迎来这里与我沟通交流。</p>

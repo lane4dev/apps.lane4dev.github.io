@@ -10,41 +10,53 @@ bodyClass: "page-apps-home"
 
 <section class="home-hero">
   <div class="container home-hero__inner">
-    <div class="home-hero__grid">
-      <div class="home-hero__title-col">
-        <h1>
-          {% if page.hero_title_sub and page.hero_title_main %}
-          <span class="home-hero__title-sub">{{ page.hero_title_sub }}</span>
-          <span class="home-hero__title-main">{{ page.hero_title_main }}</span>
-          {% else %}
-          {{ page.title }}
-          {% endif %}
-        </h1>
-      </div>
-      <div class="home-hero__lead-col">
-        <p class="home-hero__lead">{{ page.description }}</p>
-        <div class="home-hero__actions">
-          <a class="home-btn" href="#projects">
-            <span class="home-btn__label">{{ t.home.explore_projects }}</span>
-            <span class="home-btn__icon" aria-hidden="true">↓</span>
-          </a>
+    <div class="home-hero__poster">
+      <div class="home-hero__grid">
+        <div class="home-hero__title-col">
+          <h1>
+            {% if page.hero_title_sub and page.hero_title_main %}
+            <span class="home-hero__title-sub">{{ page.hero_title_sub }}</span>
+            <span class="home-hero__title-main">{{ page.hero_title_main }}</span>
+            {% else %}
+            {{ page.title }}
+            {% endif %}
+          </h1>
+        </div>
+        <div class="home-hero__lead-col">
+          <p class="home-hero__lead">{{ page.description }}</p>
+          <div class="home-hero__actions">
+            <a class="home-btn" href="#projects">
+              <span class="home-btn__label">{{ t.home.explore_projects }}</span>
+              <span class="home-btn__icon" aria-hidden="true">↓</span>
+            </a>
+          </div>
         </div>
       </div>
+    </div>
+
+    <div class="home-hero__colophon">
+      <p class="home-hero__colophon-note">
+        <span>{{ t.home.hero_colophon }}</span>
+        <span class="home-hero__colophon-sep" aria-hidden="true">·</span>
+        <span>0{{ sorted_apps.size }}</span>
+      </p>
+      <a class="home-hero__scroll" href="#projects">
+        <span>{{ t.home.hero_scroll }}</span>
+        <span class="home-hero__scroll-icon" aria-hidden="true">↓</span>
+      </a>
     </div>
   </div>
 </section>
 
 <section class="home-works" id="projects">
-  <div class="container">
-    <header class="home-section-label">
-      <p class="home-section-label__index">{{ t.home.selected_work }}</p>
-      <h2 class="home-section-label__title">{{ t.home.works_heading }}</h2>
-    </header>
-  </div>
-
   <div class="works-stage" data-works-stage style="--app-count: {{ sorted_apps.size }};">
     <div class="works-stage__sticky">
       <div class="container works-stage__inner">
+        <header class="home-section-label home-section-label--stage">
+          <p class="home-section-label__index">{{ t.home.selected_work }}</p>
+          <h2 class="home-section-label__title">{{ t.home.works_heading }}</h2>
+        </header>
+
         <div class="works-stage__layout">
           <div class="works-stage__visual">
             <div class="works-stage__frames">

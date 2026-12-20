@@ -58,7 +58,7 @@ hero_lead: "A local-first, budget-first finance app with an AI Coach built on yo
 hero_scroll_hint: "(SCROLL TO EXPLORE)"
 hero_corner_tag: "@ACCOUNTED FOR · LOCAL FIRST"
 
-gallery_eyebrow: "(PREVIEW)"
+gallery_eyebrow: "Preview"
 gallery_heading: "Every screen, from daily tracking to Coach conversations"
 gallery_screens:
   light: "/assets/images/accounted-for/screen_shoot_en_light"
@@ -104,36 +104,36 @@ gallery_items:
   - title: "Settings"
     image: "18_settings.webp"
 
-philosophy_eyebrow: "PHILOSOPHY"
+philosophy_eyebrow: "Philosophy"
 philosophy_heading: "Good budgeting helps before you spend, not after."
 philosophy_paragraphs:
   - "Logging expenses is only the starting point. Real peace of mind comes from knowing how much room you actually have left this month before you buy—and seeing clearly at month-end which purchases brought value and which were just impulse."
   - "Accounted For brings a rigorous local ledger and a conversational AI Coach together on one foundation. Opening balances, reconciliations, and transfers stay strictly separate from real income and spending. At the same time, you never have to wrestle with charts alone—you can ask questions, stress-test a purchase, or review spending patterns whenever you need."
   - "Quiet, disciplined, and stored on your device. It never decides for you—it simply makes the numbers clear when it matters."
 
-pillars_eyebrow: "FEATURES"
+pillars_eyebrow: "Features"
 pillars_heading: "Budgeting, analysis, \nand monthly review—connected"
 pillars:
-  - num: "(01)"
+  - num: "01"
     title: "An AI Coach grounded in your real ledger"
     body: "Move past generic finance tips. The Coach reads your actual spending and remaining budget to help you plan monthly limits, run a calm reality check before big purchases, and surface patterns across your month. Any ledger update appears as a native interactive card inside chat and only applies after you confirm."
-  - num: "(02)"
+  - num: "02"
     title: "Budget-first tracking with quiet local alerts"
     body: "Automatically separate fixed commitments from flexible spending, factoring in upcoming bills so your true remaining room is always clear. Built-in on-device rules watch for approaching limits, unreviewed large expenses, and due bills—paired with a daily brief, at zero API cost."
-  - num: "(03)"
+  - num: "03"
     title: "Rigorous accounting, clear reviews, offline-ready"
     body: "Transfers and balance adjustments never distort your spending reports, and separate currencies stay cleanly isolated. Multi-month budget trends, custom tags, and Worth it / Meh / Regret ratings make monthly reviews effortless. Includes CSV statement import, guided balance calibration, and manual backup/restore—fully usable offline."
 
-flow_eyebrow: "FLOW"
+flow_eyebrow: "Flow"
 flow_heading: "Three steps to a steady financial rhythm"
 flow_steps:
-  - num: "(Step 01)"
+  - num: "01"
     title: "Set your budget baseline"
     body: "Import past statements and calibrate your current balances, or work with the Coach to separate fixed bills from flexible spending and set a realistic monthly plan."
-  - num: "(Step 02)"
+  - num: "02"
     title: "Track lightly, ask before big decisions"
     body: "Log daily expenses in seconds with remaining budget always in view. When a big purchase or sudden change comes up, weigh its real impact inside chat and apply any budget tweak right from a card."
-  - num: "(Step 03)"
+  - num: "03"
     title: "Review the month and refine over time"
     body: "Look back with trend charts, tags, and satisfaction ratings to spot what was truly worth it. Save your personal rules to Coach memory so next month’s guidance fits your life even better."
 

@@ -21,7 +21,8 @@
   h1,
   h2,
   h3 {
-    font-weight: var(--regular);
+    font-family: var(--font-serif);
+    font-weight: var(--medium);
     color: var(--af-ink);
   }
 
@@ -32,16 +33,15 @@
 }
 
 .af-eyebrow {
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   color: var(--af-muted);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: var(--regular);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: var(--medium);
+  letter-spacing: 0.04em;
 
   &--dark {
-    color: rgba(255, 255, 255, 0.56);
+    color: rgba(255, 255, 255, 0.62);
   }
 }
 
@@ -114,6 +114,7 @@
 
   &__icon {
     display: block;
+    border-radius: 8px;
     background: transparent;
   }
 
@@ -232,7 +233,7 @@
   position: relative;
   width: min(360px, 100%, calc((100svh - var(--header-h) - 48px) * 3 / 7));
   aspect-ratio: 3 / 7;
-  filter: drop-shadow(0 18px 34px rgba(38, 56, 70, 0.2));
+  filter: drop-shadow(0 20px 36px rgba(15, 45, 36, 0.16));
 
   &__screen {
     // Match the SVG's screen cutout: x=38, y=38, 824×2024 in a 900×2100 viewBox.
@@ -446,7 +447,9 @@
     h3 {
       margin: 0;
       color: var(--af-muted);
-      font-size: 1.05rem;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: var(--medium);
       line-height: 1.35;
     }
   }
@@ -566,7 +569,8 @@
   width: min(460px, 38%);
   padding: clamp(32px, 4vw, 52px);
   background-color: var(--af-white);
-  border-radius: 0;
+  border-radius: var(--radius-card);
+  box-shadow: 0 16px 36px rgba(10, 38, 29, 0.12);
   color: var(--af-ink);
 
   &--left {
@@ -578,11 +582,11 @@
   }
 
   &__num {
-    margin: 0 0 20px;
+    margin: 0 0 16px;
     color: var(--af-green);
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    letter-spacing: 0.1em;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.95rem;
   }
 
   h3 {
@@ -643,7 +647,7 @@
 
   &__item {
     display: grid;
-    grid-template-columns: 92px minmax(0, 1fr) 32px;
+    grid-template-columns: 44px minmax(0, 1fr) 32px;
     align-items: center;
     gap: 14px;
     width: 100%;
@@ -654,7 +658,7 @@
     color: var(--af-ink);
     text-align: left;
     cursor: pointer;
-    opacity: 0.34;
+    opacity: 0.42;
     transition: opacity 240ms ease;
 
     &:hover,
@@ -669,22 +673,25 @@
   }
 
   &__item-num {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.06em;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.95rem;
     color: var(--af-muted);
   }
 
   &__item-title {
+    font-family: var(--font-serif);
     font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+    font-weight: var(--medium);
     line-height: 1.35;
   }
 
   &__detail {
     display: grid;
-    padding: clamp(32px, 5vw, 68px);
-    background-color: transparent;
-    border: 1px solid var(--af-line);
+    padding: clamp(32px, 5vw, 60px);
+    background-color: var(--af-white);
+    border: 1px solid var(--af-line-soft);
+    border-radius: var(--radius-card);
     min-height: 300px;
     align-content: center;
   }
@@ -728,11 +735,11 @@
   }
 
   &__panel-num {
-    margin: 0 0 18px;
+    margin: 0 0 14px;
     color: var(--af-green);
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    letter-spacing: 0.1em;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.95rem;
   }
 }
 
@@ -766,17 +773,18 @@
   }
 
   &__card {
-    padding: clamp(28px, 4.5vw, 56px);
+    padding: clamp(28px, 4.5vw, 52px);
     background-color: var(--af-white);
-    border-radius: 0;
+    border: 1px solid rgba(15, 107, 80, 0.08);
+    border-radius: var(--radius-card);
   }
 
   &__num {
-    margin: 0 0 16px;
+    margin: 0 0 14px;
     color: var(--af-green);
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.9rem;
   }
 
   &__q {

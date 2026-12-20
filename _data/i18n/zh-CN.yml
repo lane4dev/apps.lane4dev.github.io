@@ -5,6 +5,8 @@ site:
   language_label: "Switch to English"
 home:
   hero_sublabel: "BUILT FOR MYSELF · SHARED WITH THE WORLD"
+  hero_colophon: "独立应用作品集 · 持续打磨中"
+  hero_scroll: "向下浏览"
   explore_projects: "查看应用"
   personal_website: "个人网站"
   selected_work: "精选作品"

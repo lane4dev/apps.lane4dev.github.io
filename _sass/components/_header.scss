@@ -19,6 +19,7 @@
     );
     pointer-events: none;
     content: "";
+    transition: background 280ms var(--ease), opacity 280ms var(--ease);
   }
 
   &__blur {
@@ -85,6 +86,10 @@
   font-size: var(--small);
   line-height: 1.6;
   text-align: center;
+  transition:
+    background-color 280ms var(--ease),
+    border-color 280ms var(--ease),
+    color 280ms var(--ease);
 
   p {
     max-width: var(--container);
@@ -129,6 +134,63 @@ body:not(.page-apps-home) #main-content {
     border-color: var(--ink);
     color: var(--bg);
     text-decoration: none;
+  }
+}
+
+// Keep header text legible when floating over dark homepage bands (Hero / Notes).
+.header.is-over-dark {
+  &::before {
+    background: linear-gradient(
+      to bottom,
+      rgba(38, 34, 30, 0.9) 0%,
+      rgba(38, 34, 30, 0.68) 55%,
+      rgba(38, 34, 30, 0) 100%
+    );
+  }
+
+  .site-announcement {
+    background: rgba(30, 27, 24, 0.92);
+    border-bottom-color: var(--band-line);
+    color: var(--band-muted);
+
+    a {
+      color: var(--band-ink);
+    }
+  }
+
+  .site-wordmark,
+  .site-wordmark__name,
+  .main-menu__link {
+    color: var(--band-ink);
+  }
+
+  .main-menu__link:hover {
+    color: var(--band-muted);
+  }
+
+  .site-wordmark__suffix {
+    color: var(--band-muted);
+  }
+
+  .header__actions {
+    border-left-color: var(--band-line);
+  }
+
+  .language-switch {
+    border-color: var(--band-line);
+    color: var(--band-ink);
+
+    &:hover {
+      background-color: var(--band-ink);
+      border-color: var(--band-ink);
+      color: var(--band-dark);
+    }
+  }
+
+  .hamburger-inner,
+  .hamburger-inner::before,
+  .hamburger-inner::after {
+    background: var(--band-ink);
   }
 }
 

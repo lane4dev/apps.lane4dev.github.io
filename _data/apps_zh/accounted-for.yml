@@ -52,7 +52,7 @@ hero_lead: "以预算为核心的本地优先财务应用，内置一位读懂�
 hero_scroll_hint: "(SCROLL TO EXPLORE)"
 hero_corner_tag: "@ACCOUNTED FOR · LOCAL FIRST"
 
-gallery_eyebrow: "(PREVIEW)"
+gallery_eyebrow: "界面预览"
 gallery_heading: "从日常追踪到顾问对话，界面一览"
 gallery_screens:
   light: "/assets/images/accounted-for/screen_shoot_zh_light"
@@ -98,40 +98,40 @@ gallery_items:
   - title: "设置"
     image: "18_settings.webp"
 
-philosophy_eyebrow: "PHILOSOPHY"
+philosophy_eyebrow: "设计理念"
 philosophy_heading: "好的预算工具，应该在花钱之前帮上忙。"
 philosophy_paragraphs:
   - "记账本身只是起点。真正让人安心的，是买单前知道这个月还有多少回旋余地，月底回头看时清楚哪些开销带来满足、哪些只是冲动。"
   - "记然将严谨的本地账本与对话式 AI 顾问融为一体：期初余额、余额校准、账户转账与真实收支彼此独立，账实严丝合缝；与此同时，你不必独自面对一堆报表，随时可以向顾问提问、推演预算或拆解消费习惯。"
   - "安静、克制、数据留在你手里——它不替你做决定，只在关键时刻把账算明白。"
 
-pillars_eyebrow: "FEATURES"
+pillars_eyebrow: "核心能力"
 pillars_heading: "预算、分析与复盘，\n顺手连成一条线"
 pillars:
-  - num: "(01)"
+  - num: "01"
     title: "基于真实账本的 AI 财务顾问"
     body: "告别泛泛而谈的理财建议。顾问直接读取你的收支与预算余量，协助规划月度预算、在大额消费前做冷静评估、梳理每月的支出变化与后悔规律。所有涉及账本的调整均以原生交互卡片呈现，经你确认后生效。"
-  - num: "(02)"
+  - num: "02"
     title: "围绕预算设计，主动发出本地提醒"
     body: "自动区分固定开销与弹性支出，结合待入账账单呈现本月真实可用余量。内置本地规则引擎在设备端静默监测预算临近超支、大额未复盘与周期账单到期，搭配每日简报，在不打扰的前提下提前提醒。"
-  - num: "(03)"
+  - num: "03"
     title: "账实严谨，复盘清晰，离线可用"
     body: "转账与调账不污染收支统计，多币种独立核算不混算。搭配多月预算趋势图、场景标签与「超值 / 一般 / 后悔」三态评价，让每月复盘直观省心。支持账单导入、余额校准与随时手动备份，核心功能离线即可完整使用。"
 
-flow_eyebrow: "FLOW"
+flow_eyebrow: "使用节奏"
 flow_heading: "三步建立顺手的财务节奏"
 flow_steps:
-  - num: "(Step 01)"
+  - num: "01"
     title: "建立你的预算基线"
     body: "导入历史账单并校准当前余额，或直接与顾问一起梳理固定账单与弹性开销，快速定出一套贴合日常的月度预算。"
-  - num: "(Step 02)"
+  - num: "02"
     title: "平时轻记账，遇事问顾问"
     body: "日常支出随手记录，预算余量实时可见。面对拿不准的大额消费或临时预算变动，在对话里直接推演影响，需要调整时点一下卡片就能完成。"
-  - num: "(Step 03)"
+  - num: "03"
     title: "月末清晰复盘，越用越顺手"
     body: "结合趋势对比、场景标签与单笔评价回顾整月花销，让顾问帮你总结规律；把个人习惯写入顾问记忆，下个月的提醒与建议会更贴合你的节奏。"
 
-faq_eyebrow: "FAQ"
+faq_eyebrow: "常见问题"
 faq_heading: "常见问题"
 faqs:
   - num: "Q.01"

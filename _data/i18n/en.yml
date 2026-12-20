@@ -5,6 +5,8 @@ site:
   language_label: "切换到中文"
 home:
   hero_sublabel: "SMALL TOOLS AS SELF-EXPRESSION"
+  hero_colophon: "Independent apps by Tang Yu"
+  hero_scroll: "Scroll to explore"
   explore_projects: "Browse apps"
   personal_website: "Personal website"
   selected_work: "Selected work"

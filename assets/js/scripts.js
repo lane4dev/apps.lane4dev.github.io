@@ -247,6 +247,68 @@ appShots.forEach(function(root) {
   }
 });
 
+// Homepage: Switch fixed header contrast when floating over dark bands (Hero / Notes)
+var siteHeader = document.querySelector('.header');
+var homeDarkBands = document.querySelectorAll('.page-apps-home .home-hero, .page-apps-home .home-notes');
+
+if (siteHeader && homeDarkBands.length > 0) {
+  var headerContrastRaf = false;
+
+  function updateHeaderContrast() {
+    headerContrastRaf = false;
+    var probeY = Math.min(48, Math.max(24, siteHeader.getBoundingClientRect().height * 0.5));
+    var overDark = false;
+
+    for (var i = 0; i < homeDarkBands.length; i++) {
+      var rect = homeDarkBands[i].getBoundingClientRect();
+      if (rect.top <= probeY && rect.bottom > probeY) {
+        overDark = true;
+        break;
+      }
+    }
+
+    siteHeader.classList.toggle('is-over-dark', overDark);
+  }
+
+  function scheduleHeaderContrast() {
+    if (!headerContrastRaf) {
+      headerContrastRaf = true;
+      window.requestAnimationFrame(updateHeaderContrast);
+    }
+  }
+
+  window.addEventListener('scroll', scheduleHeaderContrast, { passive: true });
+  window.addEventListener('resize', scheduleHeaderContrast, { passive: true });
+  updateHeaderContrast();
+}
+
+// Homepage: One-shot subtle entrance for notes and closing copy
+var homeQuietItems = document.querySelectorAll('.page-apps-home .home-note, .page-apps-home .home-closing__inner');
+
+if (homeQuietItems.length > 0) {
+  if ('IntersectionObserver' in window && motionAllowed) {
+    var homeQuietObserver = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-inview');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -32px 0px'
+    });
+
+    homeQuietItems.forEach(function(item) {
+      homeQuietObserver.observe(item);
+    });
+  } else {
+    homeQuietItems.forEach(function(item) {
+      item.classList.add('is-inview');
+    });
+  }
+}
+
 // Homepage Section 01: Sticky parallax works traversal (desktop + motionAllowed)
 var worksStage = document.querySelector('[data-works-stage]');
 
