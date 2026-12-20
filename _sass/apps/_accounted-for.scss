@@ -196,6 +196,16 @@
     text-transform: uppercase;
   }
 
+  @media (min-width: 992px) {
+    &__visual {
+      order: 1;
+    }
+
+    &__copy {
+      order: 2;
+    }
+  }
+
   @media (max-width: 991.98px) {
     &__grid {
       grid-template-columns: 1fr;

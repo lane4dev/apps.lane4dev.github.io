@@ -3,17 +3,14 @@ slug: "accounted-for"
 app_icon: "/assets/images/accounted-for/app_logo.webp"
 hero_video: "/assets/videos/accounted-for/purchase_cooldown_en.mp4"
 hero_video_label: "Watch the Accounted For app demo"
-test_invite_label: "Join Google Play closed testing"
-test_invite_prefix: "JOIN CLOSED TESTING"
-test_invite_url: "https://play.google.com/apps/testing/me.tangyu.accountedfor"
 apk_label: "Download APK"
 tagline: "A clearer picture of every expense and income."
 short_description: "Track transactions, multiple accounts, recurring bills, and monthly category reports—no account required, with your ledger kept on-device."
 home_story: "There is no shortage of feature-packed finance apps, and I never set out to build another one that tries to do everything. Accounted For stays focused on recurring bills and thoughtful budgeting—less about logging numbers for the sake of it, and more about understanding the \"why\" behind them. Tracking money only matters when it helps you look back, ask where each dollar went and whether it was worth it, and spend more intentionally going forward."
 long_description: "Record income and expenses, manage accounts, review monthly reports, and plan future bills and reminders. Your ledger stays on your device."
-status: "Personal finance"
+status: "Available on Google Play"
 platform: "Android"
-home_channel: "APK"
+home_channel: "Google Play"
 home_preview:
   src: "/assets/images/accounted-for/screen_shoot_en_light/05_reports.webp"
   variant: "phone"
@@ -21,7 +18,11 @@ home_preview:
   height: 2560
 home_preview_alt: "Accounted For reports screen displaying an expense donut chart and category totals"
 
-store_enabled: false
+store_enabled: true
+store_type: "google-play"
+store_url: "https://play.google.com/store/apps/details?id=me.tangyu.accountedfor"
+store_label: "Get it on Google Play"
+store_prefix: "GET IT ON"
 
 base_path: "/accounted-for/"
 guide_path: "/accounted-for/guide/"
