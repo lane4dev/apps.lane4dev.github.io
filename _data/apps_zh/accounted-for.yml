@@ -46,7 +46,7 @@ workflow:
   - title: "回顾与备份"
     description: "查看报表，定期保存账本备份和附件原件。"
 
-hero_badge: "ANDROID · 本地优先 · AI 财务顾问"
+hero_badge: "ANDROID"
 hero_headline: "记其然，更记其所以然。"
 hero_lead: "以预算为核心的本地优先财务应用，内置一位读懂你账本的 AI 顾问。帮你制定切合实际的预算、在花大钱前冷静权衡、把零散账单整理成清晰的月度复盘——所有修改均在对话卡片中由你确认后生效。"
 hero_scroll_hint: "(SCROLL TO EXPLORE)"

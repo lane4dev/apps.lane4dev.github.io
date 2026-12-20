@@ -52,7 +52,7 @@ workflow:
   - title: "Review and back up"
     description: "Review reports and regularly save a backup and your original attachments."
 
-hero_badge: "ANDROID · LOCAL-FIRST · AI COACH"
+hero_badge: "ANDROID"
 hero_headline: "Know what you spent, and why."
 hero_lead: "A local-first, budget-first finance app with an AI Coach built on your real ledger. Set practical budgets, pause and weigh big purchases before spending, and turn scattered transactions into clear monthly reviews—with every change confirmed by you on an in-chat card."
 hero_scroll_hint: "(SCROLL TO EXPLORE)"

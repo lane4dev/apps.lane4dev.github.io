@@ -100,7 +100,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
-    gap: clamp(32px, 4.5vw, 56px);
+    gap: 0;
     margin: auto 0;
   }
 
@@ -202,7 +202,19 @@
     }
 
     &__copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-self: center;
+      width: 100%;
+      max-width: 34rem;
       order: 2;
+      text-align: left;
+    }
+
+    &__actions {
+      display: flex;
+      justify-content: flex-start;
     }
   }
 
