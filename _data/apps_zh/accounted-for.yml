@@ -47,13 +47,13 @@ workflow:
     description: "查看报表，定期保存账本备份和附件原件。"
 
 hero_badge: "ANDROID"
-hero_headline: "记其然，更记其所以然。"
+hero_headline: "记其然，\n记其所以然。"
 hero_lead: "以预算为核心的本地优先财务应用，内置一位读懂你账本的 AI 顾问。帮你制定切合实际的预算、在花大钱前冷静权衡、把零散账单整理成清晰的月度复盘——所有修改均在对话卡片中由你确认后生效。"
 hero_scroll_hint: "(SCROLL TO EXPLORE)"
 hero_corner_tag: "@ACCOUNTED FOR · LOCAL FIRST"
 
 gallery_eyebrow: "界面预览"
-gallery_heading: "从日常追踪到顾问对话，界面一览"
+gallery_heading: "日常追踪到顾问对话，界面一览"
 gallery_screens:
   light: "/assets/images/accounted-for/screen_shoot_zh_light"
   dark: "/assets/images/accounted-for/screen_shoot_zh_dark"
@@ -106,7 +106,7 @@ philosophy_paragraphs:
   - "安静、克制、数据留在你手里——它不替你做决定，只在关键时刻把账算明白。"
 
 pillars_eyebrow: "核心能力"
-pillars_heading: "预算、分析与复盘，\n顺手连成一条线"
+pillars_heading: "预算、分析与复盘\n顺手连成一条线"
 pillars:
   - num: "01"
     title: "基于真实账本的 AI 财务顾问"
@@ -152,3 +152,11 @@ faqs:
   - num: "Q.06"
     q: "为什么不支持二级分类？"
     a: "记然以预算为核心，二级分类容易带来预算口径冲突与调拨负担，切太碎反而让预警失效。我们把控预算和看细节分开：需单独控额的项目直接建一级分类，细分统计交给 #标签 和备注。"
+
+sample_cta:
+  heading: "不知道从哪里开始？"
+  body: "下载一份精简示例账本直接导入试玩——不用从零建账，也不动你自己的数据，体验完随时清空重来。"
+  download_label: "下载示例数据"
+  download_url: "/assets/samples/zh/accounted_for_sample_zh_Hans.flbackup"
+  guide_label: "查看导入说明"
+  guide_url: "/zh/accounted-for/guide/#af-guide-sample-title"

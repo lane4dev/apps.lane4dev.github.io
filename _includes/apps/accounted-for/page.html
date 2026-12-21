@@ -20,7 +20,7 @@
             </span>
           </div>
 
-          <h1>{{ app.hero_headline | default: app.tagline }}</h1>
+          <h1>{{ app.hero_headline | default: app.tagline | newline_to_br }}</h1>
           <p class="af-hero__lead">{{ app.hero_lead | default: app.home_story | default: app.long_description }}</p>
 
           <div class="af-hero__actions">
@@ -211,6 +211,26 @@
         </article>
         {% endfor %}
       </div>
+
+      {% if app.sample_cta and app.sample_cta.download_url and app.sample_cta.download_url != "" %}
+      <aside class="af-faq__sample" aria-label="{{ app.sample_cta.heading | escape }}">
+        <div class="af-faq__sample-copy">
+          <h3>{{ app.sample_cta.heading }}</h3>
+          <p>{{ app.sample_cta.body }}</p>
+        </div>
+        <div class="af-faq__sample-actions">
+          <a class="af-faq__sample-btn" href="{{ app.sample_cta.download_url | relative_url }}" download>
+            <svg class="af-faq__sample-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 2.5v7.5M5 7.5 8 10.5l3-3M3 13h10"/>
+            </svg>
+            <span>{{ app.sample_cta.download_label }}</span>
+          </a>
+          {% if app.sample_cta.guide_url and app.sample_cta.guide_label %}
+          <a class="af-faq__sample-guide" href="{{ app.sample_cta.guide_url | relative_url }}">{{ app.sample_cta.guide_label }} <span aria-hidden="true">→</span></a>
+          {% endif %}
+        </div>
+      </aside>
+      {% endif %}
     </div>
   </section>
   {% endif %}

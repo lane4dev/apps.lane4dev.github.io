@@ -158,3 +158,11 @@ faqs:
   - num: "Q.06"
     q: "Why doesn't Accounted For support subcategories?"
     a: "Accounted For is budget-first, and nested categories quickly complicate budget totals, mid-month rebalancing, and alerts. We separate budgeting from detail: make anything you want to cap a top-level category, and use #tags and notes for finer breakdowns."
+
+sample_cta:
+  heading: "Not sure where to start?"
+  body: "Import a small sample ledger to try budgets, alerts, and the Coach right away—no setup from scratch, and you can reset anytime."
+  download_label: "Download sample data"
+  download_url: "/assets/samples/en/accounted_for_sample_en.flbackup"
+  guide_label: "How to import"
+  guide_url: "/accounted-for/guide/#af-guide-sample-title"

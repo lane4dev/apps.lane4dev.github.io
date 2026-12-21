@@ -800,6 +800,102 @@
     line-height: 1.85;
     text-wrap: pretty;
   }
+
+  &__sample {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 32px;
+    margin-top: clamp(28px, 3.6vw, 40px);
+    padding: clamp(24px, 3.2vw, 36px) clamp(24px, 4vw, 48px);
+    background-color: var(--af-white);
+    border: 1px solid rgba(15, 107, 80, 0.14);
+    border-radius: var(--radius-card);
+  }
+
+  &__sample-copy {
+    flex: 1 1 320px;
+    min-width: 0;
+
+    h3 {
+      margin: 0 0 6px;
+      font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+      line-height: 1.35;
+    }
+
+    p {
+      margin: 0;
+      max-width: 58ch;
+      color: var(--af-muted);
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      text-wrap: pretty;
+    }
+  }
+
+  &__sample-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
+    flex: 0 0 auto;
+  }
+
+  &__sample-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    background-color: var(--af-ink);
+    border: 1px solid var(--af-ink);
+    border-radius: 999px;
+    color: var(--af-white);
+    font-size: 0.9rem;
+    font-weight: var(--medium);
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease;
+
+    &:hover {
+      background-color: var(--af-green);
+      border-color: var(--af-green);
+      color: var(--af-white);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--af-ink);
+      outline-offset: 2px;
+    }
+  }
+
+  &__sample-icon {
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+  }
+
+  &__sample-guide {
+    color: var(--af-ink);
+    font-size: 0.9rem;
+    text-decoration: none;
+    opacity: 0.78;
+    transition: opacity 160ms ease;
+
+    &:hover {
+      opacity: 1;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--af-ink);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+  }
 }
 
 // ----------------------------------------------------------------------------
