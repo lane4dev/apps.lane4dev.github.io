@@ -20,6 +20,9 @@ app-creation workflow.
 - `bundle exec jekyll build` renders the production site into `_site/`.
 - `python scripts/validate_site.py` checks required pages and rejects unresolved
   `REPLACE_ME_*` values. Run it before every deployment.
+- `python3 scripts/convert_images_to_webp.py [--delete-original] [path]`
+  batch-converts raster images under `assets/images/` to `.webp` (see
+  `scripts/README.md`).
 
 ## Coding Style & Naming Conventions
 

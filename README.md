@@ -118,6 +118,13 @@ The overlay:
 - keeps app-specific product and data-processing facts in one data file;
 - uses a separate authenticated backend endpoint for actual account deletion.
 
+## Scripts
+
+- `python3 scripts/validate_site.py` — validates required pages and rejects unresolved `REPLACE_ME_*` placeholders.
+- `python3 scripts/convert_images_to_webp.py [--delete-original] [path]` — batch-converts raster images under `assets/images/` to `.webp`.
+
+See [`scripts/README.md`](scripts/README.md) for all options and examples.
+
 ## Adding another application
 
 See [`docs/ADDING_AN_APP.md`](docs/ADDING_AN_APP.md).
