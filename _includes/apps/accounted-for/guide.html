@@ -43,7 +43,7 @@
 
               <div class="af-guide-stepper" data-af-stepper>
                 {% for step in scenario.classic.steps %}
-                {% assign shot_path = guide.screens.light | append: "/" | append: step.image %}
+                {% assign shot_path = guide.media.steps | append: "/" | append: step.image %}
                 <article class="af-guide-step{% if forloop.first %} is-active{% endif %}" data-af-step="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
                   <div class="af-guide-step__media">
                     <img src="{{ shot_path | relative_url }}"
@@ -51,7 +51,7 @@
                       width="1096" height="2560" loading="lazy">
                   </div>
                   <div class="af-guide-step__body">
-                    <p class="af-guide-step__num">0{{ forloop.index }}</p>
+                    <p class="af-guide-step__num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</p>
                     <h3>{{ step.title }}</h3>
                     <p class="af-guide-step__desc">{{ step.desc }}</p>
                   </div>
@@ -64,12 +64,14 @@
                     {{ guide.stepper.prev }}
                   </button>
                   <div class="af-guide-stepper__dots" role="group" aria-label="{{ guide.stepper.step_label | escape }}">
+                    <span class="af-guide-stepper__ellipsis" data-af-step-ellipsis="start" aria-hidden="true" hidden>…</span>
                     {% for step in scenario.classic.steps %}
                     <button class="af-guide-stepper__dot{% if forloop.first %} is-active{% endif %}" type="button"
                       data-af-step-dot="{{ forloop.index0 }}"
                       aria-label="{{ guide.stepper.step_label }} {{ forloop.index }}"
-                      {% if forloop.first %}aria-current="step"{% endif %}>0{{ forloop.index }}</button>
+                      {% if forloop.first %}aria-current="step"{% endif %}>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</button>
                     {% endfor %}
+                    <span class="af-guide-stepper__ellipsis" data-af-step-ellipsis="end" aria-hidden="true" hidden>…</span>
                   </div>
                   <button class="af-guide-stepper__nav" type="button" data-af-step-next>
                     {{ guide.stepper.next }}
@@ -84,15 +86,21 @@
 
               <div class="af-guide-coach">
                 <div class="af-guide-coach__media">
-                  {% assign poster_path = guide.screens.light | append: "/" | append: scenario.coach.poster %}
+                  {% assign poster_path = guide.media.posters | append: "/" | append: scenario.coach.poster %}
                   <div class="af-phone-stage af-phone-stage--guide">
                     <div class="af-phone-stage__screen">
                       {% if scenario.coach.video and scenario.coach.video != "" %}
+                      {% assign video_first_char = scenario.coach.video | slice: 0 %}
+                      {% if video_first_char == "/" %}
+                        {% assign video_path = scenario.coach.video %}
+                      {% else %}
+                        {% assign video_path = guide.media.videos | append: "/" | append: scenario.coach.video %}
+                      {% endif %}
                       <video class="af-phone-stage__video"
                         playsinline muted loop controls preload="metadata"
                         poster="{{ poster_path | relative_url }}"
                         aria-label="{{ app.name }} — {{ scenario.title | escape }}">
-                        <source src="{{ scenario.coach.video | relative_url }}" type="video/mp4">
+                        <source src="{{ video_path | relative_url }}" type="video/mp4">
                       </video>
                       {% else %}
                       <img class="af-guide__poster"

@@ -13,6 +13,11 @@
   --af-guide-line: #c9d6d0;
   --af-guide-line-soft: rgba(15, 107, 80, 0.16);
   --af-guide-green: #2e9e73;
+  // Shared width for Classic screenshots and Coach phone stage (3:7 ratio).
+  --af-guide-media-w: min(
+    100%,
+    clamp(240px, calc((100svh - var(--header-h) - 112px) * 3 / 7), 300px)
+  );
   // Keep base body copy on the high-contrast neutral gray for this page.
   --body: #3a3f3d;
   --af-muted: #55605b;
@@ -337,7 +342,7 @@
 
     img {
       display: block;
-      width: min(224px, 100%);
+      width: var(--af-guide-media-w);
       aspect-ratio: 3 / 7;
       height: auto;
       object-fit: cover;
@@ -399,11 +404,33 @@
 
 .af-guide-stepper__dots {
   display: flex;
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  min-width: 0;
+  gap: 5px;
+}
+
+.af-guide-stepper__ellipsis {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 14px;
+  color: var(--af-guide-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  user-select: none;
+
+  &[hidden] {
+    display: none;
+  }
 }
 
 .af-guide-stepper__dot {
+  flex: 0 0 auto;
   min-width: 32px;
   min-height: 32px;
   padding: 4px 6px;
@@ -416,6 +443,10 @@
   line-height: 1.2;
   text-align: center;
   cursor: pointer;
+
+  &[hidden] {
+    display: none;
+  }
   transition:
     background-color 150ms ease,
     color 150ms ease,
@@ -589,7 +620,7 @@
 }
 
 .af-guide .af-phone-stage--guide {
-  width: min(224px, 100%);
+  width: var(--af-guide-media-w);
   max-width: 100%;
   aspect-ratio: 3 / 7;
   filter: drop-shadow(0 16px 30px rgba(15, 45, 36, 0.16));

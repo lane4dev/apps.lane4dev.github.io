@@ -109,6 +109,8 @@
   steppers.forEach(function (stepper) {
     var steps = Array.prototype.slice.call(stepper.querySelectorAll('[data-af-step]'));
     var dots = Array.prototype.slice.call(stepper.querySelectorAll('[data-af-step-dot]'));
+    var ellipsisStart = stepper.querySelector('[data-af-step-ellipsis="start"]');
+    var ellipsisEnd = stepper.querySelector('[data-af-step-ellipsis="end"]');
     var prevBtn = stepper.querySelector('[data-af-step-prev]');
     var nextBtn = stepper.querySelector('[data-af-step-next]');
     var current = 0;
@@ -126,8 +128,19 @@
         step.classList.toggle('is-active', active);
       });
 
+      var total = dots.length;
+      var winStart = 0;
+      var winEnd = total - 1;
+
+      if (total > 4) {
+        winStart = Math.max(0, Math.min(total - 3, current - 1));
+        winEnd = winStart + 2;
+      }
+
       dots.forEach(function (dot, i) {
         var active = i === current;
+        var visible = i >= winStart && i <= winEnd;
+        dot.hidden = !visible;
         dot.classList.toggle('is-active', active);
         if (active) {
           dot.setAttribute('aria-current', 'step');
@@ -135,6 +148,13 @@
           dot.removeAttribute('aria-current');
         }
       });
+
+      if (ellipsisStart) {
+        ellipsisStart.hidden = winStart === 0;
+      }
+      if (ellipsisEnd) {
+        ellipsisEnd.hidden = winEnd === total - 1;
+      }
 
       if (prevBtn) {
         prevBtn.disabled = current === 0;
