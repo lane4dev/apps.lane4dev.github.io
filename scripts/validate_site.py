@@ -26,6 +26,8 @@ for path in ROOT.rglob("*"):
         errors.append(f"{relative}:{line}: unresolved {match.group(0)}")
 
 required_paths = [
+    ROOT / "robots.txt",
+    ROOT / "sitemap.xml",
     ROOT / "index.md",
     ROOT / "zh" / "index.md",
     ROOT / "_apps" / "beyond-words" / "en.md",

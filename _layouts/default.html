@@ -1,13 +1,33 @@
 {% assign current_lang = page.lang | default: site.lang | default: "en" %}
 {% assign t = site.data.i18n[current_lang] | default: site.data.i18n.en %}
+{% if page.app_key %}
+  {% if current_lang == "zh-CN" %}
+    {% assign app_meta = site.data.apps_zh[page.app_key] %}
+  {% else %}
+    {% assign app_meta = site.data.apps[page.app_key] %}
+  {% endif %}
+{% endif %}
+{% if page.meta_title %}
+  {% assign resolved_title = page.meta_title %}
+{% elsif page.title and app_meta.name and page.layout != "app" %}
+  {% assign resolved_title = page.title | append: " · " | append: app_meta.name | append: " · " | append: t.site.title %}
+{% elsif page.title %}
+  {% assign resolved_title = page.title | append: " · " | append: t.site.title %}
+{% else %}
+  {% assign resolved_title = t.site.title %}
+{% endif %}
+{% assign og_image_path = page.image | default: app_meta.home_preview.src %}
 <!DOCTYPE html>
 <html lang="{{ current_lang }}">
 <head>
   {% include layout/google-analytics.html %}
   <meta charset="utf-8">
-  <title>{% if page.meta_title %}{{ page.meta_title | escape }}{% elsif page.title %}{{ page.title | escape }} · {{ t.site.title | escape }}{% else %}{{ t.site.title | escape }}{% endif %}</title>
+  <title>{{ resolved_title | escape }}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="applicable-device" content="pc,mobile">
   <meta name="color-scheme" content="light">
+  {% if page.robots %}<meta name="robots" content="{{ page.robots | escape }}">{% endif %}
+  {% if site.data.seo.baidu_site_verification and site.data.seo.baidu_site_verification != "" %}<meta name="baidu-site-verification" content="{{ site.data.seo.baidu_site_verification | escape }}">{% endif %}
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/site/favicon.svg' | relative_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,14 +45,52 @@
   <link href="{{ '/assets/css/rouge-github.css' | relative_url }}" rel="stylesheet">
   {% endif %}
 
-  {% assign meta_description = page.description | default: site.description %}
+  {% assign meta_description = page.meta_description | default: page.description | default: site.description %}
   {% if meta_description %}<meta name="description" content="{{ meta_description | escape }}">{% endif %}
-  <meta property="og:title" content="{{ page.meta_title | default: page.title | default: t.site.title | escape }}">
+  {% if page.keywords %}<meta name="keywords" content="{{ page.keywords | escape }}">{% endif %}
+  <meta property="og:site_name" content="{{ t.site.title | escape }}">
+  <meta property="og:locale" content="{% if current_lang == 'zh-CN' %}zh_CN{% else %}en_US{% endif %}">
+  <meta property="og:title" content="{{ resolved_title | escape }}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  {% if page.image %}<meta property="og:image" content="{{ page.image | absolute_url }}">{% endif %}
+  {% if og_image_path %}<meta property="og:image" content="{{ og_image_path | absolute_url }}">{% endif %}
   {% if meta_description %}<meta property="og:description" content="{{ meta_description | escape }}">{% endif %}
   <meta name="twitter:card" content="summary">
+  {% if page.layout == "home" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": {{ t.site.title | jsonify }},
+    "url": {{ page.url | absolute_url | jsonify }},
+    "inLanguage": {{ current_lang | jsonify }},
+    "description": {{ meta_description | jsonify }},
+    "author": {
+      "@type": "Person",
+      "name": {{ site.data.site.developer.legal_name | jsonify }},
+      "url": {{ site.data.site.developer.website | jsonify }}
+    }
+  }
+  </script>
+  {% elsif page.layout == "app" and app_meta %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": {{ app_meta.name | jsonify }},
+    "description": {{ meta_description | jsonify }},
+    "url": {{ page.url | absolute_url | jsonify }},
+    "inLanguage": {{ current_lang | jsonify }},
+    "operatingSystem": {{ app_meta.platform | jsonify }},
+    "applicationCategory": "UtilitiesApplication",
+    "author": {
+      "@type": "Person",
+      "name": {{ site.data.site.developer.legal_name | jsonify }},
+      "url": {{ site.data.site.developer.website | jsonify }}
+    }
+  }
+  </script>
+  {% endif %}
 </head>
 
 <body class="page {{ layout.bodyClass }} {{ page.bodyClass }}{% if page.app_key %} page-app--{{ page.app_key }}{% endif %}" data-lang="{{ current_lang }}">

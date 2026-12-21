@@ -1,0 +1,28 @@
+---
+layout: null
+permalink: /sitemap.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- assign all_docs = site.pages | concat: site.apps -%}
+{%- for doc in all_docs -%}
+  {%- if doc.sitemap == false %}{% continue %}{% endif -%}
+  {%- if doc.url == "/404.html" or doc.url == "/sitemap.xml" or doc.url == "/robots.txt" %}{% continue %}{% endif -%}
+  {%- assign ext = doc.url | split: "." | last -%}
+  {%- if ext == "json" or ext == "css" or ext == "js" or ext == "xml" or ext == "txt" %}{% continue %}{% endif -%}
+  {%- assign doc_lang = doc.lang | default: site.lang | default: "en" %}
+  <url>
+    <loc>{{ doc.url | absolute_url | xml_escape }}</loc>
+    <lastmod>{{ doc.last_modified_at | default: site.time | date_to_xmlschema }}</lastmod>
+    {%- if doc.alternate_url and doc.alternate_lang %}
+    <xhtml:link rel="alternate" hreflang="{{ doc_lang }}" href="{{ doc.url | absolute_url | xml_escape }}"/>
+    <xhtml:link rel="alternate" hreflang="{{ doc.alternate_lang }}" href="{{ doc.alternate_url | absolute_url | xml_escape }}"/>
+    {%- endif %}
+    {%- if doc.x_default_url %}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ doc.x_default_url | absolute_url | xml_escape }}"/>
+    {%- endif %}
+  </url>
+{%- endfor %}
+</urlset>
