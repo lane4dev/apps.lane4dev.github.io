@@ -24,7 +24,7 @@ coach_labels:
   highlights: "顾问会帮你做什么"
   back_to_prompt: "返回示例提问"
 
-sample_backup_url: ""
+sample_backup_url: "/assets/samples/zh/accounted_for_sample_zh_Hans.flbackup"
 
 sample:
   eyebrow: "示例账本"

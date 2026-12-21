@@ -24,7 +24,7 @@ coach_labels:
   highlights: "What the Coach does"
   back_to_prompt: "Back to prompt"
 
-sample_backup_url: ""
+sample_backup_url: "/assets/samples/en/accounted_for_sample_en.flbackup"
 
 sample:
   eyebrow: "Sample ledger"
