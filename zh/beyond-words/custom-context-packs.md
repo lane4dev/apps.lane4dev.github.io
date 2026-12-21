@@ -1,9 +1,11 @@
 ---
 title: "自定义语境包指南"
+meta_title: "言外自定义语境包指南 — 格式说明、导入教程与示例下载"
 layout: app-page
 app_key: "beyond-words"
 permalink: /zh/beyond-words/custom-context-packs/
 description: "了解如何为言外创建、校验、下载和导入自定义语境包。"
+keywords: "言外, 自定义语境包, JSON 语境包, AI 改写模板, 写作风格包"
 last_updated: "2026-11-25"
 lang: zh-CN
 translation_key: beyond-words-custom-context-packs
