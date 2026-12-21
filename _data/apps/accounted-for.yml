@@ -155,3 +155,6 @@ faqs:
   - num: "Q.05"
     q: "How do I move to a new phone or try the app with sample data?"
     a: "Export and restore a .flbackup file anytime in Settings (restoring replaces the current ledger; photo attachments should be saved separately). New users can also import a sample backup file to explore the full experience, then clear local data in Settings when ready to start fresh."
+  - num: "Q.06"
+    q: "Why doesn't Accounted For support subcategories?"
+    a: "Accounted For is budget-first, and nested categories quickly complicate budget totals, mid-month rebalancing, and alerts. We separate budgeting from detail: make anything you want to cap a top-level category, and use #tags and notes for finer breakdowns."
