@@ -225,6 +225,16 @@
   @media (max-width: 991.98px) {
     &__grid {
       grid-template-columns: 1fr;
+      gap: clamp(32px, 4.5vw, 56px);
+    }
+
+    &__visual {
+      order: 1;
+      margin-bottom: 8px;
+    }
+
+    &__copy {
+      order: 2;
     }
   }
 }
