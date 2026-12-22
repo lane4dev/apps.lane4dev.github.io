@@ -163,6 +163,6 @@ sample_cta:
   heading: "Not sure where to start?"
   body: "Import a small sample ledger to try budgets, alerts, and the Coach right away—no setup from scratch, and you can reset anytime."
   download_label: "Download sample data"
-  download_url: "/assets/samples/en/accounted_for_sample_en.flbackup"
+  download_url: "/assets/downloads/accounted-for/en/accounted_for_sample_en.flbackup"
   guide_label: "How to import"
   guide_url: "/accounted-for/guide/#af-guide-sample-title"

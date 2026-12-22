@@ -157,6 +157,6 @@ sample_cta:
   heading: "不知道从哪里开始？"
   body: "下载一份精简示例账本直接导入试玩——不用从零建账，也不动你自己的数据，体验完随时清空重来。"
   download_label: "下载示例数据"
-  download_url: "/assets/samples/zh/accounted_for_sample_zh_Hans.flbackup"
+  download_url: "/assets/downloads/accounted-for/zh/accounted_for_sample_zh_Hans.flbackup"
   guide_label: "查看导入说明"
   guide_url: "/zh/accounted-for/guide/#af-guide-sample-title"
