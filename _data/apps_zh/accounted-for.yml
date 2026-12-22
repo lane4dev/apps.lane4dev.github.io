@@ -12,7 +12,7 @@ platform: "Android"
 store_label: "前往 Google Play"
 store_prefix: "立即下载"
 home_preview:
-  src: "/assets/images/accounted-for/screen_shoot_zh_light/05_reports.webp"
+  src: "/assets/images/accounted-for/gallery/zh/light/05_reports.webp"
   variant: "phone"
   width: 1096
   height: 2560
@@ -55,8 +55,8 @@ hero_corner_tag: "@ACCOUNTED FOR · LOCAL FIRST"
 gallery_eyebrow: "界面预览"
 gallery_heading: "日常追踪到顾问对话，界面一览"
 gallery_screens:
-  light: "/assets/images/accounted-for/screen_shoot_zh_light"
-  dark: "/assets/images/accounted-for/screen_shoot_zh_dark"
+  light: "/assets/images/accounted-for/gallery/zh/light"
+  dark: "/assets/images/accounted-for/gallery/zh/dark"
 gallery_theme_toggle_label: "切换截图明暗外观"
 gallery_items:
   - title: "顾问简报"

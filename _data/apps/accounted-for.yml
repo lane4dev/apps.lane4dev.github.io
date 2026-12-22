@@ -12,7 +12,7 @@ status: "Available on Google Play"
 platform: "Android"
 home_channel: "Google Play"
 home_preview:
-  src: "/assets/images/accounted-for/screen_shoot_en_light/05_reports.webp"
+  src: "/assets/images/accounted-for/gallery/en/light/05_reports.webp"
   variant: "phone"
   width: 1096
   height: 2560
@@ -61,8 +61,8 @@ hero_corner_tag: "@ACCOUNTED FOR · LOCAL FIRST"
 gallery_eyebrow: "Preview"
 gallery_heading: "Every screen, from daily tracking to Coach conversations"
 gallery_screens:
-  light: "/assets/images/accounted-for/screen_shoot_en_light"
-  dark: "/assets/images/accounted-for/screen_shoot_en_dark"
+  light: "/assets/images/accounted-for/gallery/en/light"
+  dark: "/assets/images/accounted-for/gallery/en/dark"
 gallery_theme_toggle_label: "Switch screenshot appearance"
 gallery_items:
   - title: "Coach briefing"
