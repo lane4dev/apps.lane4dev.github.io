@@ -236,7 +236,7 @@
   filter: drop-shadow(0 20px 36px rgba(15, 45, 36, 0.16));
 
   &__screen {
-    // Match the SVG's screen cutout: x=38, y=38, 824×2024 in a 900×2100 viewBox.
+    // Match the SVG's screen cutout: x=38, y=38, 824×2024, rx=54 in a 900×2100 viewBox.
     position: absolute;
     top: 1.809524%;
     left: 4.222222%;
@@ -244,6 +244,8 @@
     height: 96.380952%;
     overflow: hidden;
     border-radius: 6.553398% / 2.667984%;
+    clip-path: inset(0 round 6.553398% / 2.667984%);
+    isolation: isolate;
     background-color: #090909;
   }
 
@@ -252,7 +254,9 @@
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    border-radius: inherit;
+    object-fit: cover;
+    object-position: center;
   }
 
   &__frame {
