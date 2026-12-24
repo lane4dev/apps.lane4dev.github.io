@@ -1703,13 +1703,14 @@ html[lang^="zh"] {
   top: auto;
   background: transparent;
   border: 0;
+  border-bottom: 1px solid var(--line);
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 
   .container {
     min-height: 48px;
-    border-bottom: 1px solid var(--line);
+    align-items: stretch;
     scrollbar-width: none;
 
     &::-webkit-scrollbar {
@@ -1721,6 +1722,7 @@ html[lang^="zh"] {
 .app-nav__brand {
   display: inline-flex;
   align-items: center;
+  align-self: center;
   gap: 8px;
   color: var(--ink);
   font-family: var(--font-sans);
@@ -1734,9 +1736,14 @@ html[lang^="zh"] {
   }
 }
 
+.app-nav__links {
+  align-items: stretch;
+}
+
 .app-nav__links a {
-  padding-top: 12px;
-  padding-bottom: 11px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
   color: var(--muted);
   font-family: var(--font-sans);
   font-size: 0.875rem;

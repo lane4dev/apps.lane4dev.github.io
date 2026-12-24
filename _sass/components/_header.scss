@@ -64,9 +64,7 @@
     display: flex;
     align-items: center;
     gap: 24px;
-    max-width: none;
     min-height: var(--header-bar-h);
-    padding: 0 60px;
   }
 
   &__actions {
@@ -216,13 +214,6 @@ body.lock-scroll .header {
   }
 }
 
-@media (max-width: 1023.98px) {
-  .header .container {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-}
-
 @include media-breakpoint-up(lg) {
   .header__actions {
     margin-left: 20px;
@@ -233,6 +224,12 @@ body.lock-scroll .header {
 
 @include media-breakpoint-down(lg) {
   .header__actions {
+    order: 2;
+    margin-left: 0;
+  }
+
+  .hamburger {
+    order: 1;
     margin-left: auto;
   }
 }
