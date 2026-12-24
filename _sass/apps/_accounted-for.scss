@@ -27,7 +27,7 @@
   }
 
   .app-legal-strip {
-    background-color: var(--af-bg);
+    background-color: var(--bg);
     border-top-color: var(--af-line);
   }
 }
@@ -284,7 +284,7 @@
 // ----------------------------------------------------------------------------
 .af-gallery {
   position: relative;
-  background-color: var(--af-bg);
+  background-color: var(--bg);
   border-top: 1px solid var(--af-line);
 
   &:not(.is-enhanced) {
@@ -629,7 +629,7 @@
 // ----------------------------------------------------------------------------
 .af-flow {
   padding: clamp(88px, 10vw, 148px) 0;
-  background-color: var(--af-bg);
+  background-color: var(--bg);
 
   &__head {
     margin-bottom: clamp(40px, 5vw, 64px);
@@ -762,7 +762,7 @@
 // ----------------------------------------------------------------------------
 .af-faq {
   padding: clamp(72px, 9vw, 136px) 0;
-  background-color: var(--af-bg);
+  background-color: var(--bg);
   border-top: 1px solid var(--af-line);
 
   &__head {

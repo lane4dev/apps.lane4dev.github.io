@@ -6,6 +6,8 @@
 // ============================================================================
 
 .af-page.af-guide {
+  // Match the warm beige paper base used by the design philosophy page.
+  --af-bg: var(--bg);
   --af-guide-body: #3a3f3d;
   --af-guide-muted: #55605b;
   --af-guide-surface: #ffffff;
