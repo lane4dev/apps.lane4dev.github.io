@@ -5,14 +5,19 @@
     </a>
     <div class="app-nav__links">
       <a href="{{ include.app.base_path | relative_url }}" {% if page.url == include.app.base_path %}aria-current="page"{% endif %}>{{ t.nav.overview }}</a>
+      {% if include.app.philosophy_path %}
+      <a href="{{ include.app.philosophy_path | relative_url }}" {% if page.url contains include.app.philosophy_path %}aria-current="page"{% endif %}>{{ t.nav.philosophy }}</a>
+      {% endif %}
       {% if include.app.guide_path %}
-      <a href="{{ include.app.guide_path | relative_url }}" {% if page.url == include.app.guide_path %}aria-current="page"{% endif %}>{{ t.nav.guide }}</a>
+      <a href="{{ include.app.guide_path | relative_url }}" {% if page.url contains include.app.guide_path %}aria-current="page"{% endif %}>{{ t.nav.guide }}</a>
       {% endif %}
       {% if include.app.custom_packs_path %}
       <a href="{{ include.app.custom_packs_path | relative_url }}" {% if page.url == include.app.custom_packs_path %}aria-current="page"{% endif %}>{{ t.nav.custom_packs }}</a>
       {% endif %}
+      {% unless include.app.legal_links_in_footer %}
       <a href="{{ include.app.privacy_path | relative_url }}" {% if page.url == include.app.privacy_path %}aria-current="page"{% endif %}>{{ t.nav.privacy_policy }}</a>
       <a href="{{ include.app.terms_path | relative_url }}" {% if page.url == include.app.terms_path %}aria-current="page"{% endif %}>{{ t.nav.terms_of_service }}</a>
+      {% endunless %}
       <a href="{{ include.app.support_path | relative_url }}" {% if page.url == include.app.support_path %}aria-current="page"{% endif %}>{{ t.nav.support }}</a>
     </div>
   </div>

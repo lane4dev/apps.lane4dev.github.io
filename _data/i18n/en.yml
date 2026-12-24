@@ -52,6 +52,7 @@ app:
   transparency_intro: "Review the policy, service terms, and support options before using cloud-backed features."
 nav:
   overview: "Overview"
+  philosophy: "Philosophy"
   guide: "Guide"
   custom_packs: "Custom Packs"
   privacy_policy: "Privacy Policy"
@@ -67,3 +68,4 @@ page:
 footer:
   products: "Products"
   links: "Links"
+  legal: "Legal"

@@ -1,4 +1,11 @@
 {% assign sorted_apps = site.apps | where: "lang", current_lang | sort: "weight" %}
+{% if page.app_key %}
+  {% if current_lang == "zh-CN" %}
+    {% assign footer_app = site.data.apps_zh[page.app_key] %}
+  {% else %}
+    {% assign footer_app = site.data.apps[page.app_key] %}
+  {% endif %}
+{% endif %}
 <div class="footer__grid{% if include.modifier %} {{ include.modifier }}{% endif %}">
   <div class="footer__brand">
     <span class="footer__wordmark">lane4dev • apps</span>
@@ -21,5 +28,20 @@
         <li class="footer__item"><a class="footer__link" href="mailto:hi@tangyu.me">hi@tangyu.me</a></li>
       </ul>
     </div>
+    {% if footer_app %}
+    {% if footer_app.privacy_path or footer_app.terms_path %}
+    <div class="footer__group">
+      <h2 class="footer__heading">{{ t.footer.legal }}</h2>
+      <ul class="footer__list">
+        {% if footer_app.privacy_path %}
+        <li class="footer__item"><a class="footer__link" href="{{ footer_app.privacy_path | relative_url }}">{{ t.nav.privacy_policy }}</a></li>
+        {% endif %}
+        {% if footer_app.terms_path %}
+        <li class="footer__item"><a class="footer__link" href="{{ footer_app.terms_path | relative_url }}">{{ t.nav.terms_of_service }}</a></li>
+        {% endif %}
+      </ul>
+    </div>
+    {% endif %}
+    {% endif %}
   </div>
 </div>

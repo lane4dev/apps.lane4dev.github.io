@@ -19,7 +19,9 @@ home_preview:
 home_preview_alt: "记然报表界面预览：展示支出分类环形图与各分类汇总金额"
 
 base_path: "/zh/accounted-for/"
+philosophy_path: "/zh/accounted-for/philosophy/"
 guide_path: "/zh/accounted-for/guide/"
+legal_links_in_footer: true
 privacy_path: "/zh/accounted-for/privacy/"
 terms_path: "/zh/accounted-for/terms/"
 support_path: "/zh/accounted-for/support/"
@@ -104,6 +106,7 @@ philosophy_paragraphs:
   - "记账本身只是起点。真正让人安心的，是买单前知道这个月还有多少回旋余地，月底回头看时清楚哪些开销带来满足、哪些只是冲动。"
   - "记然将严谨的本地账本与对话式 AI 顾问融为一体：期初余额、余额校准、账户转账与真实收支彼此独立，账实严丝合缝；与此同时，你不必独自面对一堆报表，随时可以向顾问提问、推演预算或拆解消费习惯。"
   - "安静、克制、数据留在你手里——它不替你做决定，只在关键时刻把账算明白。"
+philosophy_link_label: "阅读完整设计理念 →"
 
 pillars_eyebrow: "核心能力"
 pillars_heading: "预算、分析与复盘\n顺手连成一条线"

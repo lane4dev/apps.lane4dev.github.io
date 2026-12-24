@@ -52,7 +52,8 @@ app:
   transparency_intro: "使用云端功能前，请查阅隐私政策、服务条款和支持方式。"
 nav:
   overview: "概览"
-  guide: "使用指南"
+  philosophy: "设计理念"
+  guide: "指南"
   custom_packs: "自定义语境包"
   privacy_policy: "隐私政策"
   terms_of_service: "服务条款"
@@ -67,3 +68,4 @@ page:
 footer:
   products: "产品"
   links: "链接"
+  legal: "法务"

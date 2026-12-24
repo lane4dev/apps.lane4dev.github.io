@@ -25,7 +25,9 @@ store_label: "Get it on Google Play"
 store_prefix: "GET IT ON"
 
 base_path: "/accounted-for/"
+philosophy_path: "/accounted-for/philosophy/"
 guide_path: "/accounted-for/guide/"
+legal_links_in_footer: true
 privacy_path: "/accounted-for/privacy/"
 terms_path: "/accounted-for/terms/"
 support_path: "/accounted-for/support/"
@@ -110,6 +112,7 @@ philosophy_paragraphs:
   - "Logging expenses is only the starting point. Real peace of mind comes from knowing how much room you actually have left this month before you buy—and seeing clearly at month-end which purchases brought value and which were just impulse."
   - "Accounted For brings a rigorous local ledger and a conversational AI Coach together on one foundation. Opening balances, reconciliations, and transfers stay strictly separate from real income and spending. At the same time, you never have to wrestle with charts alone—you can ask questions, stress-test a purchase, or review spending patterns whenever you need."
   - "Quiet, disciplined, and stored on your device. It never decides for you—it simply makes the numbers clear when it matters."
+philosophy_link_label: "Read the full philosophy →"
 
 pillars_eyebrow: "Features"
 pillars_heading: "Budgeting, analysis, \nand monthly review—connected"

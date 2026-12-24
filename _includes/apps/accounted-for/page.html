@@ -123,6 +123,9 @@
             <p class="af-philosophy__para" data-af-reveal>{{ para }}</p>
             {% endfor %}
           </div>
+          {% if app.philosophy_path and app.philosophy_link_label %}
+          <a class="af-philosophy__link" href="{{ app.philosophy_path | relative_url }}">{{ app.philosophy_link_label }}</a>
+          {% endif %}
         </div>
       </div>
     </div>

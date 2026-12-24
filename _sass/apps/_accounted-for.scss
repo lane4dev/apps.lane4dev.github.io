@@ -512,6 +512,29 @@
     opacity: var(--af-lit, 0.34);
     will-change: opacity;
   }
+
+  &__link {
+    display: inline-block;
+    margin-top: clamp(24px, 3vw, 36px);
+    color: var(--af-white);
+    font-size: 0.9375rem;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    opacity: 0.78;
+    transition: opacity 160ms ease;
+
+    &:hover {
+      opacity: 1;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--af-white);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+  }
 }
 
 .af-pillars {
