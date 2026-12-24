@@ -622,9 +622,9 @@
 }
 
 .af-guide .af-phone-stage--guide {
-  width: var(--af-guide-media-w);
+  width: min(100%, clamp(240px, calc((100svh - var(--header-h) - 112px) * 900 / 1994), 300px));
   max-width: 100%;
-  aspect-ratio: 3 / 7;
+  aspect-ratio: 900 / 1994;
   filter: drop-shadow(0 16px 30px rgba(15, 45, 36, 0.16));
 }
 

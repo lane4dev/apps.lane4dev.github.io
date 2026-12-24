@@ -91,7 +91,7 @@
   background: transparent;
   border: 0;
   // Match the rounded screen cutout used by Accounted For's phone stage.
-  border-radius: 6.553398% / 2.667984%;
+  border-radius: 6.569343% / 2.815433%;
   box-shadow: none;
   overflow: hidden;
   filter: drop-shadow(0 18px 34px rgba(36, 33, 29, 0.14));
@@ -115,20 +115,20 @@
 // ----------------------------------------------------------------------------
 .bw-hero-phone {
   position: relative;
-  width: min(360px, 100%, calc((100svh - var(--header-h) - 48px) * 3 / 7));
-  aspect-ratio: 3 / 7;
+  width: min(360px, 100%, calc((100svh - var(--header-h) - 48px) * 900 / 1994));
+  aspect-ratio: 900 / 1994;
   filter: drop-shadow(0 18px 34px rgba(36, 33, 29, 0.18));
 
   &__screen {
-    // Match the SVG's screen cutout: x=38, y=38, 824×2024, rx=54 in a 900×2100 viewBox.
+    // Match the SVG's screen cutout: x=39, y=38, 822×1918, rx=54 in a 900×1994 viewBox.
     position: absolute;
-    top: 1.809524%;
-    left: 4.222222%;
-    width: 91.555556%;
-    height: 96.380952%;
+    top: 1.905717%;
+    left: 4.333333%;
+    width: 91.333333%;
+    height: 96.188566%;
     overflow: hidden;
-    border-radius: 6.553398% / 2.667984%;
-    clip-path: inset(0 round 6.553398% / 2.667984%);
+    border-radius: 6.569343% / 2.815433%;
+    clip-path: inset(0 round 6.569343% / 2.815433%);
     isolation: isolate;
     background-color: #090909;
   }
