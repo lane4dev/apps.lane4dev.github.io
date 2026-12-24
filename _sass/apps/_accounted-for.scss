@@ -5,6 +5,12 @@
 // indices, forest green #2e9e73 restraint)
 // ============================================================================
 
+// Overview uses the homepage layout's page-app wrapper; keep the transparent
+// fixed header and app sub-nav over the same warm paper base as other pages.
+body.page-app--accounted-for > .wrapper {
+  background-color: var(--bg);
+}
+
 .af-page {
   --af-bg: #eff6f3;
   --af-ink: #0f6b50;

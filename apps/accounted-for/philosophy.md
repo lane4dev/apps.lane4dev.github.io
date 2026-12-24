@@ -11,8 +11,6 @@ alternate_url: /zh/accounted-for/philosophy/
 x_default_url: /accounted-for/philosophy/
 ---
 
-<p class="app-detail__subtitle">Design Philosophy: How I Think About Budgeting, Uncertainty, and Where AI Belongs</p>
-
 The world does not need another pretty expense tracker. Whenever I tell people I built a personal finance app, I am well aware that simply making a cleaner form to log coffee purchases is not a good enough reason to exist.
 
 I built **Accounted For** because, as someone who genuinely enjoys planning ahead, I kept hitting the same wall with every money app I tried—until I stepped back and rethought what a personal ledger is actually supposed to do. This page isn't a feature checklist or a codebase walkthrough; it is simply how I look at the problem.

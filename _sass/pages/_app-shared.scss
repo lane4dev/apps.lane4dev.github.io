@@ -702,16 +702,6 @@ $app-shot-slide: 48%;
     }
   }
 
-  .app-detail__subtitle {
-    margin: 0 0 2rem;
-    color: var(--ink);
-    font-family: var(--font-serif);
-    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
-    font-weight: var(--medium);
-    line-height: 1.55;
-    text-wrap: balance;
-  }
-
   details {
     margin: 1.75rem 0 2.75rem;
     background-color: var(--surface);

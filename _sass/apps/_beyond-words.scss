@@ -6,6 +6,12 @@
 // Typography: Regular weight (400) headings for site-wide restraint
 // ============================================================================
 
+// Overview uses the homepage layout's page-app wrapper; keep the transparent
+// fixed header and app sub-nav over the same warm paper base as other pages.
+body.page-app--beyond-words > .wrapper {
+  background-color: var(--bg);
+}
+
 .bw-page {
   --bw-primary: #5f71e0;
   --bw-primary-hover: #7383eb;
