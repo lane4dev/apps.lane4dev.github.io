@@ -166,14 +166,35 @@
   }
 
   &__actions {
+    .app-download-actions__row {
+      gap: 32px;
+    }
+
     .app-action-btn--ghost {
-      border-color: var(--af-ink);
+      min-height: 44px;
+      padding: 8px 0;
+      background-color: transparent;
+      border: 0;
       color: var(--af-ink);
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: var(--medium);
+      letter-spacing: 0.01em;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
 
       &:hover {
-        background-color: var(--af-ink);
-        border-color: var(--af-ink);
-        color: var(--af-white);
+        background-color: transparent;
+        color: var(--af-ink);
+        opacity: 0.72;
+        text-decoration: underline;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--af-ink);
+        outline-offset: 3px;
+        border-radius: 2px;
       }
     }
   }
