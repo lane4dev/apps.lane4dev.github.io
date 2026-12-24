@@ -24,6 +24,7 @@ store_url: "https://chromewebstore.google.com/detail/moibeilckahapebcgmgnhpdjnml
 store_label: "Chrome Web Store"
 
 base_path: "/heading-brief/"
+legal_links_in_footer: true
 privacy_path: "/heading-brief/privacy/"
 terms_path: "/heading-brief/terms/"
 support_path: "/heading-brief/support/"

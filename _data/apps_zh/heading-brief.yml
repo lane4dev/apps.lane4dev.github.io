@@ -10,6 +10,7 @@ home_preview_alt: "AI 章节速览界面预览：在文章标题下方内联展�
 store_label: "Chrome 网上应用店"
 
 base_path: "/zh/heading-brief/"
+legal_links_in_footer: true
 privacy_path: "/zh/heading-brief/privacy/"
 terms_path: "/zh/heading-brief/terms/"
 support_path: "/zh/heading-brief/support/"

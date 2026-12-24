@@ -6,12 +6,6 @@
 // Typography: Regular weight (400) headings for site-wide restraint
 // ============================================================================
 
-// Overview uses the homepage layout's page-app wrapper; keep the transparent
-// fixed header and app sub-nav over the same warm paper base as other pages.
-body.page-app--beyond-words > .wrapper {
-  background-color: var(--bg);
-}
-
 .bw-page {
   --bw-primary: #5f71e0;
   --bw-primary-hover: #7383eb;
@@ -641,10 +635,14 @@ body.page-app--beyond-words > .wrapper {
 .bw-utility-card {
   display: flex;
   flex-direction: column;
-  padding: clamp(28px, 4vw, 48px);
+  padding: 36px;
   background-color: #ffffff;
   border: 1px solid var(--line);
   border-radius: var(--bw-radius);
+
+  @media (max-width: 991.98px) {
+    padding: 28px;
+  }
 
   &--accent {
     justify-content: center;

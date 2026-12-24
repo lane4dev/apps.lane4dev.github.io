@@ -145,6 +145,12 @@
   @include media-breakpoint-up(md) {
     padding: 88px 0;
   }
+
+  // Keep long-form and legal pages at a comfortable reading measure (690px
+  // of text inside the 720px column) even on the wider 1140px grid.
+  .col-12.col-lg-9 {
+    max-width: 720px;
+  }
 }
 
 .apps-directory {
@@ -1918,10 +1924,6 @@ html[lang^="zh"] {
       grid-template-columns: 1fr;
     }
   }
-}
-
-.page-app > .wrapper {
-  background: #fff;
 }
 
 .page-app .app-section {

@@ -151,3 +151,22 @@ html[lang^="zh"] {
     line-height: 1.25;
   }
 }
+
+// --- Layout containers -----------------------------------------------------
+// One centered content axis shared by header, app sub-nav, page bodies and
+// footer: 1140px max width with 24px desktop gutters, tightening on mobile.
+.container {
+  --bs-gutter-x: 48px;
+}
+
+@media (max-width: 991.98px) {
+  .container {
+    --bs-gutter-x: 40px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .container {
+    --bs-gutter-x: 32px;
+  }
+}
