@@ -13,11 +13,11 @@ store_label: "前往 Google Play 获取"
 store_prefix: "前往"
 store_suffix: "获取"
 home_preview:
-  src: "/assets/images/accounted-for/gallery/zh/light/05_reports.webp"
+  src: "/assets/images/accounted-for/home_preview_zh.webp"
   variant: "phone"
   width: 1096
   height: 2560
-home_preview_alt: "记然报表界面预览：展示支出分类环形图与各分类汇总金额"
+home_preview_alt: "记然账本界面预览：展示全部余额、本月收支与近期交易明细"
 
 base_path: "/zh/accounted-for/"
 philosophy_path: "/zh/accounted-for/philosophy/"

@@ -12,11 +12,11 @@ status: "Available on Google Play"
 platform: "Android"
 home_channel: "Google Play"
 home_preview:
-  src: "/assets/images/accounted-for/gallery/en/light/05_reports.webp"
+  src: "/assets/images/accounted-for/home_preview_en.webp"
   variant: "phone"
   width: 1096
   height: 2560
-home_preview_alt: "Accounted For reports screen displaying an expense donut chart and category totals"
+home_preview_alt: "Accounted For ledger screen showing total balance, monthly income and expenses, and recent transactions"
 
 store_enabled: true
 store_type: "google-play"
