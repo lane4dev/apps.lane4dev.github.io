@@ -7,6 +7,9 @@
 {% if current_lang != "en" and app_release.apkUrl and app_release.apkUrl != "" %}
   {% assign show_apk = true %}
 {% endif %}
+{% if app.hide_apk %}
+  {% assign show_apk = false %}
+{% endif %}
 
 <div class="app-download-actions app-download-actions--{{ theme }}">
   <div class="app-download-actions__row">
