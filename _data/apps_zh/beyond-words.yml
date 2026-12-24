@@ -10,6 +10,17 @@ long_description: >-
   选择语境、提供原文、检查生成结果，并在分享前继续调整。
 status: "已在 Google Play 上架"
 platform: "Android"
+screenshots:
+  - "/assets/images/beyond-words/core/zh/01.webp"
+  - "/assets/images/beyond-words/core/zh/02.webp"
+  - "/assets/images/beyond-words/core/zh/03.webp"
+  - "/assets/images/beyond-words/core/zh/04.webp"
+  - "/assets/images/beyond-words/core/zh/05.webp"
+home_preview:
+  src: "/assets/images/beyond-words/home_preview_zh.webp"
+  variant: "phone"
+  width: 1096
+  height: 2560
 home_preview_alt: "言外界面预览：展示原始文本输入、语境切换与改写结果"
 store_label: "前往 Google Play"
 store_prefix: "立即下载"

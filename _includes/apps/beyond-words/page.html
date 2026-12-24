@@ -2,6 +2,7 @@
 {% assign app = include.app %}
 {% assign app_release = include.app_release %}
 {% assign t = include.t %}
+{% assign feature_screenshots = app.screenshots | default: app_config.screenshots %}
 
 <div class="bw-page">
   <!-- 1. Inset Rounded Periwinkle-Blue Hero Card -->
@@ -107,7 +108,7 @@
         <div class="bw-features__phone-col" aria-hidden="true">
           <div class="bw-features__sticky">
             <div class="bw-phone-frame bw-phone-frame--dark">
-              {% for shot in app_config.screenshots limit: 4 %}
+              {% for shot in feature_screenshots limit: 4 %}
               <img class="bw-features__screen{% if forloop.first %} is-active{% endif %}"
                 src="{{ shot | relative_url }}"
                 alt=""
