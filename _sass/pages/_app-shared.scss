@@ -712,16 +712,12 @@ $app-shot-slide: 48%;
     margin: 1.75rem 0 2.75rem;
     background-color: var(--surface);
     border: 1px solid var(--line);
-    border-left: 2px solid var(--line-hover);
     border-radius: var(--radius-control);
     color: var(--body);
-    transition:
-      border-color var(--duration-normal) var(--ease),
-      background-color var(--duration-normal) var(--ease);
+    transition: background-color var(--duration-normal) var(--ease);
 
     &[open] {
-      padding-bottom: 1.1rem;
-      border-left-color: var(--ink);
+      padding-bottom: 1.25rem;
     }
 
     > summary {
@@ -767,7 +763,7 @@ $app-shot-slide: 48%;
     }
 
     &[open] > summary {
-      margin-bottom: 0.9rem;
+      margin-bottom: 1rem;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--line);
 
@@ -778,7 +774,7 @@ $app-shot-slide: 48%;
 
     p {
       margin: 0;
-      padding: 0 16px;
+      padding: 0 18px;
       color: var(--body);
       font-size: 0.9375rem;
       line-height: 1.8;
