@@ -18,6 +18,7 @@ apk_install_note: "APK 版本部分功能缺失，推荐通过 Google Play 商�
 
 base_path: "/zh/beyond-words/"
 custom_packs_path: "/zh/beyond-words/custom-context-packs/"
+legal_links_in_footer: true
 privacy_path: "/zh/beyond-words/privacy/"
 terms_path: "/zh/beyond-words/terms/"
 support_path: "/zh/beyond-words/support/"

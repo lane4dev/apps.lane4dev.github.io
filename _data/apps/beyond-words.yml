@@ -37,6 +37,7 @@ apk_install_note: "Some features are unavailable in the APK version. We recommen
 
 base_path: "/beyond-words/"
 custom_packs_path: "/beyond-words/custom-context-packs/"
+legal_links_in_footer: true
 privacy_path: "/beyond-words/privacy/"
 terms_path: "/beyond-words/terms/"
 support_path: "/beyond-words/support/"
