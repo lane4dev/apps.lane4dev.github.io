@@ -12,7 +12,7 @@
   <div class="app-download-actions__row">
     {% if app_config.store_enabled %}
       {% if app_config.store_type == "google-play" %}
-      {% include shared/google-play-button.html url=app_config.store_url label=app.store_label prefix=app.store_prefix %}
+      {% include shared/google-play-button.html url=app_config.store_url label=app.store_label prefix=app.store_prefix suffix=app.store_suffix %}
       {% elsif app_config.store_type == "chrome-web-store" %}
       <a class="chrome-store-button" href="{{ app_config.store_url }}" rel="noopener" aria-label="{{ app.store_label }}">
         <img src="{{ app_config.store_badge | relative_url }}" alt="" width="340" height="96">

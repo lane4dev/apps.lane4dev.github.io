@@ -1,6 +1,6 @@
 # Everyday Bookkeeping: Create, Categorize, Edit, Tag & Delete (Traditional UI Guide)
 
-This folder holds the traditional-UI screenshots for the "Weekend Hangout Day" walkthrough on the website Guide page, paired 1-to-1 with the AI Advisor promo video (`../../videos/everyday_bookkeeping.mp4`) on the exact same seeded ledger baseline.
+This folder holds the traditional-UI screenshots for the "Weekend Hangout Day" walkthrough on the website Guide page, paired 1-to-1 with the AI Coach promo video (`../../videos/everyday_bookkeeping.mp4`) on the exact same seeded ledger baseline.
 
 > Default screenshots live in `light/`. If dark-mode screenshots are added later, they keep the exact same filenames and ordering.
 
@@ -10,7 +10,7 @@ This folder holds the traditional-UI screenshots for the "Weekend Hangout Day" w
 
 * **Screenshot**: [`light/01_single_transaction_form.png`](./light/01_single_transaction_form.png)
 * **Screen & action**: Tap `+` on the Ledger home screen to open the transaction form, enter `$5`, Dining, Checking, and the note `Morning latte`.
-* **How it works**: The manual form is built for fast, one-off logging at the register. When you come home with several receipts across different categories, you can hand them to the AI Advisor in a single sentence to split and batch-record.
+* **How it works**: The manual form is built for fast, one-off logging at the register. When you come home with several receipts across different categories, you can hand them to the AI Coach in a single sentence to split and batch-record.
 
 ---
 

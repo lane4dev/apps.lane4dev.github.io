@@ -23,7 +23,7 @@ Welcome to **{{ app.name }}**, provided by **{{ developer.legal_name }}**, opera
 
 ## 1. The service
 
-{{ app.name }} provides personal bookkeeping tools, including accounts, income, expense, and transfer records, balance management, monthly budgets, monthly cashflow plans, savings goals, recurring and planned bill schedules, reminders, reports, transaction tags and purchase reviews, statement import (including optional AI column mapping), CSV export, local backup and restore, App Lock (Pro), and an optional AI Financial Advisor (chat, daily briefings, receipt image parsing, voice input, proactive alert rules, and confirmation-based proposal cards). Available features, limits, models, and supported platforms may change.
+{{ app.name }} provides personal bookkeeping tools, including accounts, income, expense, and transfer records, balance management, monthly budgets, monthly cashflow plans, savings goals, recurring and planned bill schedules, reminders, reports, transaction tags and purchase reviews, statement import (including optional AI column mapping), CSV export, local backup and restore, App Lock (Pro), and an optional AI Coach (chat, daily briefings, receipt image parsing, voice input, proactive alert rules, and confirmation-based proposal cards). Available features, limits, models, and supported platforms may change.
 
 Accounts and transfers in the ledger are bookkeeping records only: the app does not connect to banks, hold funds, transfer money, or make payments for you. Information, reports, and AI insights provided by the app are for personal bookkeeping reference only and do not constitute financial, tax, legal, or investment advice.
 
@@ -51,15 +51,15 @@ When you use optional cloud or AI features, you grant us a limited right to proc
 
 You represent that you have the rights and authority needed to enter, import, and submit that content. Do not submit or import content that is unlawfully obtained, infringes another person's rights, or contains information you are not authorized to disclose. You are responsible for the legality of your data and for the recipients of backups, CSV files, or attachments you share.
 
-Make manual backups regularly and confirm they are safely stored before uninstalling, clearing app data, or changing devices. Restoring a `.flbackup` file **replaces** the current ledger and included data rather than merging ledgers; check and back up your current data first. Backups include your ledger database, core preferences, AI Advisor chats, long-term memories, alert rules, and model endpoint metadata (without API keys), and may optionally include active transaction receipt attachments (off by default) and optional AES-256-GCM password encryption. Backup passwords are never stored and cannot be recovered if forgotten. AI chat images, temporary voice recordings, API keys, App Lock secrets, entitlement/quota caches, and ephemeral local insights are excluded from backups.
+Make manual backups regularly and confirm they are safely stored before uninstalling, clearing app data, or changing devices. Restoring a `.flbackup` file **replaces** the current ledger and included data rather than merging ledgers; check and back up your current data first. Backups include your ledger database, core preferences, AI Coach chats, long-term memories, alert rules, and model endpoint metadata (without API keys), and may optionally include active transaction receipt attachments (off by default) and optional AES-256-GCM password encryption. Backup passwords are never stored and cannot be recovered if forgotten. AI chat images, temporary voice recordings, API keys, App Lock secrets, entitlement/quota caches, and ephemeral local insights are excluded from backups.
 
 You can selectively delete local data inside the app under **Settings → General → Data management → Clear local data**, or delete all app data through device settings or uninstallation. Deleting an individual transaction records a local reversal in your ledger history until ledger data is cleared or replaced by a restore.
 
-## 5. AI Advisor and generated output
+## 5. AI Coach and generated output
 
-AI Advisor responses, daily briefings, receipt OCR drafts, voice transcriptions, proactive alert insights, and AI column-mapping suggestions are generated probabilistically and may be inaccurate, incomplete, or inappropriate.
+AI Coach responses, daily briefings, receipt OCR drafts, voice transcriptions, proactive alert insights, and AI column-mapping suggestions are generated probabilistically and may be inaccurate, incomplete, or inappropriate.
 
-Ledger write actions proposed by the AI Advisor are presented as proposal cards and take effect only after your explicit confirmation. You must review and verify all amounts, dates, accounts, categories, balances, and imported mappings before confirming proposals or relying on AI output, and obtain qualified professional advice before making financial, tax, legal, or investment decisions.
+Ledger write actions proposed by the AI Coach are presented as proposal cards and take effect only after your explicit confirmation. You must review and verify all amounts, dates, accounts, categories, balances, and imported mappings before confirming proposals or relying on AI output, and obtain qualified professional advice before making financial, tax, legal, or investment decisions.
 
 We do not guarantee that AI outputs are unique, error-free, or fit for any particular purpose.
 
@@ -84,7 +84,7 @@ You are responsible for reviewing imported financial statements, column mappings
 
 ## 8. Pro plans, quotas, and billing
 
-Core personal bookkeeping features are available for free. Optional **Pro** features (such as App Lock, transaction tags and purchase reviews, and advanced AI Advisor features) are offered on Google Play through:
+Core personal bookkeeping features are available for free. Optional **Pro** features (such as App Lock, transaction tags and purchase reviews, and advanced AI Coach features) are offered on Google Play through:
 
 - **Monthly auto-renewing Pro subscription** (including an eligible 7-day free trial where offered), which unlocks Pro features and includes **Built-in Cloud AI** (chat and voice transcription subject to server-enforced periodic quotas—currently 60 primary / 200 total units for a 7-day trial and 300 primary / 1,500 total units per 30-day cycle for an active subscription; voice transcription uses total quota);
 - **One-time Lifetime purchase**, which permanently unlocks local Pro features and **Custom Model (BYOK)** configuration, and includes **0 Built-in Cloud AI quota**;

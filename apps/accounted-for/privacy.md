@@ -27,7 +27,7 @@ You can enter and save account names, balances, transaction amounts, dates, cate
 
 An “account” in the ledger is a way to record your money, not an app login. The app does not require email or password registration and does not connect to your bank accounts.
 
-If you choose to use the optional **AI Advisor**, multimodal entry, or AI statement-mapping features, the app processes:
+If you choose to use the optional **AI Coach**, multimodal entry, or AI statement-mapping features, the app processes:
 
 - **AI chat, memories, and proactive rules**: messages you send, assistant replies, saved long-term memories, and alert rule preferences. When you interact with the Advisor, on-device tools may read relevant ledger, budget, savings-goal, recurring-bill, and review summaries to answer your questions or prepare proposals (ledger writes happen only after you confirm);
 - **Receipt images**: photos you take or pick from your library for receipt drafting (resized/compressed for vision-capable models when sent);
@@ -60,7 +60,7 @@ Information is processed to:
 
 - display your ledger, calculate balances and reports, track budgets, savings goals, and recurring bills, and run local reminders and background checks;
 - parse imported financial statements locally and create, optionally encrypt, restore, and export backups or CSV files;
-- provide AI Advisor responses, receipt image parsing, voice transcription, daily briefing digests, and optional AI column mapping when you request them;
+- provide AI Coach responses, receipt image parsing, voice transcription, daily briefing digests, and optional AI column mapping when you request them;
 - authenticate anonymous service sessions and protect access when using Google Play billing, access grants, or built-in cloud AI features;
 - calculate built-in AI quotas and verify subscription, lifetime, or access-grant entitlements;
 - maintain local ledger and conversation history and perform user-requested backup or purchase restoration;
@@ -77,7 +77,7 @@ Depending on the features and distribution you use, the app relies on providers 
 
 - **Google Firebase** — in the Google Play distribution, Firebase Authentication provides silent anonymous authentication, App Check helps protect backend endpoints, Cloud Functions (`asia-east1`) process billing, access-grant, built-in cloud AI, voice, and content-report requests, and Firestore stores the billing, quota, turn-state, and report records described in this policy;
 - **Google Play** — application distribution, subscription and one-time purchase billing, purchase verification, and entitlement restoration;
-- **Google Gemini** — AI generation and voice transcription when you use the built-in cloud AI Advisor, daily briefing digest, AI column mapping, or built-in cloud voice transcription. See the [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms) and the [Google Privacy Policy](https://policies.google.com/privacy) for Google's applicable data-handling terms;
+- **Google Gemini** — AI generation and voice transcription when you use the built-in cloud AI Coach, daily briefing digest, AI column mapping, or built-in cloud voice transcription. See the [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms) and the [Google Privacy Policy](https://policies.google.com/privacy) for Google's applicable data-handling terms;
 - **Custom model service provider that you select** — direct processing of chat, vision, voice transcription, or column-mapping requests from your device when you configure and use your own API endpoint (such as OpenAI, Gemini, DeepSeek, or a self-hosted/local endpoint); that provider's terms and privacy policy govern its processing;
 - **Device operating-system speech recognition providers** — when you use voice input without a configured cloud or custom transcription service, audio is processed by Android or Apple system speech recognition under your platform provider's terms;
 - **Infrastructure or email providers** — used to host these public pages and respond to support requests.
@@ -89,7 +89,7 @@ These providers may process information in countries other than your own. Their 
 Depending on the features you use, the app may request:
 
 - **Files and storage**: via the system file picker to attach receipts, import financial statements, or restore backups; added transaction attachments are copied into private app storage;
-- **Camera and photo library**: to take receipt photos or select images for AI Advisor drafting. Saved chat image copies stay in private app storage on your device until deleted;
+- **Camera and photo library**: to take receipt photos or select images for AI Coach drafting. Saved chat image copies stay in private app storage on your device until deleted;
 - **Microphone and speech recognition**: to record voice notes for transcription or use system speech-to-text. Temporary WAV recordings are deleted immediately upon completion, cancellation, backgrounding, lock, or conversation deletion and are never backed up;
 - **Notifications and exact alarms**: to deliver local bill, budget, and reminder notifications. Disabling them affects reminders only, not ordinary bookkeeping;
 - **Biometrics (Android Biometric / Apple Face ID)**: for optional local App Lock unlocking. Authentication is handled by the operating system; the app does not collect or store biometric templates;

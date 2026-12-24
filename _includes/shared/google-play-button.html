@@ -5,5 +5,5 @@
     <path fill="#ff3a44" d="M1 34.5 22 23l-4-5z" />
     <path fill="#ffce00" d="m22 13 8 4.3c.8.4.8 1 0 1.4L22 23l-4-5z" />
   </svg>
-  <span class="play-store-button__text"><span>{{ include.prefix | escape }}</span><strong>Google Play</strong></span>
+  <span class="play-store-button__text"><span>{{ include.prefix | escape }}</span><strong>Google Play{% if include.suffix %} {{ include.suffix | escape }}{% endif %}</strong></span>
 </a>

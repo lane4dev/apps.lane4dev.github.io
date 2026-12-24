@@ -1,6 +1,6 @@
 # Japan Trip Sinking Fund Guide (Traditional UI Walkthrough)
 
-This directory contains the step-by-step traditional UI screenshots for the website Guide (`/en/accounted-for/guide/`). They share the exact same seeded ledger baseline as the AI Advisor walkthrough video (`website/en/videos/japan_trip_goal.mp4`), illustrating the underlying mechanics behind the scenes: **monthly unallocated room → sinking fund monthly allocation → dedicated goal pool → planned bills drawing from the pool**.
+This directory contains the step-by-step traditional UI screenshots for the website Guide (`/en/accounted-for/guide/`). They share the exact same seeded ledger baseline as the AI Coach walkthrough video (`website/en/videos/japan_trip_goal.mp4`), illustrating the underlying mechanics behind the scenes: **monthly unallocated room → sinking fund monthly allocation → dedicated goal pool → planned bills drawing from the pool**.
 
 ---
 
@@ -60,9 +60,9 @@ This directory contains the step-by-step traditional UI screenshots for the webs
 
 ---
 
-## Side-by-Side with the AI Advisor Video
+## Side-by-Side with the AI Coach Video
 
-| Step | Traditional UI (These Screenshots) | AI Advisor (Video Walkthrough) |
+| Step | Traditional UI (These Screenshots) | AI Coach (Video Walkthrough) |
 | --- | --- | --- |
 | Feasibility check | Check budget headroom → switch target months manually | Ask naturally; Advisor reads live local budgets & computes the exact gap and earliest affordable month |
 | Create goal | Fill name, target amount, target month & save | Confirm the native `SavingsGoalProposalCard` in one tap |
