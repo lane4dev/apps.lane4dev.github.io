@@ -149,7 +149,11 @@ body:not(.page-apps-home) #main-content {
   .site-announcement {
     background: rgba(30, 27, 24, 0.92);
     border-bottom-color: var(--band-line);
-    color: var(--band-muted);
+    color: rgba(246, 242, 234, 0.85);
+
+    p {
+      color: inherit;
+    }
 
     a {
       color: var(--band-ink);

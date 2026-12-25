@@ -5,6 +5,8 @@ title: lane4dev • apps
 description: A personal portfolio of thoughtfully made independent software.
 lang: en
 highlighter: rouge
+kramdown:
+  smart_quotes: ["apos", "apos", "quot", "quot"]
 collections:
   apps:
     output: true
