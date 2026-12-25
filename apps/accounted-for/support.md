@@ -33,6 +33,8 @@ Backups include your ledger database, core preferences, AI Coach chats, long-ter
 
 In **Backup options**, you can choose whether to **Include transaction attachments** (off by default) and whether to **Encrypt backup** with a password of at least 6 characters (AES-256-GCM). Backup passwords are not saved and cannot be recovered if forgotten. Backups may contain sensitive financial and conversation information, so keep them secure.
 
+In addition to free manual `.flbackup` exports, Pro users can also enable **automatic WebDAV or Google Drive cloud sync** in **Data management** to automatically sync their encrypted ledger directly to their own personal cloud storage (without passing through developer servers).
+
 ### How do I restore a backup?
 
 Go to **Settings → General → Data management → Restore backup**, choose an Accounted For `.flbackup` file, enter the backup password if the file is encrypted, and review the confirmation summary (including record counts and whether transaction attachments are included). After confirming, the app triggers an automatic in-app restart to complete the swap cleanly.
