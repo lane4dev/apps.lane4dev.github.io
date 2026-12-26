@@ -283,7 +283,7 @@ if (siteHeader && homeDarkBands.length > 0) {
 }
 
 // Homepage: One-shot subtle entrance for notes and closing copy
-var homeQuietItems = document.querySelectorAll('.page-apps-home .home-note, .page-apps-home .home-closing__inner');
+var homeQuietItems = document.querySelectorAll('.page-apps-home .home-note, .page-apps-home .home-manifesto, .page-apps-home .home-closing__inner');
 
 if (homeQuietItems.length > 0) {
   if ('IntersectionObserver' in window && motionAllowed) {

@@ -814,7 +814,8 @@
     inset 0 -1px 0 rgba(246, 242, 234, 0.05);
 
   .home-section-label__title,
-  .home-note__title {
+  .home-note__title,
+  .home-manifesto__heading {
     color: var(--band-ink);
   }
 
@@ -858,6 +859,60 @@
     font-size: 0.96875rem;
     line-height: 1.85;
     text-wrap: pretty;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Section 02b: Manifesto Note — Limits, Pricing & Longevity
+// ----------------------------------------------------------------------------
+.home-manifesto {
+  display: grid;
+  grid-template-columns: minmax(0, 0.3fr) minmax(0, 0.7fr);
+  gap: clamp(32px, 5vw, 72px);
+  margin-top: clamp(40px, 5vw, 64px);
+  padding: clamp(28px, 3.6vw, 48px);
+  border: 1px solid var(--band-line);
+  border-radius: var(--radius-card);
+  background-color: rgba(246, 242, 234, 0.045);
+
+  &__eyebrow {
+    margin: 0 0 14px;
+    color: var(--band-faint);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: var(--medium);
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+  }
+
+  &__heading {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.35rem, 1.8vw, 1.7rem);
+    font-weight: var(--medium);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  &__body {
+    max-width: 660px;
+
+    p {
+      margin: 0 0 1.15em;
+      color: var(--band-muted);
+      font-size: 0.96875rem;
+      line-height: 1.85;
+      text-wrap: pretty;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    strong {
+      color: var(--band-ink);
+      font-weight: var(--semibold);
+    }
   }
 }
 
@@ -925,7 +980,8 @@ html[lang^="zh"] .page-apps-home {
   .home-hero__title-col h1,
   .home-section-label__title,
   .works-stage__title-row h3,
-  .home-note__title {
+  .home-note__title,
+  .home-manifesto__heading {
     letter-spacing: 0.015em;
   }
 
@@ -940,6 +996,7 @@ html[lang^="zh"] .page-apps-home {
   .home-hero__lead,
   .works-stage__story,
   .home-note__body,
+  .home-manifesto__body,
   .home-closing__lead {
     line-break: strict;
     text-wrap: pretty;
@@ -963,6 +1020,13 @@ html[lang^="zh"] .page-apps-home {
 
   .home-notes__grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .home-manifesto {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 }
 
@@ -997,6 +1061,7 @@ html[lang^="zh"] .page-apps-home {
 
   .js-enabled .page-apps-home {
     .home-note,
+    .home-manifesto,
     .home-closing__inner {
       opacity: 0;
       transform: translate3d(0, 10px, 0);
@@ -1035,6 +1100,7 @@ html[lang^="zh"] .page-apps-home {
   .works-preview--phone .works-preview__image,
   .works-preview--window,
   .home-note,
+  .home-manifesto,
   .home-closing__inner,
   .works-stage__media,
   .works-stage__copy,

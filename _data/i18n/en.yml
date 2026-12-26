@@ -32,6 +32,13 @@ home:
     - index: "04"
       title: "Real problems, kept alive by iteration"
       body: "Every app begins as something I needed myself before being shared with others. Solving a real problem gives it value; steady refinement keeps it alive."
+  notes_manifesto:
+    eyebrow: "Limits, pricing & longevity"
+    heading: "AI tools with honest limits, never lock-in services"
+    paragraphs:
+      - "I don't try to build \"perfect\" software—I'd rather build small tools with <strong>honest, deliberate limits</strong>. Chasing perfection easily becomes a shackle, because unpredictability accompanies everything we create, whether in how people actually live with a tool or how quickly AI itself shifts underneath it. Rather than overbuilding to anticipate every unknown, I prefer accepting a tool's boundaries and getting one concrete thing right."
+      - "That same mindset is why I dislike endless subscriptions, and won't build around a business model I don't believe in. For every AI-powered app here, I commit to always offering a <strong>buy-once + bring-your-own-API-key</strong> option: you pay once for the craft of the tool, keep your data under your own control, and pay your chosen model provider directly for what you actually use."
+      - "In the face of unpredictability, this keeps the relationship honest on both sides. As long as a tool proves useful and people keep buying it, I can refine it toward a calm, mature state without stuffing in bloat to justify next month's rent. And if technology eventually turns a page and outgrows one of these small tools, a standalone app tied to your own key keeps working quietly in your hands—leaving me unshackled to let go, stay small, and explore the next idea worth building."
   closing_lead: "If any of these small tools resonates with you, take it for a spin—or write and say hello."
   continue_personal: "Continue to the personal website"
 app:

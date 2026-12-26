@@ -211,6 +211,20 @@ bodyClass: "page-apps-home"
       </article>
       {% endfor %}
     </div>
+
+    {% if t.home.notes_manifesto %}
+    <article class="home-manifesto">
+      <header class="home-manifesto__header">
+        <p class="home-manifesto__eyebrow">{{ t.home.notes_manifesto.eyebrow }}</p>
+        <h3 class="home-manifesto__heading">{{ t.home.notes_manifesto.heading }}</h3>
+      </header>
+      <div class="home-manifesto__body">
+        {% for paragraph in t.home.notes_manifesto.paragraphs %}
+        <p>{{ paragraph }}</p>
+        {% endfor %}
+      </div>
+    </article>
+    {% endif %}
   </div>
 </section>
 
