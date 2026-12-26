@@ -866,18 +866,19 @@
 // Section 02b: Manifesto Note — Limits, Pricing & Longevity
 // ----------------------------------------------------------------------------
 .home-manifesto {
-  display: grid;
-  grid-template-columns: minmax(0, 0.3fr) minmax(0, 0.7fr);
-  gap: clamp(32px, 5vw, 72px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   margin-top: clamp(40px, 5vw, 64px);
-  padding: clamp(28px, 3.6vw, 48px);
+  padding: 32px 40px;
   border: 1px solid var(--band-line);
   border-radius: var(--radius-card);
   background-color: rgba(246, 242, 234, 0.045);
 
   &__eyebrow {
-    margin: 0 0 14px;
-    color: var(--band-faint);
+    margin: 0 0 12px;
+    color: rgba(246, 242, 234, 0.6);
     font-family: var(--font-sans);
     font-size: 0.8125rem;
     font-weight: var(--medium);
@@ -888,14 +889,105 @@
   &__heading {
     margin: 0;
     font-family: var(--font-serif);
-    font-size: clamp(1.35rem, 1.8vw, 1.7rem);
+    font-size: clamp(1.25rem, 1.5vw, 1.45rem);
     font-weight: var(--medium);
-    line-height: 1.4;
+    line-height: 1.38;
     letter-spacing: -0.01em;
   }
 
   &__body {
-    max-width: 660px;
+    strong {
+      color: var(--band-ink);
+      font-weight: var(--semibold);
+    }
+  }
+
+  &__lead {
+    margin: 0;
+    color: var(--band-muted);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  &__details {
+    margin-top: 4px;
+  }
+
+  &__toggle {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    list-style: none;
+    border: 1px solid rgba(246, 242, 234, 0.28);
+    border-radius: 50%;
+    background-color: var(--band-dark);
+    color: rgb(212, 137, 106);
+    cursor: pointer;
+    transform: translate(-50%, 50%);
+    transition:
+      color var(--duration-fast) var(--ease),
+      border-color var(--duration-fast) var(--ease),
+      background-color var(--duration-fast) var(--ease);
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::marker {
+      content: "";
+    }
+
+    &:hover {
+      color: #e3a184;
+      border-color: rgba(246, 242, 234, 0.5);
+      background-color: #302b26;
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgba(246, 242, 234, 0.6);
+      outline-offset: 3px;
+    }
+  }
+
+  &__toggle-icon {
+    display: block;
+
+    &--close {
+      display: none;
+    }
+  }
+
+  &__toggle-close {
+    display: none;
+  }
+
+  &__details[open] {
+    .home-manifesto__toggle-open {
+      display: none;
+    }
+
+    .home-manifesto__toggle-close {
+      display: inline;
+    }
+
+    .home-manifesto__toggle-icon--open {
+      display: none;
+    }
+
+    .home-manifesto__toggle-icon--close {
+      display: block;
+    }
+  }
+
+  &__content {
+    margin-top: 14px;
 
     p {
       margin: 0 0 1.15em;
@@ -907,11 +999,6 @@
       &:last-child {
         margin-bottom: 0;
       }
-    }
-
-    strong {
-      color: var(--band-ink);
-      font-weight: var(--semibold);
     }
   }
 }
@@ -1025,8 +1112,7 @@ html[lang^="zh"] .page-apps-home {
 
 @media (max-width: 767.98px) {
   .home-manifesto {
-    grid-template-columns: 1fr;
-    gap: 20px;
+    padding: 24px;
   }
 }
 

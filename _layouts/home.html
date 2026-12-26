@@ -219,9 +219,26 @@ bodyClass: "page-apps-home"
         <h3 class="home-manifesto__heading">{{ t.home.notes_manifesto.heading }}</h3>
       </header>
       <div class="home-manifesto__body">
-        {% for paragraph in t.home.notes_manifesto.paragraphs %}
-        <p>{{ paragraph }}</p>
-        {% endfor %}
+        <p class="home-manifesto__lead">{{ t.home.notes_manifesto.lead }}</p>
+        <details class="home-manifesto__details">
+          <summary class="home-manifesto__toggle">
+            <svg class="home-manifesto__toggle-icon home-manifesto__toggle-icon--open" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m7 15 5 5 5-5"/>
+              <path d="m7 9 5-5 5 5"/>
+            </svg>
+            <svg class="home-manifesto__toggle-icon home-manifesto__toggle-icon--close" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m7 20 5-5 5 5"/>
+              <path d="m7 4 5 5 5-5"/>
+            </svg>
+            <span class="visually-hidden home-manifesto__toggle-open">{{ t.home.notes_manifesto.toggle_open }}</span>
+            <span class="visually-hidden home-manifesto__toggle-close">{{ t.home.notes_manifesto.toggle_close }}</span>
+          </summary>
+          <div class="home-manifesto__content">
+            {% for paragraph in t.home.notes_manifesto.paragraphs %}
+            <p>{{ paragraph }}</p>
+            {% endfor %}
+          </div>
+        </details>
       </div>
     </article>
     {% endif %}
