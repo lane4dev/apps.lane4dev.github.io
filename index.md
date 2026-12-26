@@ -3,7 +3,7 @@ title: "Built for myself, shared with the world"
 hero_title_sub: "Built for myself,"
 hero_title_main: "shared with the world"
 layout: home
-description: "I have a bias for small, well-crafted tools. Building software is how I express a point of view—how I frame a real problem, and look for the sweet spot between useful and interesting."
+description: "I have a bias for small, well-crafted tools. Much like writing, building software is a personal creation with a clear point of view—far more than cold lines of code, it records how I frame a concrete problem and look for the balance between interesting and useful."
 permalink: /
 lang: en
 translation_key: home
