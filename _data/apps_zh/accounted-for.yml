@@ -110,7 +110,7 @@ philosophy_paragraphs:
 philosophy_link_label: "阅读完整设计理念 →"
 
 pillars_eyebrow: "核心能力"
-pillars_heading: "把账算清\n把预算管活\n把复盘做实"
+pillars_heading: "把账目算清\n把预算管活\n把复盘做实"
 pillars:
   - num: "01"
     title: "懂你的整本账，也能接手全套操作的 AI 顾问"
