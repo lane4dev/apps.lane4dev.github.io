@@ -103,5 +103,4 @@ Fifteen local alert rules are restricted at compile time from importing network 
 I have no interest in overselling what Accounted For can do—at the end of the day, it's a practical everyday tool for keeping track of your spending and planning ahead. The easiest way to see if it fits how you think is simply to try it:
 
 - Visit the **[Guide](/accounted-for/guide/)** to see **Classic UI** and the **Coach** side by side on the same ledger, or load the built-in sample backup to explore everything risk-free and clear it anytime in one tap;
-- If you're a developer curious about how the local ledger and Coach runtime are put together in code, I've also written a separate technical retrospective (coming soon);
 - If it feels like a good fit, head back to **[Overview](/accounted-for/)** to download the app.
