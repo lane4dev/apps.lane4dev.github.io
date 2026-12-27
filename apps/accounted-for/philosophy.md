@@ -11,7 +11,7 @@ alternate_url: /zh/accounted-for/philosophy/
 x_default_url: /accounted-for/philosophy/
 ---
 
-Whenever someone asks what I've been building, I still hesitate for half a second before saying *"a personal finance app."* There are already hundreds of them out there—and if the person across from me happens to be an engineer, I usually get a polite little smile and a quick *"Oh, nice."* Everyone is thinking the same thing: *isn't an expense tracker basically a weekend side project, right after a to-do list?*
+Whenever someone asks what I've been building, I still hesitate for half a second before saying *"a personal finance app."* There are already hundreds of them out there—and if the person across from me happens to be an software engineer, I usually get a polite little smile and a quick *"Oh, nice."* Everyone is thinking the same thing: *isn't an expense tracker basically a weekend side project, right after a to-do list?*
 
 Honestly, if the goal were just a prettier screen for logging coffee purchases, I wouldn't bother building another one either. As someone who likes planning ahead, though, I spent years bouncing off existing money apps and slowly realized most of them stop at the surface. That is why I ended up pouring so much time into building **Accounted For** anyway—this page isn't a code walkthrough or a sales pitch, just a plain look at how I think about the problem.
 
