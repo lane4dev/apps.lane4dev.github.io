@@ -11,7 +11,7 @@ alternate_url: /zh/accounted-for/philosophy/
 x_default_url: /accounted-for/philosophy/
 ---
 
-Whenever someone asks what I've been building, I still hesitate for half a second before saying *"a personal finance app."* There are already hundreds of them out there—and if the person across from me happens to be an software engineer, I usually get a polite little smile and a quick *"Oh, nice."* Everyone is thinking the same thing: *isn't an expense tracker basically a weekend side project, right after a to-do list?*
+Whenever someone asks what I've been building, I still hesitate for half a second before saying *"a personal finance app."* There are already hundreds of them out there—and if the person across from me happens to be a software engineer, I usually get a polite little smile and a quick *"Oh, nice."* Everyone is thinking the same thing: *isn't an expense tracker basically a weekend side project, right after a to-do list?*
 
 Honestly, if the goal were just a prettier screen for logging coffee purchases, I wouldn't bother building another one either. As someone who likes planning ahead, though, I spent years bouncing off existing money apps and slowly realized most of them stop at the surface. That is why I ended up pouring so much time into building **Accounted For** anyway—this page isn't a code walkthrough or a sales pitch, just a plain look at how I think about the problem.
 
@@ -38,9 +38,9 @@ On the flip side, plenty of general-purpose AI tools now claim they can *"do any
 Put the two together, though, and an everyday ledger turns out to be a very natural, practical place for AI to help:
 
 - **Your real day-to-day context is already there**: There's no guesswork—just dates, exact amounts, categories, occasion tags, your own *Worth it / Okay / Regret* notes, and the limits and savings goals you set for yourself. You don't have to explain your background from scratch every time you ask a question.
-- **The help shows up in small, concrete decisions**: It won't make you rich or lecture you about finance. If dining runs over mid-month, you can talk through where to shift a little room without hurting your savings goals instead of juggling numbers across ten rows by hand. If you're tempted by a $600 impulse buy, you can check what it actually does to this month's breathing room and park it in a seven-day cooldown—and if the urge passes a week later, that money stays in your account.
+- **The help shows up in small, concrete decisions**: If dining runs over mid-month, you can talk through where to shift a little room without hurting your savings goals instead of juggling numbers across ten rows by hand. If you're tempted by a $600 impulse buy, you can check what it actually does to this month's breathing room and park it in a seven-day cooldown—and if the urge passes a week later, that money stays in your account.
 
-That everyday back-and-forth is what I wanted: keep routine logging quick and low-friction, then let the Coach turn sitting records into clear options based on your own numbers, so staying on top of a budget doesn't rely on sheer willpower.
+That everyday back-and-forth is what I wanted: keep routine logging quick and low-friction, then let the Coach turn sitting records into clear options based on your own numbers. As long as it genuinely saves you effort, spares you a few impulse buys, and gives you steady positive feedback along the way, staying on top of a budget stops relying on sheer willpower.
 
 ## 03. Classic UI for your records, the Coach for analysis and planning
 
@@ -53,14 +53,14 @@ In everyday life, we naturally switch between two very different ways of handlin
 
 So I built both to work side by side on the same local ledger—**Classic UI for your records, and the Coach for analysis and planning**.
 
-Day to day, Classic UI stays quiet and out of your way; when your budget is healthy, no loud AI buttons compete for your attention. Only when you hit an actual snag on a budget screen—an unbudgeted new month, an overspent category, a cashflow gap, or a savings goal falling behind—does a small compass icon appear right next to it so you can hand that exact situation to the Coach in one tap. Inside chat, creating or adjusting items happens right on an interactive card you confirm with a tap, without copying numbers back into forms yourself.
+Day to day, Classic UI stays quiet and out of your way; when your budget is healthy, no loud AI buttons compete for your attention. Only when you hit an actual snag on a budget screen—an unbudgeted new month, an overspent category, a cashflow gap, or a savings goal falling behind—does a small prompt card appear so you can hand that exact situation to the Coach in one tap. Inside chat, creating or adjusting items happens right on an interactive card you confirm with a tap, without copying numbers back into forms yourself.
 
 I want the app to feel straightforward on the surface—keeping the tedious math and coordination tucked underneath where you don't have to worry about it.
 
 <details markdown="1">
 <summary>↳ Under the surface: How interactive cards and UI handoffs stay in sync</summary>
 
-Instead of replying with plain text that leaves you to edit forms by hand, the Coach renders native interactive cards backed by the same domain validation as Classic UI. More detailed drafts can open directly in the full native editor, and confirming updates your ledger, budget bars, and reports right away. When you tap a compass icon from a budget screen, your chat bubble stays in plain everyday language while only controlled IDs and exact integer differences are passed into the first-turn context—avoiding target mix-ups or free-text prompt interference.
+Instead of replying with plain text that leaves you to edit forms by hand, the Coach renders native interactive cards backed by the same domain validation as Classic UI. More detailed drafts can open directly in the full native editor, and confirming updates your ledger, budget bars, and reports right away. When you tap a prompt card from a budget screen, your chat bubble stays in plain everyday language while only controlled IDs and exact integer differences are passed into the first-turn context—avoiding target mix-ups or free-text prompt interference.
 
 </details>
 
@@ -88,13 +88,13 @@ Rather than overwriting balance fields in place, the ledger records changes in a
 A personal ledger holds sensitive details about your daily life, and it's an app you open almost every day. On data ownership, pricing, and interface craft, I stick to three simple standards:
 
 - **Local by default, without a bank-login wall**: Your ledger lives on your own device—no mandatory cloud sign-up, no handing banking credentials over to third-party aggregators, and optional Pro cloud sync connects straight to your own Google Drive or WebDAV without ever touching my servers. Daily bill reminders, budget warnings, and seven-day check-ins on larger purchases run locally on your phone with zero network calls and zero token cost. Context is sent to a model only when you start a chat, in the smallest slice needed, after phone numbers, card numbers, and long transaction IDs are automatically scrubbed on your device.
-- **Straightforward pricing that never holds your history hostage**: There are no ads and no financial-product upsells. Everyday expense tracking, budgets, cashflow plans, and local statement imports are free. For Pro capabilities, you can choose **Built-in AI** for convenience or pick a one-time lifetime license and bring your own API key (**BYOK**). Above all, if a subscription ever lapses, every transaction, goal, and rule you have already recorded stays completely readable, editable, and exportable.
+- **Straightforward pricing that never holds your history hostage**: There are no ads and no financial-product upsells. Everyday expense tracking, monthly budgets, and local statement imports are free, including up to 3 recurring bills and 2 savings goals. For Pro capabilities, you can choose **Built-in AI** for convenience or pick a one-time lifetime license and bring your own API key (**BYOK**). Above all, if a subscription ever lapses—or you restore a backup exceeding free-tier limits—every transaction, goal, and rule you have already recorded stays completely readable, editable, and exportable.
 - **Something you open daily should feel pleasant to look at**: When you open a tool almost every day, whether the screen feels calm and clear genuinely affects your mood. From spacing, color, and receipt layout to clean number alignment across currencies and plain wording free of accounting jargon, I've put a lot of care into the interface. At the same time, it's a substantial app—if you ever run into a visual rough edge or something that feels clunky, please let me know; I care a lot about getting those details right.
 
 <details markdown="1">
 <summary>↳ Under the surface: Local alerts, outbound scrubbing, and visual consistency checks</summary>
 
-Fifteen local alert rules are restricted at compile time from importing network or LLM dependencies. Before any chat request leaves the device, an outer pipeline step scrubs sensitive numbers and isolates untrusted text, while API keys stay in OS secure storage—excluded from password-encrypted (AES-256-GCM) `.flbackup` archives. Across the UI, automated architecture tests check Material 3 color tokens and shared currency formatting so visual consistency holds up as features grow.
+Built-in local alert rules are restricted at compile time from importing network or LLM dependencies. Before any chat request leaves the device, an outer pipeline step scrubs sensitive numbers and isolates untrusted text, while API keys stay in OS secure storage—excluded from password-encrypted (AES-256-GCM) `.flbackup` archives. Across the UI, automated architecture tests check Material 3 color tokens and shared currency formatting so visual consistency holds up as features grow.
 
 </details>
 
