@@ -42,21 +42,23 @@
               <p class="af-guide-panel__mode">{{ guide.mode.classic }}</p>
 
               <div class="af-guide-stepper" data-af-stepper>
-                {% for step in scenario.classic.steps %}
-                {% assign shot_path = guide.media.steps | append: "/" | append: step.image %}
-                <article class="af-guide-step{% if forloop.first %} is-active{% endif %}" data-af-step="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
-                  <div class="af-guide-step__media">
-                    <img src="{{ shot_path | relative_url }}"
-                      alt="{{ app.name }} — {{ step.title | escape }}"
-                      width="1096" height="2560" loading="lazy">
-                  </div>
-                  <div class="af-guide-step__body">
-                    <p class="af-guide-step__num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</p>
-                    <h3>{{ step.title }}</h3>
-                    <p class="af-guide-step__desc">{{ step.desc }}</p>
-                  </div>
-                </article>
-                {% endfor %}
+                <div class="af-guide-stepper__stage">
+                  {% for step in scenario.classic.steps %}
+                  {% assign shot_path = guide.media.steps | append: "/" | append: step.image %}
+                  <article class="af-guide-step{% if forloop.first %} is-active{% endif %}" data-af-step="{{ forloop.index0 }}" aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
+                    <div class="af-guide-step__media">
+                      <img src="{{ shot_path | relative_url }}"
+                        alt="{{ app.name }} — {{ step.title | escape }}"
+                        width="1096" height="2560" loading="lazy">
+                    </div>
+                    <div class="af-guide-step__body">
+                      <p class="af-guide-step__num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</p>
+                      <h3>{{ step.title }}</h3>
+                      <p class="af-guide-step__desc">{{ step.desc }}</p>
+                    </div>
+                  </article>
+                  {% endfor %}
+                </div>
 
                 <div class="af-guide-stepper__controls">
                   <button class="af-guide-stepper__nav" type="button" data-af-step-prev disabled>

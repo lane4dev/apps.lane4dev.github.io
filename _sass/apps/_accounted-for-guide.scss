@@ -15,10 +15,10 @@
   --af-guide-line: #c9d6d0;
   --af-guide-line-soft: rgba(15, 107, 80, 0.16);
   --af-guide-green: #2e9e73;
-  // Shared width for Classic screenshots and Coach phone stage (3:7 ratio).
+  // Shared width for Classic screenshots and Coach phone stage (900:1994 ratio).
   --af-guide-media-w: min(
     100%,
-    clamp(240px, calc((100svh - var(--header-h) - 112px) * 3 / 7), 300px)
+    clamp(280px, calc((100svh - var(--header-h) - 72px) * 900 / 1994), 360px)
   );
   // Keep base body copy on the high-contrast neutral gray for this page.
   --body: #3a3f3d;
@@ -288,23 +288,39 @@
   flex-direction: column;
 }
 
-.af-guide-step {
-  display: flex;
+.af-guide-stepper__stage {
+  display: grid;
   flex: 1 1 auto;
+  align-items: start;
+}
+
+.af-guide-step {
+  grid-area: 1 / 1;
+  display: flex;
   flex-direction: column;
   min-width: 0;
   padding: 0;
   background: transparent;
   border: 0;
-  animation: af-guide-fade 120ms ease-out;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 160ms ease,
+    visibility 0s linear 160ms;
 
-  &[hidden] {
-    display: none;
+  &.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity 180ms ease,
+      visibility 0s linear 0s;
   }
 
   &__body {
     width: 100%;
-    max-width: 340px;
+    max-width: 380px;
     margin: 0 auto;
     padding-top: 18px;
     border-top: 1px solid var(--af-guide-line-soft);
@@ -344,8 +360,9 @@
 
     img {
       display: block;
+      box-sizing: border-box;
       width: var(--af-guide-media-w);
-      aspect-ratio: 3 / 7;
+      aspect-ratio: 900 / 1994;
       height: auto;
       object-fit: cover;
       border: 1px solid var(--af-guide-line-soft);
@@ -363,7 +380,7 @@
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  max-width: 340px;
+  max-width: 380px;
   margin: 18px auto 0;
 }
 
@@ -489,9 +506,10 @@
 
   &__notes {
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
     width: 100%;
-    max-width: 340px;
+    max-width: 380px;
     margin: 0 auto;
     padding-top: 18px;
     border-top: 1px solid var(--af-guide-line-soft);
@@ -500,6 +518,7 @@
 
   &__stage {
     display: grid;
+    flex: 1 1 auto;
     align-items: start;
   }
 
@@ -527,7 +546,7 @@
   }
 
   &__actions {
-    margin-top: 16px;
+    margin-top: 18px;
   }
 
   &__switch {
@@ -622,7 +641,7 @@
 }
 
 .af-guide .af-phone-stage--guide {
-  width: min(100%, clamp(240px, calc((100svh - var(--header-h) - 112px) * 900 / 1994), 300px));
+  width: var(--af-guide-media-w);
   max-width: 100%;
   aspect-ratio: 900 / 1994;
   filter: drop-shadow(0 16px 30px rgba(15, 45, 36, 0.16));
@@ -853,7 +872,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: auto auto;
-    column-gap: clamp(20px, 2.2vw, 32px);
+    column-gap: 0;
     row-gap: 0;
     align-items: stretch;
   }
@@ -879,8 +898,12 @@
     padding-top: 8px;
   }
 
+  .af-guide-panel--classic {
+    padding-right: clamp(20px, 2.4vw, 32px);
+  }
+
   .af-guide-panel--coach {
-    padding-left: clamp(18px, 2.2vw, 30px);
+    padding-left: clamp(20px, 2.4vw, 32px);
     border-left: 1px solid var(--af-guide-line-soft);
   }
 }

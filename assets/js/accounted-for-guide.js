@@ -124,8 +124,8 @@
 
       steps.forEach(function (step, i) {
         var active = i === current;
-        step.hidden = !active;
         step.classList.toggle('is-active', active);
+        step.setAttribute('aria-hidden', active ? 'false' : 'true');
       });
 
       var total = dots.length;
