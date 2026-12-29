@@ -1,8 +1,8 @@
-versionName: "0.210.1"
-versionCode: 12
-minAndroidSdk: 21
-apkUrl: "https://storage.behind-the-shadow.xyz/accounted-for/stable/v0.210.1/accounted-for-v0.210.1-release.apk"
-sha256: 553ff8f8e7c7e6e5ecc4a0ec51a61cd8b0522a33742037e91033ef1129ca31cf
+versionName: "1.1.0"
+versionCode: 110
+minAndroidSdk: 24
+apkUrl: "https://storage.behind-the-shadow.xyz/accounted-for/stable/v1.1.0/accounted-for-1.1.0.apk"
+sha256: 75421d1a9e00b2a7737fd9786e5825965f53ed35a3edfc66b5b1171c5a0565fa
 releaseNotes:
-  zh: null
-  en: null
+  zh: 记然 1.1.0 —— 新增端到端加密云同步与快捷记账入口。\n\n• 端到端加密云同步：支持 Google Drive 与 WebDAV（含小票附件增量同步）\n• 快捷记账模板、Android 桌面小组件，支持直接分享小票图片或账单文件\n• 导入预览新增 AI 目录整理，预算与月度复盘支持一键向 AI 顾问提问\n• 全面统一界面细节与顶部轻提示，提升运行稳定性
+  en: Accounted For 1.1.0 — encrypted cloud sync and faster capture.\n\n• End-to-end encrypted cloud sync via Google Drive or WebDAV (including receipt photos)\n• Quick-entry templates, Android home-screen widget, and direct photo/statement sharing\n• AI-assisted category & account organizing for bill imports and one-tap AI Coach from budgets\n• Refined interface, unified top toast notifications, and stability improvements
