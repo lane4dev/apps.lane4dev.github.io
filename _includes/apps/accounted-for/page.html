@@ -20,7 +20,14 @@
             </span>
           </div>
 
-          <h1>{{ app.hero_headline | default: app.tagline | newline_to_br }}</h1>
+          {% assign headline_raw = app.hero_headline | default: app.tagline %}
+          {% if headline_raw contains "
+" %}
+            {% assign headline_lines = headline_raw | newline_to_br | strip_newlines | split: "<br />" %}
+            <h1>{% for h_line in headline_lines %}<span class="af-hero__line">{{ h_line }}</span>{% endfor %}</h1>
+          {% else %}
+            <h1>{{ headline_raw }}</h1>
+          {% endif %}
           <p class="af-hero__lead">{{ app.hero_lead | default: app.home_story | default: app.long_description }}</p>
 
           <div class="af-hero__actions">

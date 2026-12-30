@@ -55,7 +55,7 @@ scenarios:
         - title: "Make sure rent and renewals are covered"
           desc: "Check Recurring & Planned Bills: rent and four subscriptions ($1,915.99) already sit inside their categories, and Subscriptions needs $10 more."
           image: "zero-based-budget/light/02_recurring_january_bills.webp"
-        - title: "Keep your long-term savings untouched"
+        - title: "Keep your reserve funds untouched"
           desc: "Leave Emergency Fund ($700) and Kyoto Trip ($500) as they are—that keeps your free room clearly at $900."
           image: "zero-based-budget/light/03_sinking_funds_check.webp"
         - title: "Adjust a few categories for this month only"
@@ -111,7 +111,7 @@ scenarios:
     classic:
       steps:
         - title: "See how much you can spare each month"
-          desc: "Open Budget to check what's left after daily spending and current savings—$900/mo is still free."
+          desc: "Open Budget to check what's left after daily spending and current reserve funds—$900/mo is still free."
           image: "japan-trip/light/01_budget_cashflow.webp"
         - title: "April next year is too tight"
           desc: "A $5,500 Japan Trip fund by April (5 months) takes $1,100/mo—more than your $900 room, which would squeeze daily spending."
@@ -135,7 +135,7 @@ scenarios:
       prompt: "\"I want to set aside $5,500 for a Japan trip next year—what's the earliest month I can go without squeezing my current budget?\""
       highlights:
         - "Checks your local budget headroom and existing reserve funds to show where a tight timeline falls short, then suggests the earliest month that actually fits."
-        - "Prepares a reserve fund card you can confirm in one tap, and later helps you schedule flight and hotel bills linked to the same pool."
+        - "Prepares a reserve fund card you can confirm in one tap, and later helps you schedule flight and hotel bills linked to that reserve fund."
       video: "japan_trip_goal.mp4"
       poster: "japan-trip.webp"
 

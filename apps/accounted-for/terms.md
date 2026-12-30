@@ -4,8 +4,7 @@ layout: legal
 app_key: "accounted-for"
 permalink: /accounted-for/terms/
 description: "Terms governing use of Accounted For."
-effective_date: "To be confirmed"
-last_updated: "2026-12-18"
+last_updated: "2026-12-30"
 lang: en
 translation_key: accounted-for-terms
 alternate_lang: zh-CN
@@ -16,14 +15,13 @@ x_default_url: /accounted-for/terms/
 {% assign app = site.data.apps[page.app_key] %}
 {% assign developer = site.data.site.developer %}
 
-**Effective date:** {{ page.effective_date }}  
-**Last updated:** {{ page.last_updated }}  
+**Last updated:** {{ page.last_updated }}
 
 Welcome to **{{ app.name }}**, provided by **{{ developer.legal_name }}**, operating as **{{ developer.display_name }}**. These Terms of Service govern your use of **{{ app.name }}**, including the mobile application, optional cloud-backed features, and related services. Please read these Terms and the [Privacy Policy]({{ app.privacy_path | relative_url }}) before using the app. By accessing or using the app, you agree to these Terms; if you do not agree, stop using it.
 
 ## 1. The service
 
-{{ app.name }} provides personal bookkeeping tools, including accounts, income, expense, and transfer records, balance management, monthly budgets, monthly cashflow plans, savings goals, recurring and planned bill schedules, reminders, reports, transaction tags and purchase reviews, statement import (including optional AI column mapping), CSV export, local backup and restore, App Lock (Pro), and an optional AI Coach (chat, daily briefings, receipt image parsing, voice input, proactive alert rules, and confirmation-based proposal cards). Available features, limits, models, and supported platforms may change.
+{{ app.name }} provides personal bookkeeping tools, including accounts, income, expense, and transfer records, balance management, monthly budgets, monthly cashflow plans, reserve funds, recurring and planned bill schedules, reminders, reports, transaction tags and purchase reviews (Pro), statement import (including optional Pro AI field recognition and category/account organizing), CSV export, local `.flbackup` backup and restore, optional end-to-end encrypted cloud sync (Pro), App Lock (Pro), and an optional AI Coach (chat, daily briefings, receipt image parsing, voice input, proactive alert rules, and confirmation-based proposal cards). Available features, limits, models, and supported platforms may change.
 
 Accounts and transfers in the ledger are bookkeeping records only: the app does not connect to banks, hold funds, transfer money, or make payments for you. Information, reports, and AI insights provided by the app are for personal bookkeeping reference only and do not constitute financial, tax, legal, or investment advice.
 
@@ -41,15 +39,17 @@ The app does not require email/password sign-in or bank account linking. Account
 
 In Google Play distributions, to provide cloud-backed features such as purchase verification, Built-in Cloud AI, hosted voice transcription, access-code redemption, and content reporting, the app automatically creates a silent Firebase anonymous identifier and uses Firebase App Check for authentication, quota enforcement, fraud and abuse prevention, and entitlement verification.
 
-You are responsible for maintaining the security of your device, App Lock PIN, backup encryption passwords, and custom API keys, and for activity occurring on your device. Promptly contact support if you believe your device or service access has been compromised. You may not transfer, sell, or share service access in a way that circumvents quotas, entitlement restrictions, or security controls.
+You are responsible for maintaining the security of your device, App Lock PIN, backup and cloud-sync encryption passwords, activation codes, and custom model API keys, and for activity occurring on your device. Promptly contact support if you believe your device or service access has been compromised. You may not transfer, sell, or share service access or activation codes in a way that circumvents quotas, entitlement restrictions, or security controls.
 
-## 4. Your data and user content
+## 4. Your data, backups, and cloud sync
 
 Your ledger database, preferences, imported statement history, receipt attachments, AI chats, long-term memories, and alert rules are stored locally on your device. You retain ownership of the content you enter or import.
 
-When you use optional cloud or AI features, you grant us a limited right to process the content transmitted for those requests—such as chat messages, relevant local ledger/budget/goal summaries, compressed receipt images, single-submit voice audio, sanitized CSV import sample rows, and feedback or content reports you submit—solely to operate, secure, and support the service, as described in the [Privacy Policy]({{ app.privacy_path | relative_url }}).
+When you use optional cloud or AI features, you grant us a limited right to process the content transmitted for those requests—such as chat messages, relevant local ledger/budget/reserve-fund summaries, compressed receipt images, temporary compressed voice audio (1–60 seconds), sanitized import sample rows or unmatched category/account labels, and feedback or content reports you submit—solely to operate, secure, and support the service, as described in the [Privacy Policy]({{ app.privacy_path | relative_url }}).
 
-You represent that you have the rights and authority needed to enter, import, and submit that content. Do not submit or import content that is unlawfully obtained, infringes another person's rights, or contains information you are not authorized to disclose. You are responsible for the legality of your data and for the recipients of backups, CSV files, or attachments you share.
+You represent that you have the rights and authority needed to enter, import, and submit that content. Do not submit or import content that is unlawfully obtained, infringes another person's rights, or contains information you are not authorized to disclose. You are responsible for the legality of your data and for the storage providers or recipients of backups, synced data, CSV files, or attachments you use or share.
+
+If you enable optional **end-to-end encrypted Cloud Sync (Pro)**, your device encrypts sync data using a two-layer key envelope and chunked AES-256-GCM before uploading directly to your own **WebDAV** server or—in the Google Play distribution—your own **Google Drive** (`drive.appdata` app-specific hidden space). Because we do not operate sync servers or receive your sync password, we cannot recover your cloud-synced data if you forget your sync password or lose access to your storage provider. Always keep separate manual `.flbackup` backups as well.
 
 Make manual backups regularly and confirm they are safely stored before uninstalling, clearing app data, or changing devices. Restoring a `.flbackup` file **replaces** the current ledger and included data rather than merging ledgers; check and back up your current data first. Backups include your ledger database, core preferences, AI Coach chats, long-term memories, alert rules, and model endpoint metadata (without API keys), and may optionally include active transaction receipt attachments (off by default) and optional AES-256-GCM password encryption. Backup passwords are never stored and cannot be recovered if forgotten. AI chat images, temporary voice recordings, API keys, App Lock secrets, entitlement/quota caches, and ephemeral local insights are excluded from backups.
 
@@ -57,7 +57,7 @@ You can selectively delete local data inside the app under **Settings → Genera
 
 ## 5. AI Coach and generated output
 
-AI Coach responses, daily briefings, receipt OCR drafts, voice transcriptions, proactive alert insights, and AI column-mapping suggestions are generated probabilistically and may be inaccurate, incomplete, or inappropriate.
+AI Coach responses, daily briefings, receipt OCR drafts, voice transcriptions, proactive alert insights, and AI statement-import field-recognition or category/account-organizing suggestions are generated probabilistically and may be inaccurate, incomplete, or inappropriate.
 
 Ledger write actions proposed by the AI Coach are presented as proposal cards and take effect only after your explicit confirmation. You must review and verify all amounts, dates, accounts, categories, balances, and imported mappings before confirming proposals or relying on AI output, and obtain qualified professional advice before making financial, tax, legal, or investment decisions.
 
@@ -84,17 +84,23 @@ You are responsible for reviewing imported financial statements, column mappings
 
 ## 8. Pro plans, quotas, and billing
 
-Core personal bookkeeping features are available for free. Optional **Pro** features (such as App Lock, transaction tags and purchase reviews, and advanced AI Coach features) are offered on Google Play through:
+Core personal bookkeeping features are available for free (including unlimited accounts and transactions, monthly budgets and cashflow plans, planned bills, up to 3 active recurring bills and 2 active reserve funds, offline statement imports, CSV exports, optional password-encrypted `.flbackup` backups, and built-in on-device alert rules). Optional **Pro** features (full AI Coach, AI statement-import assistance, end-to-end encrypted Cloud Sync, transaction `#tags` and purchase stamps, unlimited active recurring bills and reserve funds, and App Lock) are offered across two separate Android distribution channels:
 
-- **Monthly auto-renewing Pro subscription** (including an eligible 7-day free trial where offered), which unlocks Pro features and includes **Built-in Cloud AI** (chat and voice transcription subject to server-enforced periodic quotas—currently 60 primary / 200 total units for a 7-day trial and 300 primary / 1,500 total units per 30-day cycle for an active subscription; voice transcription uses total quota);
-- **One-time Lifetime purchase**, which permanently unlocks local Pro features and **Custom Model (BYOK)** configuration, and includes **0 Built-in Cloud AI quota**;
-- **Reviewer or tester access codes**, which provide temporary, non-transferable Pro access and configured test quotas that may expire or be revoked.
+### Google Play distribution
 
-Prices, currencies, billing periods, trial terms, taxes, and renewal details are shown in Google Play before purchase. Subscriptions generally renew automatically unless canceled through Google Play before the renewal date. Cancellation stops future renewals but does not normally refund the current billing period except where required by law or Google Play policy.
+- **Monthly auto-renewing Pro subscription** (including an eligible 7-day free trial where offered), which unlocks all Pro features (including Google Drive and WebDAV cloud sync) and includes **Built-in AI** (chat and voice transcription subject to server-enforced periodic quotas—currently 60 primary / 200 total units for a 7-day trial and 300 primary / 1,500 total units per 30-day cycle for an active subscription; voice transcription uses total quota);
+- **One-time Lifetime Pro purchase**, which permanently unlocks all local Pro features, Google Drive and WebDAV cloud sync, and **Custom Model** configuration (using your own API key), and includes **0 Built-in AI quota**;
+- **Reviewer or tester access codes**, which provide temporary, non-transferable Pro access and configured test quotas that may expire or be revoked (Afdian activation codes are not redeemable in the Google Play distribution).
 
-You can restore eligible purchases under **Settings → Pro → Restore purchases** using the Google Play account that made the purchase. Unused Built-in Cloud AI quota does not carry over between periods. Chargebacks, refunds, subscription expiration, access-code revocation, or failed verification may change or terminate Pro and Built-in AI access.
+Prices, currencies, billing periods, trial terms, taxes, and renewal details are shown in Google Play before purchase. Subscriptions generally renew automatically unless canceled through Google Play before the renewal date. Cancellation stops future renewals but does not normally refund the current billing period except where required by law or Google Play policy. You can restore eligible Google Play purchases under **Settings → Pro → Restore purchases** using the Google Play account that made the purchase. Unused Built-in AI quota does not carry over between periods. Billing disputes and refund requests for Google Play purchases are handled by Google Play under its policies.
 
-Billing disputes and refund requests are handled by Google Play under its policies. Contact support if a valid purchase or access grant is not reflected properly.
+### Standalone official APK distribution (zero-GMS edition)
+
+- **Afdian one-time buyout activation code**, which permanently unlocks local Pro features, WebDAV end-to-end encrypted cloud sync, and **Custom Model** configuration (using your own API key) without recurring monthly fees (does not include Google Drive sync or Built-in AI). An activation code is licensed for personal offline activation and device upgrades across your everyday devices, subject to reasonable anti-abuse device-rotation rate limits, and may not be shared publicly, resold, or used commercially across unrelated users.
+
+### Cross-channel terms and non-lock-in
+
+The Google Play and standalone APK distributions use separate signing keys and independent billing systems; purchases or activation codes do not transfer across channels, and switching channels requires backing up via `.flbackup` or WebDAV before uninstalling and reinstalling. Chargebacks, refunds, subscription expiration, code revocation, abuse of activation limits, or failed verification may change or terminate Pro or Built-in AI access. If a Pro plan lapses—or if you restore a backup exceeding free active limits—existing transactions, recurring bills, reserve funds, and rules remain viewable, editable, and exportable, and App Lock releases automatically so you are not locked out of your ledger. Contact support if a valid purchase or activation code is not reflected properly.
 
 ## 9. Feedback and content reports
 
@@ -104,19 +110,21 @@ Content reports (and, where you explicitly choose to include it, redacted origin
 
 ## 10. Third-party services
 
-In Google Play distributions, cloud-backed features rely on **Google Play**, **Google Firebase** (Authentication, App Check, Cloud Functions in `asia-east1`, and Firestore), and **Google Gemini** (for Built-in Cloud AI, daily briefings, AI column mapping, and built-in voice transcription). Use of Gemini is subject to the [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms) and [Google Privacy Policy](https://policies.google.com/privacy).
+In Google Play distributions, cloud-backed features rely on **Google Play**, **Google Firebase** (Authentication, App Check, Cloud Functions in `asia-east1`, and Firestore), and **Google Gemini** (for Built-in AI, daily briefings, AI statement-import assistance, and built-in voice transcription). Use of Gemini is subject to the [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms) and [Google Privacy Policy](https://policies.google.com/privacy).
 
-If you configure a **Custom Model (BYOK)** service (such as OpenAI, Gemini, DeepSeek, or a self-hosted endpoint), requests are sent directly from your device to the provider you select. That provider's terms, privacy practices, availability, and API charges apply to that service.
+If you enable **Cloud Sync (Pro)**, encrypted sync data is stored directly in your own **Google Drive** (`drive.appdata` scope, Google Play distribution) or on the **WebDAV** server you configure, subject to that storage provider's terms, availability, and quotas.
 
-If you use device operating-system speech recognition without cloud or custom transcription, audio is handled by Android or Apple speech services under their respective platform terms.
+If you configure a **Custom Model** service using your own API key (such as an OpenAI-compatible provider, Gemini, DeepSeek, or a self-hosted endpoint), requests are sent directly from your device to the provider you select. That provider's terms, privacy practices, availability, and API charges apply to that service.
+
+If you use device operating-system speech recognition without cloud or custom transcription, audio is handled by Android speech services under your platform's terms.
 
 We are not responsible for third-party services outside our reasonable control.
 
 ## 11. Availability and changes
 
-We may update the app or modify, suspend, or discontinue features, supported models, quotas, or platform support. Core local bookkeeping operates offline on your device, while cloud-backed features (Built-in Cloud AI, hosted voice transcription, and billing verification) may be interrupted by maintenance, network failures, provider outages, device limitations, or events beyond our control.
+We may update the app or modify, suspend, or discontinue features, supported models, quotas, or platform support. Core local bookkeeping operates offline on your device, while network-dependent features (Built-in AI, hosted voice transcription, user-configured Google Drive or WebDAV sync, update checks, and billing or activation verification) may be interrupted by maintenance, network failures, provider outages, device limitations, or events beyond our control.
 
-A Lifetime purchase permanently unlocks local Pro features and the in-app ability to configure custom model endpoints; it does not guarantee the continued availability, compatibility, or pricing of any third-party service, and does not include Built-in Cloud AI service.
+A one-time Lifetime Pro purchase or Afdian buyout permanently unlocks the applicable Pro features in the app (including Custom Model configuration and supported self-hosted/personal cloud sync connectors); it does not guarantee the continued availability, compatibility, or pricing of any third-party model or cloud-storage service, and does not include Built-in AI service.
 
 Keep backups safe and check compatibility before updating.
 
@@ -142,7 +150,7 @@ Nothing in these Terms excludes rights or warranties that cannot lawfully be exc
 
 ## 14. Limitation of liability
 
-To the maximum extent permitted by law, {{ developer.legal_name }} will not be liable for indirect, incidental, special, consequential, exemplary, or punitive damages, or for loss of profits, data, goodwill, opportunity, or business arising from device failure, local data loss, forgotten unrecoverable backup passwords, reliance on ledger calculations or AI outputs, or third-party provider outages or charges.
+To the maximum extent permitted by law, {{ developer.legal_name }} will not be liable for indirect, incidental, special, consequential, exemplary, or punitive damages, or for loss of profits, data, goodwill, opportunity, or business arising from device failure, local or cloud-storage data loss, forgotten unrecoverable backup or cloud-sync passwords, reliance on ledger calculations or AI outputs, or third-party provider outages or charges.
 
 Where liability cannot be excluded, total liability will be limited to the greater of the amount you paid for the app or service during the twelve months before the event giving rise to the claim or the minimum amount required by applicable law. These limitations do not apply where prohibited by law.
 
@@ -152,7 +160,7 @@ Where permitted by law, you agree to defend and indemnify {{ developer.legal_nam
 
 ## 16. Changes to these Terms
 
-We may update these Terms to reflect product, provider, legal, or security changes. The updated version will show a new “Effective date” or “Last updated” date. Continued use after the effective date constitutes acceptance where permitted by law.
+We may update these Terms to reflect product, provider, legal, or security changes. The updated version will show a new “Last updated” date. Continued use after the updated Terms are posted constitutes acceptance where permitted by law.
 
 ## 17. Contact
 
