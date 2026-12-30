@@ -1,8 +1,8 @@
 versionName: "1.1.2"
-versionCode: 130
+versionCode: 131
 minAndroidSdk: 24
-apkUrl: "https://storage.behind-the-shadow.xyz/accounted-for/stable/v1.1.2/accounted-for-1.1.2.apk"
-sha256: 75b8deba5a2266f7e2e872a606f1d8f7baf5bb00c20ecbb272d550114e9abbbc
+apkUrl: "https://storage.behind-the-shadow.xyz/accounted-for/stable/v1.1.2/accounted-for-1.1.2-b131.apk"
+sha256: 1321437780cbdd928dae87136a8c9f3f20ba4d70267c1a1f60daaadd19eb92dd
 releaseNotes:
-  zh: 支持 Google Play 优惠活动与价格展示优化。\n\n• 终身买断现已完整支持 Google Play 限时折扣优惠，自动展示折后实付价与原价对比\n• 月度订阅新增支持首期优惠方案，清晰展示首期特惠价与后续续费价格\n• 优化 Pro 升级页价格缓存与弱网降级体验，确保展示价格与结算一致
-  en: Google Play promotional offers and pricing display improvements.\n\n• Added full support for Google Play one-time discount offers on Lifetime Pro, showing localized discounted prices alongside base prices\n• Added support for introductory promotional subscription offers with clear first-period and renewal pricing\n• Improved price caching and offline fallback reliability on the Pro upgrade page
+  zh: 优化 Pro 激活体验与应用内更新说明排版。\n\n• 优化「设置 → Pro」页面布局：统一激活码输入框样式，新增一键粘贴与清空操作，精简底部入口\n• 修复应用内更新弹窗中多行更新说明换行符的展示问题
+  en: Pro activation experience and in-app update dialog improvements.\n\n• Refined the Pro activation code screen with a cleaner input field, one-tap paste/clear, and a streamlined layout\n• Fixed multi-line line breaks in the in-app update release notes dialog
