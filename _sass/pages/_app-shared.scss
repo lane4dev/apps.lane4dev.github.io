@@ -92,10 +92,12 @@
 }
 
 .app-detail__lead {
-  max-width: 760px;
+  max-width: 720px;
   color: var(--app-muted);
-  font-size: 1.25rem;
-  font-weight: 300;
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  font-weight: 400;
+  line-height: 1.8;
+  text-wrap: pretty;
 }
 
 .hero-scroll {
@@ -523,23 +525,29 @@ $app-shot-slide: 48%;
   border-bottom: 1px solid var(--app-border);
 
   h1 {
-    margin-bottom: 16px;
-    font-size: clamp(2.4rem, 6vw, 4.2rem);
-    font-weight: 300;
+    margin-bottom: 14px;
+    font-size: clamp(1.85rem, 3vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.25;
+    text-wrap: balance;
   }
 }
 
 .legal-content {
   h2 {
-    margin-top: 2.5em;
+    margin-top: 2.4em;
     padding-top: 0.6em;
     border-top: 1px solid var(--app-border);
-    font-size: 1.8rem;
+    font-size: clamp(1.25rem, 1.6vw, 1.475rem);
+    line-height: 1.38;
+    text-wrap: balance;
   }
 
   h3 {
-    margin-top: 2em;
-    font-size: 1.25rem;
+    margin-top: 1.85em;
+    font-size: clamp(1.075rem, 1.28vw, 1.2rem);
+    line-height: 1.4;
+    text-wrap: balance;
   }
 
   p,
@@ -1233,7 +1241,7 @@ $app-shot-slide: 48%;
 }
 
 .project-panel__description {
-  max-inline-size: 60ch;
+  max-inline-size: 36rem;
   margin: 0 0 var(--space-5);
   color: var(--muted);
   font-size: var(--small);
@@ -1873,18 +1881,20 @@ html[lang^="zh"] {
   &__title {
     margin: 0 0 12px;
     font-family: var(--font-serif);
-    font-size: clamp(1.4rem, 2.2vw, 1.95rem);
+    font-size: clamp(1.25rem, 1.75vw, 1.6rem);
     font-weight: var(--medium);
-    line-height: 1.32;
+    line-height: 1.35;
     color: var(--ink);
+    text-wrap: balance;
   }
 
   &__desc {
     margin: 0;
-    max-width: 56ch;
+    max-width: 36rem;
     color: var(--muted);
     font-size: 0.95rem;
     line-height: 1.75;
+    text-wrap: pretty;
   }
 
   &__links {

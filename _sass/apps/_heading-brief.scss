@@ -83,26 +83,29 @@
 
   &__copy {
     h1 {
-      margin: 0 0 16px;
-      font-size: clamp(2.35rem, 4.4vw, 3.75rem);
-      line-height: 1.15;
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+      line-height: 1.2;
       letter-spacing: -0.02em;
+      text-wrap: balance;
     }
   }
 
   &__tagline {
     margin: 0 0 14px;
     color: var(--hb-ink);
-    font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+    font-size: clamp(1.05rem, 1.35vw, 1.225rem);
     line-height: 1.5;
+    text-wrap: balance;
   }
 
   &__lead {
     margin: 0 0 28px;
-    max-width: 58ch;
+    max-width: 36rem;
     color: var(--hb-muted);
-    font-size: 1rem;
+    font-size: 0.96875rem;
     line-height: 1.85;
+    text-wrap: pretty;
   }
 
   &__window {
@@ -275,8 +278,9 @@
 
   h2 {
     margin: 0;
-    font-size: clamp(1.5rem, 2.3vw, 2rem);
-    line-height: 1.3;
+    font-size: clamp(1.3rem, 1.85vw, 1.65rem);
+    line-height: 1.34;
+    text-wrap: balance;
   }
 }
 
@@ -375,7 +379,7 @@
 .hb-prose {
   display: grid;
   gap: 18px;
-  max-width: 66ch;
+  max-width: 42rem;
 
   p {
     margin: 0;
