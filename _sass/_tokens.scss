@@ -70,11 +70,11 @@
     "Noto Sans SC", monospace;
 
   // Scale (narrow / medium / wide), 16px root → rem so users can zoom
-  --display: clamp(2.25rem, 1.4rem + 2.2vw, 3.75rem); // 36 / 48 / 60px
-  --h2: clamp(1.625rem, 1.2rem + 1.1vw, 2.5rem);      // 26 / 32 / 40px
-  --h3: clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem);       // 20 / 22 / 24px
+  --display: clamp(2rem, 1.35rem + 1.8vw, 3.15rem);    // 32 / 42 / 50px
+  --h2: clamp(1.45rem, 1.15rem + 0.9vw, 2.1rem);       // 23 / 28 / 34px
+  --h3: clamp(1.125rem, 1.02rem + 0.35vw, 1.35rem);    // 18 / 20 / 22px
   --text: 1rem;        // 16px
-  --lead: 1.125rem;    // 18px
+  --lead: 1.0625rem;   // 17px
   --small: 0.875rem;   // 14px
   --eyebrow: 0.75rem;  // 12px
 
@@ -115,7 +115,7 @@
 
   // --- Layout ---------------------------------------------------------------
   --container: 1140px;
-  --measure: 68ch;       // long-form reading measure (65–72ch)
+  --measure: 42rem;      // language-neutral reading measure (~66 Latin / ~38 CJK chars)
   --header-bar-h: 82px;  // navigation row height
   --header-h: calc(var(--header-bar-h) + var(--announcement-h, 0px));
   --product-nav-h: 48px; // product sub-navigation height

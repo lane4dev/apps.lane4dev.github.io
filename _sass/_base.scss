@@ -47,6 +47,13 @@ h6 {
 }
 
 h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+h1,
 h2 {
   font-weight: var(--regular);
   letter-spacing: var(--tracking-display);
@@ -98,6 +105,13 @@ p {
   line-height: 1.6;
 }
 
+p,
+li,
+dd,
+blockquote {
+  text-wrap: pretty;
+}
+
 strong {
   font-weight: var(--semibold);
 }
@@ -126,8 +140,11 @@ pre {
 html[lang^="zh"] {
   body,
   p,
-  li {
+  li,
+  dd,
+  blockquote {
     line-height: 1.75;
+    line-break: strict;
   }
 
   h1,
