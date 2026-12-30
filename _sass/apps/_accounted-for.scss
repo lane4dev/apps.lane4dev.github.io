@@ -859,6 +859,11 @@
     line-height: 1.45;
   }
 
+  &__body {
+    display: grid;
+    gap: 10px;
+  }
+
   &__a {
     margin: 0;
     color: var(--af-muted);

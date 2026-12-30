@@ -217,7 +217,15 @@
         <article class="af-faq__card">
           <p class="af-faq__num">{{ faq.num }}</p>
           <h3 class="af-faq__q">{{ faq.q }}</h3>
+          {% if faq.a.first %}
+          <div class="af-faq__body">
+            {% for para in faq.a %}
+            <p class="af-faq__a">{{ para }}</p>
+            {% endfor %}
+          </div>
+          {% else %}
           <p class="af-faq__a">{{ faq.a }}</p>
+          {% endif %}
         </article>
         {% endfor %}
       </div>

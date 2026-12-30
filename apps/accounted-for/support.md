@@ -33,7 +33,7 @@ Backups include your ledger database, core preferences, AI Coach chats, long-ter
 
 In **Backup options**, you can choose whether to **Include transaction attachments** (off by default) and whether to **Encrypt backup** with a password of at least 6 characters (AES-256-GCM). Backup passwords are not saved and cannot be recovered if forgotten. Backups may contain sensitive financial and conversation information, so keep them secure.
 
-In addition to free manual `.flbackup` exports, Pro users can enable **end-to-end encrypted cloud sync** under **Settings → General → Data management → Cloud sync** to sync their ledger (including incremental receipt attachments) directly to their own **WebDAV** server or—in the Google Play edition—their own **Google Drive** (`drive.appdata` app-specific hidden space). Cloud sync uses a two-layer key envelope and chunked AES-256-GCM encryption: your sync password stays in memory when entered, is never uploaded to the developer, and cannot be recovered if forgotten—so keep a separate `.flbackup` backup safe as well.
+In addition to free manual `.flbackup` exports, Pro users can enable **end-to-end encrypted cloud sync** under **Settings → General → Data management → Cloud sync**. It syncs your ledger (including incremental receipt attachments) directly to your own **WebDAV** server, or to your own **Google Drive** (`drive.appdata` app-specific hidden space) in the Google Play edition. Cloud sync uses a two-layer key envelope and chunked AES-256-GCM encryption. Your sync password stays in memory when entered, is never uploaded to the developer, and cannot be recovered if forgotten, so keep a separate `.flbackup` backup safe as well.
 
 ### How do I restore a backup?
 
@@ -43,7 +43,7 @@ Restoring **replaces** your current ledger and the data included in the backup; 
 
 ### Why can't I open attachments after restoring?
 
-Transaction receipt attachments are only included in a backup when **Include transaction attachments** was turned on at export time (this option is off by default). AI chat images are never included in backups. When restoring a backup created without attachments—or restoring on a new device or after clearing app data—recover missing files from the original copies you saved separately.
+Transaction receipt attachments are only included in a backup when **Include transaction attachments** was turned on at export time (this option is off by default). AI chat images are never included in backups. If you restore a backup created without attachments, or restore on a new device after clearing app data, recover missing files from the original copies you saved separately.
 
 ### How do I export transactions?
 
